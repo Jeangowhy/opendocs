@@ -1,0 +1,2251 @@
+:doctype: book
+include::./header.adoc[tag=head-setting]
+include::./header.adoc[tag=css-setting]
+
+== 直击核心的语言学习法——日语动词口型律动模型
+
+此文档是 The Quick and Dirty Guide to Learning Languages Fast 一书英文版内容基础上的“日语材料填充版”。包括 Hawke 推荐的核心词汇表，以及本人自由探索及实践过程分享，包括日语动词口型律动模型。更完整的关于多语言学习的指导内容整理在此 link:C:\opendocs\LaTeX\linguistics.adoc[语言学文档]。本文内容很长，除了核心词汇表格，文字内容确实也不能说短，期待你能看到最后，最好能在评论区反馈观点，谢谢！
+
+这是一本非常有特色的语言学习方法论书籍，The quick and dirty guide to learn language fast，作者是美国特种部队军人 A.G. Hawke (Mykel Hawke) ，曾经在美国国防语言机构 Defense Language Institute (DLI) 受训。此书“快速粗暴语言学习指南”，编写风格属于硬核的实用军事手册（约 176 页），初版时间是 2000 年 (Paladin Press)，再版时间 2019 年 (Racehorse Publishing)。这本书的作者 Mykel Hawke 不是普通的语言老师、不是学院派教授，而是美国陆军特种部队（绿色贝雷帽）退役队员，军方认证掌握 7 种语言，因其工作需要频繁前往不通用英语的国家，必须在几天到几周内与当地官员沟通，于是自创了这套方法。这是一套粗暴的但不是用来“考级”，而是用来“活下去并完成任务”的语言学习法。这本书的核心理念很简单：去掉一切花哨的内容，只学最实用的东西，这也就是标题 “Quick and Dirty” 的含义，粗暴、直接——不纠结语法规则，能沟通就行。作者认为，传统语言学习最大的问题是 “废话太多” (trimmed the fat) 。你不需要知道为什么这个词是阴性、那个词是阳性，你只需要知道怎么用。总而言之，这种“语言军事化学习手册”与我设想的「斯瓦迪士核心词造句」不谋而合，就是按照人类通用的最基本的行为去打造“最小语言集合”，也就是按照斯瓦迪士核心词 (Swadesh list ) 来拆词造句。
+
+通读这个精简的“语言学习军事手册”可以发现，作者是有丰富语言学习的实战经验的军人，在开篇的几个小节中就明确了不同学习者在记忆敏感特长方面上的差异，并给出合适的建议。基本原则是按照学习者的特长来选择学习材料，对于大多数人，一般是视觉学习者（视觉记忆能力强），主要采用书籍作为学习材料，而少部分人可能是听觉学习者，应当选听力材料（广播、视频、电影）来学习语言。作者通篇内容其实都贯彻了一个符合认知规律的观点：语言是运用中掌握的，躺着纸面上的、笔记本上的叫文字，不叫语言，把它们用起来，这才能称之为语言，这也就是“talking back”的内涵。作者还强调了一门语言背后的文化的重要性，这是理解一门语言、掌握一种思维的最佳材料。作者在书中给出的建议也非常的朴实，比如做自己的分类生词簿以锻炼遣词造句的能力，这正是 “拆装句子” 的实战版。书中制定的语言学习计划有两个阶段：PHASE 1: THE BASICS (Days 1-7)，PHASE 2: EXPANDING YOUR VOCABULARY (Days 8-30) 。可以说学习任何一门语言都离不开词汇的累积，这是一个长效的学习阶段。而此书最具特色的是第一阶段的设计：词汇分类系统。可以说这是一门语言的骨架、一座大厦的地基。这个为期 7 天的“筑基”计划 (Phase I: Days 1-7) 内容安排如下：
+
+•   Day 1   -- 整理笔记本，建立“语言工具箱”
+•   Day 2   -- 问候语、基础表达、紧急用语
+•   Day 3   -- 代词、核心动词、核心名词
+•   Day 4   -- 连词、形容词、副词、介词
+•   Day 5   -- 同义词/反义词、数字、时间、天气、命令式
+•   Day 6-7 -- 语法速成：过去时/现在时/将来时规则、动词、性/数/格
+
+作者还直接从**语言学**概念入手，传授语言学的底层逻辑。*主格 (Nominative case)* 是语法格系统中最基础、最核心的一个格。*宾格 (Accusative case)* 是语法格系统中，仅次于主格的第二重要的格。在语言学研究的框架下，宾格与主格构成了语言沟通的两大支柱——没有主格你无法发起动作，没有宾格你无法完成动作。从语言学上入手，可以简化人类语言的模型，而有利于把握整个语言系统。但是有了语言学研究的帮助，具体到一门语言的学习，问题也不少，*动词变位 (Conjugation)* 就是语言学习中公认的难点之一。英语的核心挑战是动词需要根据人称和时态改变形式，而许多语言的变位系统远比英语复杂。不同语言的变位难度差异巨大，按难度举例：极简（汉语、越南语）无变位，用独立词标记时态，1 种变位；简单（英语、南非语）3-4 种变化（-s, -ed, -ing）；中等难度（法语、意大利语）6 个人称各有变位，但规律性强，约 50 种变位；复杂（西班牙语、拉丁语），6 人称 × 多时态 × 多语式，100 多种变位；极复杂（日语、俄语、阿拉伯语），变位 + 体(aspect) + 动词家族	数百种。动词变位的本质是把多个语法范畴 (grammatical categories) 压缩进一个词缀或词形变化中。也就是通过动词变形作为不同信息的载体，这些信息（语法范畴）包括：人称 ➜ 谁在做；数 ➜ 单数/复数；时态 ➜ 时间参考；体 ➜ 完成/未完成；语气 ➜ 陈述/虚拟/命令；语态 ➜ 主动/被动。日语的动词变形是公认的语法体系中最核心、最复杂、最具挑战性的难点，没有之一。它不像英语只有少数几种规则变化，日语的动词在表达不同时态、语态、语气时，词尾需要发生系统性的、规律性的“活用”变化。对于英语，搞定两个“孙猴子动词”：be and have 就差不多了。
+
+书中提到一个关键技巧叫 The Magic of Talking Back。注意 talking back 源自动词短语 talk back，也就是“顶嘴”，粤语中的“驳嘴”。在语义上，它们都带有“顶嘴/回嘴”的负面含义。核心含义都是：以不尊重的方式反驳、顶嘴，通常发生在权力不对等的关系中（孩子对父母、员工对老板、学生对老师）。但是，在这书中的意思完全不同，是指一种在和母语者现场对话时，需要学习者主动掌控对话节奏，用能理解的语速、最简单的词汇来交流。这个过程与学校那种录音材料填鸭式的教育完全不同，你不是在“理解对方”，而是在“确认自己的推测”。这完全绕开了“翻译”这个中间环节，直接进入母语者学习语言时同样使用的“输入 → 推测 → 确认” 的闭环。这个技巧与神经科学框架来解释——DMS → DLS 迁移模型。传统听力在听到录音材料时，大脑在 DMS 启动翻译模式，前额叶逐词解析（高能耗），并且需要构造完整句子（高焦虑），中间过程很容易中断，而导致一个无效的语音输入训练。这种无效的语音输入就如同一个人听一头牛或一头羊叫唤一样，唯一不同的只是在听“录音叫”。现场 Talking Back 的脑区活动，在听到对方说话时，DMS 启动“关键词捕获”模式（低能耗），基底节匹配已知词汇模式自动启动。回应动作只需要复述 + 加追问（低焦虑），建立“确认-理解”正反馈。Talking Back 的大脑工作模式是通过“复述 + 封闭确认”，降低了对话中的认知负荷，让动物脑 DLS 能够逐步接管“听力-回应”的自动化回路，而不必依赖高能耗的大脑回路。这就是为什么在嘈杂环境、口音厚重、语速飞快的情况下，母语者仍然能沟通——他们的动物脑已经习惯了“关键词捕获”模式，不需要前额叶逐词解析。
+
+== The Quick and Dirty Guide to Learning Languages Fast
+
+THERE ARE MANY REASONS why you might need to learn a foreign language quickly-perhaps an unexpected business trip or a sudden travel opportunity. A.G. Hawke, a U.S. Anny Green Beret, often travels to foreign countries on short notice and has to be able to work intimately with officials who do not speak English. Frequently, he needs to be able to communicate in a foreign language in a matter of days or weeks. He tried all types of schools, classes, books, and tapes, but none delivered what he needed when he needed it. So he developed his own method for learning languages. It proved so effective for him (he is certi fied by the military in seven languages) and his fellow Green Berets that he decided 10 share ii with others who are struggling to learn a foreign language on the quick. 
+
+The Quick and Dirty Guide to Learning Languages Fast is designed for people who have no interest in learning complicated rules of grammar. Hawke promises that his method will help anyone become functional in any language in as little as seven days and proficient in 30 days. How? Because he has trimmed the fat for you, freeing your time for what's truly useful. Hawke provides a detailed day-by-day schedule, a hands on workbook format, and secret lips 10 help you master the key elements of any new language. In true Special Forces style, this quick-and-dirty melhod contains no fluff; it's all action so you can quickly get into the action yourself. 
+
+If your mission is to leam a foreign language, why not learn how from the very best? 
+
+A PALADIN PRESS BOOK 
+
+ISBN 1-58160-096-8 
+
+Visit our web site at www.paladin-press.com 
+
+****
+----
+The Quick and Dirty Guide to Learning Languages Fast 
+by A.G. Hawke 
+
+Copyright (C) 2000 by A.G. Hawke 
+
+ISBN 1-58160-096-8 
+Printed in the United States of America
+
+Published by Paladin Press, a division of 
+Paladin Enterprises, Inc. 
+Gunbarrel Tech Center 
+7077 Wmchester Circle 
+Boulder, Colorado 80301 USA 
++1.303.443.7250 
+
+Direct inquiries and/or orders to the above address. 
+
+PALADIN, PALADIN PRESS, and the "horse head" design 
+are trademarks belonging to Paladin Enterprises and 
+registered in United States Patent and Trademark Office. 
+
+All rights reserved. Except for use in a review, no 
+portion of this book may be reproduced in any form 
+without the express written permission of the publisher. 
+
+Neither the author nor the publisher assumes 
+any responsibility for the use or misuse of 
+information contained in this book. 
+
+Visit our Web site at www.paladin-press.com 
+----
+****
+
+
+[[toc]]
+== Contentss
+
+•  THE PRELIMINARIES 
+** <<P001,  Introduction>>                        ~_......1_~
+** <<P005,  Overview>>                            ~_......5_~
+** <<P007,  Before You Begin>>                    ~_......7_~
+** <<P009,  Your Language Toolbox>>               ~_......9_~
+** <<P013,  Key Words for Words>>                 ~_......13_~
+** <<P019,  The Magic of Talking Back>>           ~_......19_~
+•  PHASE 1: THE BASICS (Days 1-7) 
+** <<P023,  One Day at a Time>>                   ~_......23_~
+** <<P029,  Day 1>>                               ~_......29_~
+*** <<P030, Outlining Your Notebook>>             ~_......30_~
+** <<P033,  Day 2>>                               ~_......33_~
+*** <<P034, Greetings, Basics, and Emergencies>>  ~_......34_~
+*** <<P037, Common Expressions>>                  ~_......37_~
+** <<P041,  Day 3>>                               ~_......41_~
+*** <<P041, Pronouns>>                            ~_......41_~
+*** <<P046, Key Verbs>>                           ~_......46_~
+*** <<P057, Key Nouns>>                           ~_......57_~
+** <<P073,  Day4>>                                ~_......73_~
+*** <<P074, Conjunctions>>                        ~_......74_~
+*** <<P077, Adjectives>>                          ~_......77_~
+*** <<P085, Adverbs>>                             ~_......85_~
+*** <<P093, Prepositions>>                        ~_......93_~
+** <<P097,  Day 5>>                               ~_......97_~
+*** <<P098, Synonyms>>                            ~_......98_~
+*** <<P103, Antonyms>>                            ~_......103_~
+*** <<P107, Numbers, Time, Weather>>              ~_......107_~
+*** <<P111, Commands /Imperatives>>               ~_......111_~
+** <<P115,  Days 6 and 7>>                        ~_......115_~
+*** <<P116, Grammar>>                             ~_......116_~
+*** <<P116, Past-Tense Rules>>                    ~_......116_~
+*** <<P127, Present-Tense Rules>>                 ~_......127_~
+*** <<P138, Future-Tense Rules>>                  ~_......138_~
+*** <<P147, A Final Note on Verbs>>               ~_......147_~
+*** <<P148, Case>>                                ~_......148_~
+*** <<P149, Gender>>                              ~_......149_~
+*** <<P149, Number>>                              ~_......149_~
+*** <<P149, Articles>>                            ~_......149_~
+*** <<P149, Possession>>                          ~_......149_~
+•  PHASE 2: EXPANDING YOUR VOCABULARY (Days 8-30) 
+** <<P153,  Adding New Words and Phrases>>        ~_......153_~
+** <<P155,  Creating Your Own Cheat Sheet>>       ~_......155_~
+** <<P157,  Recommended Resources>>               ~_......157_~
+** <<P161,  Learning Tips>>                       ~_......161_~
+•  <<P163,  Appendix: Reproducible Forms>>        ~_......163_~
+
+= THE PRELIMINARIES
+
+== Author's Preface
+
+THE Most species communicate, but only humans have developed their communication skills to the degree that they can differentiate complexities with intricate detail. People can then convey these communications in print, audio, video, electronic, or other forms. Likewise, as is our primary concern in this book, people can communicate these thoughts in other languages to serve them as they travel the world or interact in their own world with others who speak different languages. 
+
+Regardless of why and how languages developed and differentiated, they did so. We now have a world with a few very common languages and a vast multitude of less disseminated tongues that are, no doubt, just as important to those remote people as English is to the business world. 
+
+Whether a person travels for business, resources, knowledge, or just for pleasure, he must accept that his travels will require him to interact with other humans and that this interaction will require a common language to communicate. Therefore, before embarking on any foreign travel, any wise person would do well to learn enough of the language spoken in the area to be visited to enhance his experience. 
+
+I wish you all the best in your travels or studies, which ever the case may be. I only know that you can never go wrong using your time to study, particularly languages because they offer you the greatest opportunity to reach out and touch someone. But languages also provide you with an opportunity to be touched. This is life. 
+
+I hope you find this book to be as useful for you and your loved ones as I have found it to be for me and my "Brethren." Enough talking-I leave you with this thought, or something sufficiently similar, that I heard somewhere during my travels: "He who learns another language earns another soul." 
+
+[.big.right]
+-AG.Hawke 
+
+''''''''
+
+[[P001]]
+== Introduction
+
+There are many reasons why you might need to learn a foreign language quickly, as well as many reasons why you might not have studied one before. None of this is really pertinent here, except to point out that there are many ways of learning another language, but very few seem to be truly fast and effective. 
+
+The reason I developed this quick and dirty method of learning a foreign language is that, as a Green Beret, I had to travel to many countries on short notice on vital missions with complex requirements that required me to work intimately with foreign officials in a professional capacity. Regardless of how hard I searched, I could never find one book or method that got me where I needed to go in the time I had to get there. 
+
+[[P002]]
+
+For my first foreign language, I was trained at the Defense Language Institute (DLI) in Monterey, California, where I learned the basics of study. The DLI teaches some very difficult languages, and quickly, to a lot of people, but it still operates on the premises that it takes 6 to 18 months to learn a language and you always begin at the beginning and proceed step-by-step through the course. 
+
+The real world, unfortunately, has some rather unreal demands and expectations, and Special Forces have to operate in the real world. But they don't call us "special" for nothing. We are just regular guys who rise to the occasion, adapt to the situation, and overcome the obstacles. Being quiet professionals, Green Berets don't quibble when given a mission. We just set about accomplishing it. 
+
+So I decided to tackle the problem of quickly becoming proficient-or at the very least adequate-in a language the Special Forces way. One of the first things you learn as a Green Beret is to stick to principles as much as possible. Techniques are variable, depending on the situation, but principles hold true through it all. So, when Uncle Sam came to me and told me to take this, go there, and do that, I stuck to the principles. I assessed the situation and decided that I couldn't learn the languages quickly enough with the instruction I had available. I needed to modify the program and adapt it to the specific needs of the mission. The adaptation came in the form of throwing everything out and starting over. 
+
+This technique violates the principles, you say? In fact, it doesn't. It sticks to the K.I.S.S. principle-keep it simple, stupid. You don't need to build a fortified defensive position when what is really needed is quick shelter from the storm! Or, in this case, if you don't need to practice law in the tongue you're trying to learn, you don't need to spend five years studying the ancient dialects to get ready to begin studying the language. 
+
+[[P003]]
+To develop my specialized method of instruction, I built backward, the way you're supposed to plan. First, I figured out what was needed and then how to get it as quickly and efficiently as possible. Using this method I have become officially rated in seven languages: Russian, Spanish, French, Italian, German, Serbo-Croatian, and Turkish. I used many of these languages within weeks of beginning to study them and served as the official interpreter on our missions. In addition, with a little research and effort, I was able to create summaries for the other members of my Special Forces team so that they too could function with a day of study. 
+
+From these summaries, I wrote this book so that you could learn a foolproof way of conquering a foreign language. It works for any language-from the more common Romance languages, such as French or Spanish, to the more exotic tongues, such as Arabic, Russian, or Japanese. For the less familiar languages, you will need to select and use a very good guide or dictionary in conjunction with this guide. 
+
+You know your mission, whether it's for travel, business, or just speaking with a friend. Your objective is to conduct your mission in the language required. Your goal is to obtain the instrumental tool needed, which is the language itself. Your parameters are to do all this in the time allocated. Reasonably, I suggest one week to one month. 
+
+Now that you have all this lead-in and everything has been spelled out clearly in military-style terminology, let's discuss a few details about my quick-and-dirty method of learning a language before we get operations under way. The basic premises taken for this book are as follows: 
+
+• You were not raised speaking more than one language. 
+• You have not had the opportunity, or perhaps the desire, to learn another language. 
+• You have either never had formal training, or you have found it inadequate for your needs. 
+• You need, for whatever reason, to learn a foreign language quickly. 
+• You need to be functional in the language, but perfection is not your immediate concern. 
+
+[[P004]]
+
+No amount of time and money could ever be set aside to train everyone in everything they might ever need. Yet, the very success of missions frequently comes down to the ability to communicate in a language different from our own. No books, no schools, no courses ever seemed fully up to the task ... until now. 
+
+Do not kid yourself: you still acquire a language the good, old-fashioned way-you have to learn it. But here I have trimmed the fat for you and gotten down to brass tacks. No fluff, all action words, so you can get into the action yourself. 
+
+Now, let's do it! 
+
+[[P005]]
+== Overview
+
+This overview will help you use the methodology in this book most efficiently and effectively. The concept is quite simple: get rid of everything that is not absolutely necessary and then focus on the most useful tools to get the job done. That is what you will be doing shortly. 
+
+First, you will prepare yourself by getting your equipment ready. Second, you will organize yourself and the use of your time. Third, you will embark on your route according to the plan provided. Fourth, you will apply yourself regularly and test yourself daily to note deficiencies and determine your focus. Fifth, you will build on this foundation and implement your plan by using these "word" tools every way you can. 
+
+[[P006]]
+
+You should pay special attention to the "Learning Tips" scattered throughout the text for your convenience and listed at the back of the book. These are the quick secrets to learning a language quickly and effectively. 
+
+By the time you've followed these directions, completed the outline, filled in the blanks, used the words, and applied your imagination and creativity, you will be speaking the language you have chosen to learn. It will happen. Envision it. See yourself speaking it. Hear yourself speaking it. You are mere steps away. 
+
+Bon voyage! 
+
+[[P007]]
+== Before You Begin
+
+****
+TIP: Watch movies, read children's books, listen to music, and go to restaurants to get an insight into the culture and nuances of your target language. 
+****
+
+To really learn a language fast, there are some techniques that I find more helpful and enjoyable than those used in old-fashioned-and harder-methods of study. I think you'll enjoy these accelerated methods as well. The key is to immerse yourself in the desired language as much as you can. To do that, it helps to get into the culture as well. 
+
+[[P008]]
+1. Think like the people who speak the language natively, act like them-it will help immensely. 
+2. Find music of that culture and in that language and listen to it as much as possible. 
+3. Watch movies in the language as well. Subtitles help a lot but are not critical. You are trying to get a feel for the language: how native speakers stress and where they stress, their intonation and annunciation of syllables, etc. Study their mannerisms and gestures. This is a tremendous——and pleasant——method of determining if their language is animated or subdued. These subtleties will clue you in as to how to interact more propitiously with the natives. This, in turn, will make them respond to you more favorably, thus encouraging you to continue your studies and encouraging them to assist you-which ultimately will serve to enhance your overall learning. 
+4. Eat in their restaurants. Try to order food in their language. 
+5. Look in your local papers and find their cultural events. Attend them and make some acquaintances who might be willing to help you with the language. 
+6. Of course, listen to the CDs or tapes you acquired as much as possible (e.g., in the car on the way to work or whenever you can fit it in). Bombard yourself with your new language. Tell yourself you love it, even when you're sick and tired of it. Smile, breathe, and keep listening. 
+7. Read kids' books, newspapers, and magazines in that language, and surf the 'Net. By the way, kids' books are wonderful tools for learning a language. Don't be embarrassed. Remember that you're on a mission-once you're rapping in the lingo, it doesn't matter how you got there. You will appreciate your skills, and others will also. 
+8. Find a friend (maybe a romantic one if you're single) who does not speak English very well, because if he or she does you will revert to the language that is easier for both of you. 
+
+To begin your study, you'll need a few tools. 
+
+[[P009]]
+== Your Language Toolbox
+
+🔨 Get a good writing pen and notebook that you can dedicate to this one language. (Because the forms at the back of the book are reproducible, you might want to use a three-ring note book instead of a bound one. This way you can take the pages out whenever you like, organize them however you wish, and put them back. Plus, you won't have to carry the whole notebook if you don't want to, only the lessons you need for that day or specific situation.) You will carry the notebook for a while, use it a lot, and save it for a long time, so be sure to buy a high quality one that will last through the abuse it's bound to receive. 
+
+[[P010]]
+🔨 Next, you will need at least two books for the language you want to study: a dictionary and a phrase book. If you are going to be traveling, the smaller these books are, the more likely you are to carry them, and if you carry them, the more likely you are to use them. If you're not traveling, buy the biggest, nicest dictionary you can afford because you will learn much more from a large dictionary than a smaller one. 
+
+The phrase book is a bit trickier to select because any one can make and sell them-and they often do. You do not need a book that will teach you how to say, "I would like to go to the market and buy a nice, fresh, pink piece of pork," or "Can you fix my flat as it seems to have been damaged by a nail?" No doubt, there may be a time when you might need to say one of these phrases, and there is probably at least one person out of every million people who would express themselves in this way. However, what is more suited to your needs is to find a phrase book that gives you common expressions that serve a variety of purposes. 
+
+The concept behind acquiring tools is simple. Yes, you can buy a very expensive tool set with gadgets galore that were made specifically to fix other gadgets, and although they might be handy once in your life, they otherwise take up space and cost money. You need very few tools that will fix most anything. Then, if you decide you need more tools because you like "mechanicking" or you just have to keep working with tools, you can slowly acquire more as needed. The same applies to your language tool kit. Seek those words and phrases that will give you the biggest bang for the buck, the ones you can use the most. 
+
+Choose your phrase book based on this concept. Take a few moments and look through all those available to you. Shop at a few stores if you need to. Look for the basics, such as greetings and terms of politeness. Then look to see if everything is broken down into categories: food, medical, directions, etc. The books should give you the words by themselves and then the phrase that you'll most likely use. The simpler the phrase the better because you can combine phrases or add and subtract words more easily without making grammatical errors that might make you quite incomprehensible. I have found Barron and Berlitz phrase books to be the best. Again, you are going to write down phrases you think will be useful in your own study book. 
+
+[[P011]]
+
+🔨 Another useful tool, but one that may not be so easy to find, is a set of flash cards or a grammar book. The flash cards are often available for Romance languages, but if you can't find them or don't want to buy them, make your own. You can learn more words faster and reinforce learning as you go. The commercial flash cards and phrase books are usually called the "fundamentals of Spanish," or whatever language they are about. Each foreign-language phrase book or dictionary usually has a grammar section in it, so you might not need to buy a separate one. Find one that breaks the language down to its simplest components. 
+
+****
+TIP: A really neat trick for learning the grammar of another language is to do just like children do-get a kids' grammar book for that language. Grammar will tell you how to put the sentences together the way they do, as well as those little things you need to know for each group of words such as tenses, cases, and conjugation. 
+****
+
+🔨 An optional tool that is quite helpful if you have absolutely no idea how the language sounds is a compact disk (CD) or tape. Again, use your best judgment based on the above-listed criteria for selecting these. The "rain in Spain falls mainly on the plain" is nice to know but doesn't mean much when you need help on the streets. (And you can make your own tapes or CDs as well. This is cheaper and allows you to tailor them to your needs. Plus you can alter them to reflect your progress. When making the tapes, be sure to leave a pause after each word or phrase to give you time to pronounce it.) 
+
+[[P012]]
+
+Since most people learn better by visual means, books are more the focus of our orientation here. However, some folks find it easier to study with audio aids. If you do, apply the same techniques and schedule outlined here for books. 
+
+The principles are the same: find the tools and study. The techniques are up to you. You know yourself, so adapt those that work best for your personality. 
+
+Now let's learn a few key words .... 
+
+[[P013]]
+== Key Words for Words
+
+I know, I know, you're dying here and saying, "I have to learn grammar terms! What the heck! Over?!" No worries, these terms are mostly for you to read once and basically forget. Most of them will be readily apparent to you or will refresh your memory from school. 
+
+The primary reason for this section is so we can have a mutually agreed upon foundation and point of reference. There are a few techniques that will require you to know some of the terms listed below so you can apply them to the way you construct a sentence or phrase. Likewise, if you find yourself studying another language or continuing your study of the same one later on, you'll find these very helpful. 
+
+[[P014]]
+
+So, let's look at a few key words for words! 
+
+**Adjective**-The description of the noun (e.g., smart, big, expensive). 
+
+**Adverb**-Describes the verb itself (e.g., slowly, quickly, over, under). 
+
+****
+TIP: Learning adjectives and adverbs is greatly enhanced by learning them in opposite pairs (e.g., hoVcold, quickly/slowly). 
+****
+
+**Antonyms**-Words that are opposites, such as good and bad, hot and cold. (Learn as many of these simple words as you can, and you will be able to put them with one verb and one noun and convey just about everything you could ever want or need. The trick is to always think about what you want to say, very quickly and then shorten it to its simplest construction. "The food is good/ the food is bad" will serve you very well. You might not be able to tell that it is good because you love garlic or bad because you're a vegetarian, but the basic thought is conveyed.) 
+
+**Articles**-In the English language, the, a, or an tells us if some thing is specific or general. Note that many languages, such as Russian, do not have articles. 
+
+**Case**-The name for the general rule that causes declension is case. In English, if something is just there, doing nothing and nothing is being done to it, this is _nominative case_ {主格} just because it's there. If something is being given to some thing or someone, this is _accusative case_ {宾格} because one is the direct recipient of action from the other. There are many names for cases. Each language will have its own cases and rules for them. The point here is that you should have an idea what these words like case mean, so you can read the rules yourself and know what is being talked about and not be lost in terminology. 
+
+[[P015]]
+
+****
+TIP: Learn to use cognates to maximize your useable vocabulary. 
+****
+
+**Cognates**-Cognates are words that are related by descent from the same ancestral language and usually are similar enough that you can recognize what they mean simply by looking at the root. For example, passion is passion in English and French; the English to pass is passer in French, close enough to know what it means by the way it looks and reads and often by the way it sounds once you've learned a few things about your desired language. Many Latin words have cognates. Even the most complex ancient languages or the simplest, rarest, or most remote languages also use them, especially with regard to modern words such as computer and telephone. 
+
+**Conjugation**-Learning conjugation is challenging because you must learn the rules for changing a verb to match the pronoun and the tense. For example, in English, we usually just say the verb or add the letter "s," such as I give, he gives. But many other languages have a separate ending for each pronoun group. 
+
+**Conjunctions**-Conjunctions are just what they say they are-words that join, such as if, and, but, or. Declension-The inflection of nouns, adjectives, and pronouns; the change of the ending undergone by these sentence parts to express their different relations of gender, person, number, and case. This is when a root word must be changed by the rules to reflect a thought. For example, in Russian dom (pronounced dome) is home. To go home is domoy. Hence, in English we would use the word to to convey the thought; in Russian the word itself is changed based on the verb used with it and the rules of that verb. This concept is called declension. 
+
+**Gender**-Some languages confer a gender to each noun such as masculine, feminine, or neuter, and the articles or adjectives must reflect this (e.g., el hombre, not la hombre.) 
+
+[[P016]]
+
+**Gerund**-Verb forms that function as nouns. In English, gerunds end in "ing" (e.g., swimming, running). 
+
+**Imperfective**-A verb form or aspect expressing that the action is ongoing and therefore not perfectly and simply completed. For example, "I was reading the book while he was cleaning." 
+
+**Interrogatives**-Absolutely the most important words to learn initially, interrogatives are the questions: who, what, when, where, why, and how. In a foreign language they can say so much and get you so much information and assistance. Combined with a good attitude, a creative approach, and a strong reliance on hand and arm signals, interrogatives will be very helpful. 
+
+**Noun**-Any object, person, place, or thing (e.g., man, home, car) that can serve as the subject of a verb. 
+
+**Numbers**-Numbers can be very difficult, complex, and, quite honestly, boring to learn. If you simply learn the numbers, 1 through 10, then the 10s up to 100 (20, 30, etc.), and the word for 1,000, you will most likely be able to handle all you need-unless, of course, you are going to work as an accountant. You can always use a calculator or pen and paper in the office or your fingers in the market. In fact, many calculators have functions that show how to convert from one currency to another. When you're trying to get down to the nitty-gritty, this is one place to chop some time real fast and get on to more useful words that cannot be so easily substituted or signed in a pinch. A very subtle but important point to remember here is that when using your fingers to indicate numbers, be sure to study the customs of the country you are to visit. Sometimes a simple and innocent hand gesture can produce a great deal of grief in your life. 
+
+**Perfective**-A verb form or aspect expressing that an action was either quick and therefore momentary, or that it was or will be completed and, hence, is perfect. For example: "I read the book and then left." 
+
+[[P017]]
+
+**Plural**-More than one. 
+
+**Possession**-Ownership of something. This is expressed differently in various languages. For example, in English it is Joe's book. In Spanish, it would be the book of Joe. In Russian, the word Joe is changed to show the book belongs to him. In some languages, it might be word sequence and position or stress and intonation of the syllables that tell the status and relationship of one word to another. 
+
+**Prepositions**-These little words make all the difference when you begin linking nouns or pronouns (that serve as the object of the proposition) to the rest of the sentence. Examples in English are by and to. In many languages prepositions determine when you must change a word and how to do so by their rules. 
+
+**Present participle** (present progressive)-In English, a verb that ends in ing and takes a helping verb (I am running). 
+
+**Pronoun**-These are words that take the place of nouns and refer to nouns (e.g., I, you, he, she, it, we, they). 
+
+**Singular**-Just one. 
+
+**Syllable**-This does not mean a part of a word, as in English. In the "syllabic" languages (such as Chinese, Arabic, and Cherokee), a syllable is closer in meaning to a letter or a series of consonant-vowel groups together that make one word mean something different than another. 
+
+****
+TIP: Rely on synonyms to express the greatest number of ideas with the least amount of vocabulary. 
+****
+
+[[P018]]
+**Synonyms**-Words that are similar (e.g., build and construct). Here is a big key: if you know the foreign word for to construct but want to say the word for to build but don't know it or can't recall it at the moment, use the word for to construct. It won't be perfect, but it will convey your thought and intention. Remember that the native speaker probably does not know your language and therefore will appreciate your attempt at using his. If he doesn't, he should. The point is, everyone will know that you're not a native. Perfection will come later if you care enough to work for it. Right now, just go for it and try! 
+
+**Tense**-The time distinctions that verbs express. In English, there are six principal tenses: present (I go), past (I went), future (I will go), present perfect (I have gone), past perfect (I had gone), and future perfect (I will have gone). Each of these has a set of progressive forms (e.g, I am going, I was going, I will be going). Various languages distinguish tenses differently. 
+
+**Verb**-A sentence part that indicates action (e.g., go, give, think) or links subjects with other parts of the sentence (e.g., is, was, am). 
+
+There are many more grammatical terms that you will come across, but these are most pertinent for your study. The bottom line up front (or BLUF as we call it) is this: if you use this format and fill in the blanks in the workbook pages as best you can by adapting your target language to complete the concept here, you will have what you need to function in your desired language immediately. 
+
+[[P019]]
+== The Magic Of Talking Back
+
+A great technique for communicating is very simple: get the person to speak to you on your level. Wherever you travel, many people have probably dealt with other foreigners like yourself. Most will recognize your limitations and simplify their speech to match your ability, much as we automatically gear down to speak with a child or someone who doesn't speak English well. 
+
+However, there will always be those with whom outside contact has been minimal or who are just slow on the uptake, and they won't speak slowly or simply. There will even be some who will simply repeat the same phrase over and over, with the only change being that they say it more loudly! But, never fear, we have a method for overcoming this as well. 
+[[P020]]
+
+****
+TIP: The most difficult part of communicating is listening/translating. So, slow the speaker down and repeat what he said in words you know to ensure that you unerstand what was said. 
+****
+
+When you come across this fun and interesting dilemma, simply repeat to the person what you think he said to you, using words that you know. This puts what you are saying in the form of a simple question that requires only a yes or no answer. A nod of the head or grunt in the affirmative or negative seals the deal. For example, a man comes up to you and says some words to you and points to your car and then to an area across the street from where you are parked. You can't understand what he's saying, but your quick wit deduces that he is referring to your car and that place over there. You quickly review what he said in your mental audio recorder and recognize the words for car, no, here, and there. So, you ask him, "Car no here?" He replies, "No." You point across the street and say, "Car there, yes?" He says, "Yes." You now realize that this fellow is the local Johnny Law and you are parked in front of a hospital emergency exit. You've resolved a potentially nasty situation, as you hurry to move your car. Getting the idea? All right then, we're cooking with fire now. 
+
+
+[[P021]]
+= PHASE 1 The Basics (Days 1-7)
+
+[[P022]]
+
+****
+TIP: 有了核心词汇，下一步是解决如何记住它们。简单来说，“记住”不是死记硬背，语言是在使用过程中掌握的，只有那些有被使用的内容才会被记住，使用的越多就记得越牢固。而“使用”的内涵远不是“说话”这么简单，也不是只有说话才叫使用语言。乔姆斯基 (Noam Chomsky) 所说：“语言主要不是用于交流，而是用于思维和自我表达。它是将思想以可外化的形式呈现出来的内在系统”。我非常赞同这种观点——语言是思维的组织工具。联想，并且是结合所有感官以致通感的联想是使用语言最有效率的方式。根据自身条件（擅长的记忆类型）打造一套通感记忆方法就是最有效的记忆手段。以我自身而言，意像化记忆比其它记忆手段要高效，所以很适合利用想象力给这些核心词汇设计一个意像场景来加强记忆，甚至可以达到一次记忆，持久有效的状态。以词汇表中的「正しい・間違い」这对词汇为了，我现在已经是记住的状态。因为设计好了它们的意像场景：他答的答案是不对的（i:違う[ちがう]，动词，对应 i:間違[まちが]い）。这样一个超级简化的意像模型的内涵包括：我已经掌握的「違う」一词；任意一个答题人，关键是他的答题动作“他答”与「正しい」产生了谐音关联（并不需要发音多相似，关键是能产生关联，提供一个高效的记忆线索——意像记忆线索）；错误答案对应「違う」➔「間違い」。整个意像虽然结构简陋，但是能够高效地作为意像记忆线索而存在，甚至“他答题错误”这个意像就是现成的可以直接被使用的句子。关键的是，这种意像完全没有死记硬背那种线性输入导致线性输出的致命缺陷。这完全符合认知科学中的“深度加工理论”：记忆的持久性不取决于重复次数，而取决于初次编码时的加工深度。这也就是我为何痛恨那帮人曲解艾宾浩斯 (Hermann Ebbinghaus) 遗忘曲线实验并推行“周期循环复习日程计划”的原因。
+****
+
+[[P023]]
+== One Day at A Time
+
+Now that you have an idea about the terminology and tools, let's talk about how to use them and get down to the business of studying. Of course, the methodology presented here is merely my recommendation. Some students will need or want more; others, less. Adapt the methodology to meet your needs. 
+
+The objective of this book is to be generic enough to be applicable to any language. That's a tall order and, to my knowledge,. has never been done. Therefore, I ask you to please under stand that, as people often do, we can make generalizations (such as we all have eyes and ears and breath oxygen), but there are also exceptions-many of them. Therefore, you should look at the concept of what we're saying. Use your imagination in applying what you learn here. Throw out anything that doesn't work for you and modify or adopt any outside techniques that serve you well. 
+
+[[P024]]
+Now that you have an idea of how this method of study came about and your basic tools, let's talk about your study schedule. Remember that this is a general guideline here. Some of you will require a bit more time, but none should enter into this program expecting to use less. This is a commitment to yourself. Make the time. 
+
+I have set the goal of seven days to learn the basics and be considered functional. If you have the time and discipline to stick to the regime, you should be proficient at the end of a 30 day period using this outline. 
+
+Before we go any further, we need to clarify what we mean by the terms functional and proficient. Both are relative terms. It is your functionality and your proficiency based on what you intend to do with the language that should concern you. You must carefully define your needs, focus, and activities in the target language before determining functional or proficiency levels. For example, a Green Beret trainer would have different needs-and consequently a different focus-than a tourist. Identifying any special needs that you might have (e.g., knowing how to ask for directions if you are planning on driving, biking, or hiking alone) is also very important before embarking on this program. 
+
+****
+TIP: Becoming functional depends on your individual needs, goals, and interests. The focus you choose in your study will be defined by these. 
+****
+
+
+[[P025]]
+
+Next, you need to focus your energy on the task of learning a new language. Start every day with the language to be learned as your first thought, your priority, your mission. This focus method works for anything, so you can derive some benefit from it in other areas of your life besides language. Plus, you can study other languages after you learn the first one using this method. Think of all the benefits of being able to communicate with other people in their language and you should have ample motivation for becoming bilingual or even multilingual. 
+
+Each day use the same time quantities and sequences: 
+
+• 15 minutes reviewing everything up to that point, focusing on hard words. 
+• 15 minutes on five new verbs. 
+• 15 minutes on 15 new nouns and other supporting words. 
+• 10 minutes on grammar rules, with one major grammar rule per day. 
+• 5 minutes on five new phrases. 
+• 15 minutes review before you go to bed. Next to the first hour in the morning and occasional review throughout the day, this is the most important thing you can do. 
+
+When you wake up each day, try to recall as much as you can from the review the night before and then look at your work to see what you missed. 
+
+Do this every day for seven days and you'll have all you need to get started. "How is this possible?" you ask. Because I will give you the format of which words to study first. This will help tremendously and will be readily apparent once you see the list of words. You will know how they work and why it is so simple. 
+
+[[P026]]
+
+****
+[.big.text-center]
+*Learning Language Quickly* +
+*A Prioritized Flow Chart of Activity*
+
+•  Obtain the tools for your study——notebook, pen, dictionary, and phrase book (grammar book and audio tapes/CDs are optional).
+•  Research your study materials and organize your study schedule.
+•  Wite down key words and phrase.
+•  Prepare your flash cards.
+•  Dedicate one solid hour of structured study per day and 15 minutes of review before going to bed.
+•  Study and review mentally and with the use of flash cards whenever time allow.
+•  Immerse yourself in the languages and culture by supplementing your study with music, videos, and children's books in the native language and by eating foods from that culture.
+•  Methodically scan the dictionary and list words that you find useful. Focus on cognates.
+•  Use free association and memory tricks to help remember vocabulary.
+****
+
+[[P027]]
+[.big.text-center]
+**Day 1**
+
+1. Review all your newly purchased materials for a few hours and then take a break. 
+2. Sit down for about half an hour and outline your book pages by category. 
+3. Take another couple of hours to fill in and begin each page with the appropriate headings. 
+4. Dig through your material to find the words and phrases you have selected and fill them in (this will require the bulk of your time in preparation). 
+5. Consider the basic grammar points of your language as it pertains to just the basics of sentence construction. This will make your first week of study more fruitful. Then, when you review the material thoroughly at the week's end, you'll gain even more useful insights. It will be much like a small lightning strike. 
+6. Use this outline to construct your book and then go by the daily schedule as your guide. 
+
+[.big.text-center]
+**Day 2**
+
+1.  Greetings, basics, and emergencies (hello, good-bye, my name is, bank, hotel, doctor, police) 
+2.  Common expressions (How are you? How much is that?) 
+
+[.big.text-center]
+**Day 3**
+
+1.  Pronouns (I, he she; mine, your, his) 
+2.  Key verbs (to be, to go, to eat, to buy) 
+3.  Key nouns (house, hotel, automobile, airport) 
+
+[.big.text-center]
+**Day 4**
+
+1.  Conjunctions (and, or, but) 
+2.  Adjectives (good, hot, rainy) 
+3.  Adverbs (slowly, quickly, under, over) 
+
+[.big.text-center]
+**Days 5**
+
+1. Synonyms (furious/mad; happy/glad; helpful/useful) 
+2. Antonyms (hot/ cold; slow/ fast; good/bad) 
+3. Numbers, time, weather (1, 2, 3; 12:00; rain, hot) 
+4. Commands/imperatives ("Take me to the hotel."; "Wait here for me.") 
+
+[[P028]]
+[.big.text-center]
+**Days 6 and 7**
+
+Grammar-Write as much down as you can stand on day six so that you can finish the rest on day seven. Use the rest of day seven to review all your work. 
+
+A. Past-tense rules 
+B. Present-tense rules 
+C. Future-tense rules 
+D. Case 
+E. Gender 
+F. Plural and singular (number) 
+G. Articles 
+H. Possession 
+
+[[P029]]
+== Day 1
+
+I have repeated the tasks from page 27 at the beginning of each day so you won't have to flip back and forth to refresh your memory each day. 
+
+1. Review all your newly purchased materials for a few hours and then take a break. 
+2. Sit down for about half an hour and outline your book pages by category. 
+3. Take another couple of hours to fill in and begin each page with the appropriate headings. 
+4. Dig through your material to find the words and phrases you have selected and fill them in ( this will require the bulk of your time in preparation). 
+5. Consider the basic grammar points of your language as it pertains to just the basics of sentence construction. This will make your first week of study more fruitful. Then, when you review the material thoroughly at the week's end, you'll gain even more useful insights. 
+6. Use this outline to construct your book and then go by the daily schedule as your guide. The initial day is the most difficult, both in terms of time required and the number of tasks to be accomplished. 
+
+[[P030]]
+=== OUTLINING YOUR NOTEBOOK 
+
+The first thing you should do is outline your notebook. (On this day you won't be filling in the phrases, just the categories in your notebook.) A good place to start is with polite words and greetings. After all, first impressions are important, and you want to be sure to know how to, at least, greet and say good-bye properly and leave people with a favorable impression. Also include basic and emergency words and phrases you might need right away. After these come common expressions, pronouns, key verbs, key nouns, conjunctions, adjectives, adverbs, synonyms, antonyms, numbers, time, weather, and commands or imperatives. Then list your rules and key grammar points. 
+
+Follow this outline and you will be off to a good start. 
+
+****
+TIP: Common nouns are easily learned by labeling these objects around your home and office sure to use easily removable stickers! 
+****
+
+Add another hour for flash cards and one for labeling common items around the house or office. Then review the cards and labels throughout the day. Refer to your notes if you can; if not, do it in your head. Continually narrow your focus-each time you are sure you know a word, forget about it and focus on other words of the day that you are still having difficulties with. 
+
+[[P031]]
+
+[[P032]]
+
+[%autowidth%header,cols="3",grid="cols"]
+|===
+^.^|WORD/PHRASE 
+^.^|CATEGORY {BR}WORD/PHRASE {BR}IN TARGET LANGUAGE 
+^.^|PRONUNCIATION GUIDE 
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|===
+
+This is the basic matrix you will be using to fill in most of the words and phrases in this book. As you can see, you should fill in the category (noun, verb, greeting, emergency, etc., at the top), and then the word in English, the word in the target language, and the way you would pronounce it. You can photocopy it and use it over and over, place it in your notebook, or take it along with you as a cheat sheet. There is a blank, full-size form in the back of the book for you to make as many copies of as you like. 
+
+[[P033]]
+== Day 2 
+
+1.  Greetings, basics, and emergencies 
+2.  Common expressions 
+
+****
+TIP: You get a lot more mileage out out of the verb to live than the preposition from, which usually requires more grammar.
+****
+
+[[P034]]
+=== Greetings, Basics, and Emergencies
+
+[.big.text-center]
+*GREETINGS & INTRODUCTIONS*
+[%autowidth%header,cols="3",grid="rows"]
+|===
+^.^|WORD/PHRASE 
+^.^|WORD/PHRASE {BR}IN TARGET LANGUAGE 
+^.^|PRONUNCIATION GUIDE 
+|Hello                 |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Good-bye              |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|My name is            |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|What is your name?    |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Please                |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Thank you             |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|You're welcome        |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|I'm sorry             |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Excuse me             |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Where is (the airport,
+           the market)?|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|How do I get to (the 
+  hotel, bus station)? |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Can you show me 
+  (where, what)?       |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Can you write for me 
+  (directions)?        |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|                      |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Can you draw for me   
+              (a map)? |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|How do you say?       |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|What is (this, that)? |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Is it (near, time)?   |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Are you 
+  (happy, sad, tired)? |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Do you have a car?    |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|I live in (the United 
+      States, England) |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|My age is             |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|How old are you?      |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Are you married?      |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|Where are your parents? |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|When will it (happen, come)? |＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|===
+
+
+[.big.text-center]
+*GREETINGS & INTRODUCTIONS*
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*                              |*日本語* |*ローマ字* 
+|Hello                                      |こんにちは。　　　　　　　　　　　　　　　|_Kon-ni-chi-wa_
+|Good-bye                                   |さようなら。　　　　　　　　　　　　　　　|_Sa-yō-na-ra_
+|My name is                                 |私の名前は～です。　　　　　　　　　　　　|_Wa-ta-shi no na-ma-e wa ~ de-su_
+|What is your name?                         |お名前は何ですか？　　　　　　　　　　　　|_O-na-ma-e wa nan de-su ka?_
+|Please                                     |お願いします。　　　　　　　　　　　　　　|_O-ne-gai-shi-ma-su_
+|Thank you                                  |ありがとうございます。　　　　　　　　　　|_A-ri-ga-tō go-zai-ma-su_
+|You're welcome                             |どういたしまして。　　　　　　　　　　　　|_Dō i-ta-shi-ma-shi-te_
+|I'm sorry                                  |ごめんなさい。　　　　　　　　　　　　　　|_Go-men-na-sa-i_
+|Excuse me                                  |すみません。　　　　　　　　　　　　　　　|_Su-mi-ma-sen_
+|Where is (the airport / the market)?       |（空港・市場）はどこですか？　　　　　　　|_(Kū-kō / I-chi-ba) wa do-ko de-su ka?_
+|How do I get to (the hotel / bus station)? |（ホテル・バス停）へはどう行きますか？　　|_(Ho-te-ru / Ba-su-tei) e wa dō i-ki-ma-su ka?_
+|Can you show me (where / what)?            |（どこ・何）を見せてもらえますか？　　　　|_(Do-ko / Na-ni) o mi-se-te mo-ra-e-ma-su ka?_
+|Can you write for me (directions)?         |（道順）を書いてもらえますか？　　　　　　|_(Mi-chi-jun) o ka-i-te mo-ra-e-ma-su ka?_
+|Can you draw for me (a map)?               |（地図）を描いてもらえますか？　　　　　　|_(Chi-zu) o ka-i-te mo-ra-e-ma-su ka?_
+|How do you say?                            |～は何と言いますか？　　　　　　　　　　　|_~ wa nan to i-i-ma-su ka?_
+|What is (this / that)?                     |（これ・それ）は何ですか？　　　　　　　　|_(Ko-re / So-re) wa nan de-su ka?_
+|Is it (near / time)?                       |（近い・時間）ですか？　　　　　　　　　　|_(Chi-ka-i / Ji-kan) de-su ka?_
+|Are you (happy / sad / tired)?             |（嬉しい・悲しい・疲れた）ですか？　　　　|_(U-re-shī / Ka-na-shī / Tsu-ka-re-ta) de-su ka?_
+|Do you have a car?                         |車を持っていますか？　　　　　　　　　　　|_Ku-ru-ma o mot-te i-ma-su ka?_
+|I live in (the United States / England).   |（アメリカ・イギリス）に住んでいます。　　|_(A-me-ri-ka / I-gi-ri-su) ni sun-de i-ma-su._
+|My age is                                  |年齢は～歳です。　　　　　　　　　　　　　|_Nen-rei wa ~ sai de-su_
+|How old are you?                           |おいくつですか？　　　　　　　　　　　　　|_O-i-ku-tsu de-su ka?_
+|Are you married?                           |結婚していますか？　　　　　　　　　　　　|_Ke-kkon shi-te i-ma-su ka?_
+|Where are your parents?                    |ご両親はどこにいますか？　　　　　　　　　|_Go-ryō-shin wa do-ko ni i-ma-su ka?_
+|When will it (happen / come)?              |（それが）いつ（起こりますか・来ますか）？|_(So-re ga) i-tsu (o-ko-ri-ma-su ka / ki-ma-su ka)?_
+|===
+
+// 专访“一孩政策”下被父母遗弃，被美国同性恋夫妇领养的江苏女孩Ella：何处是家？
+// https://www.bilibili.com/video/BV1s87TzoEzN
+// “一孩政策”译成 One Child Law 有和问题，这个政策只是倡议，不是强制实施的 Law，没有任何一个法律条目写着“强制一孩”，One-Child Policy 是更好的选项。但是，当时确确实实做的是 Forced sterilization 这种事，这是非法行为，除非真有 One Child Law，这是永远的伤疤。
+
+// 1978年3月，第五届全国人民代表大会第一次会议通过的《中华人民共和国宪法》第五十三条规定“国家提倡和推行计划生育”。计划生育第一次以法律形式载入我国宪法。
+// 1979年，第五届全国人民代表大会第二次会议提出：“鼓励一对夫妇只生育一个孩子”。
+// 2001年底，《中华人民共和国人口与计划生育法》通过，2002年9月施行，条文明确规定，国家稳定现行生育政策，鼓励公民晚婚晚育，提倡一对夫妻生育一个子女；符合法律、法规规定条件的，可以要求安排生育第二个子女。
+// 第十八条　国家稳定现行生育政策，鼓励公民晚婚晚育，提倡一对夫妻生育一个子女；符合法律、法规规定条件的，可以要求安排生育第二个子女。具体办法由省、自治区、直辖市人民代表大会或者其常务委员会规定。
+// 第二十七条　自愿终身只生育一个子女的夫妻，国家发给《独生子女父母光荣证》。
+// 获得《独生子女父母光荣证》的夫妻，按照国家和省、自治区、直辖市有关规定享受独生子女父母奖励。
+// 法律、法规或者规章规定给予终身只生育一个子女的夫妻奖励的措施中由其所在单位落实的，有关单位应当执行。
+// 独生子女发生意外伤残、死亡，其父母不再生育和收养子女的，地方人民政府应当给予必要的帮助。
+
+// 2021年8月20日第二次修正案相关内容变更：
+// 第十八条　国家提倡适龄婚育、优生优育。一对夫妻可以生育三个子女。
+// 第三十一条　在国家提倡一对夫妻生育一个子女期间，自愿终身只生育一个子女的夫妻，国家发给《独生子女父母光荣证》。
+// 获得《独生子女父母光荣证》的夫妻，按照国家和省、自治区、直辖市有关规定享受独生子女父母奖励。
+// 法律、法规或者规章规定给予获得《独生子女父母光荣证》的夫妻奖励的措施中由其所在单位落实的，有关单位应当执行。
+// 在国家提倡一对夫妻生育一个子女期间，按照规定应当享受计划生育家庭老年人奖励扶助的，继续享受相关奖励扶助，并在老年人福利、养老服务等方面给予必要的优先和照顾。
+
+[[P035]] [[P036]] [[P037]]
+
+=== COMMON EXPRESSIONS 
+
+This one is up to you as every country has such different colloquialisms. You should include all the ones you find interesting enough to want to either use yourself or be able to recognize. In the initial stages, try to keep them limited to useful and functional phrases. You don't need to know how to say, "Can you speak English?" If the person can, he will understand you when you ask in English! 
+
+****
+TIP: Learn useful colloquial phrases and use them to supplement your basics to be more expressive. 
+****
+
+==== Profanities 
+
+One thing I have observed is that many people will learn profanity more quickly and readily than any other aspect of a foreign language. I suggest that you skip these words altogether. The reasons are simple. First, when someone is upset with you and curses at you, you will know it by his voice and expression. You won't need (and probably don't want) to know what he's actually saying. Likewise, if the person is being sneaky and saying the words to you in jest, knowing them will only upset you. The fact is, there are very few people, despite their fluency in another language, a native speaker can't trick if that is his intention. In addition, you want to impress people with your goodness and wholesomeness. 
+
+Using obscenity does not serve you well as a foreigner, and it does not represent your homeland well. Yes, a few folks might get a kick out of it initially, but later they will view you as a bit primitive and low class. You might need these people's help later. Strange things can happen to anyone at any moment while traveling. So never be rude to anyone. You just don't know who the people might be or to whom they might be related! Instead, learn words and phrases that can serve you well. A good example is to say what a shame instead of damn. You can use this phrase anytime and never offend-and not to offend is your objective. In some countries, an offense might very well lead to imprisonment or worse. Think before you speak. This rule will help you in all things. 
+
+[[P038]]
+
+==== Jokes 
+
+Jokes can help quite a bit. If you can learn some short one liners, these will not only help you to learn and exercise your memory, they will expand your understanding of how the foreign language works. In addition, they are a great way to make friends and cheer people up. This results in more assistance with your studies because people will want to be your friend and to help you. 
+
+==== Formal vs. Informal 
+
+Many languages have words that distinguish between formal and informal. That is, some verbs have a different conjugation or changing of the word to indicate if you are a friend or acquaintance with the person with whom you speak. I suggest skipping the informal altogether or at least putting it off until you are more comfortable with the language. You should be formal with everyone you first meet. Further, if you don't know the informal phrase, you won't use it, so you won't be able to offend anyone unintentionally. 
+
+Suppose in the town you are visiting the mayor befriends you to enhance his status. But if you address him informally as a peer or friend, he might suffer a great loss of face and be extremely embarrassed and upset. Remember, anyone you befriend will not be upset with you for only using formal expressions with him because he knows you are new to the language. If any person wants you to use the informal form of address, he'll let you know-and teach it to you. 
+
+[[P039]]
+
+
+[%autowidth%header,cols="3",grid="cols"]
+|===
+^.^|WORD/PHRASE 
+^.^|CATEGORY {BR}WORD/PHRASE {BR}IN TARGET LANGUAGE 
+^.^|PRONUNCIATION GUIDE 
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿|＿＿＿＿＿＿＿＿＿＿＿＿
+|===
+
+
+[[P040]]
+
+[[P041]]
+
+== Day 3 
+
+1.  Pronouns 
+2.  Key verbs 
+3.  Key nouns 
+
+If you can learn the key nouns/pronouns and verbs for the activities you will be doing in a country, you can communicate almost anywhere. 
+
+=== PRONOUNS
+
+Pronouns are handy because they make speaking easier since you don't have to keep referring to the noun and they show possession in some languages (e.g., mine, your, his). 
+
+[[P042]]
+
+[%autowidth%header]
+|===
+3+^|                            *日语代词表*
+|*WORD/PHRASE*        |*日本語* 　　　　　　　　　　　　|*罗马音*
+|I                    |私 (わたし)　　　　　　　　　　　|_watashi_
+|You                  |あなた   　　　　　　　　　　　　|_anata_
+|She                  |彼女 (かのじょ)　　　　　　　　　|_kanojo_
+|He                   |彼 (かれ)　　　　　　　　　　　　|_kare_
+|We                   |私たち (わたしたち)　　　　　　　|_watashitachi_
+|They                 |彼ら (かれら)　　　　　　　　　　|_karera_
+|Me                   |私に (わたしに)　　　　　　　　　|_watashi ni_
+|Him                  |彼に (かれに)　　　　　　　　　　|_kare ni_
+|Her                  |彼女に (かのじょに)　　　　　　　|_kanojo ni_
+|Us                   |私たちに (わたしたちに)　　　　　|_watashitachi ni_
+|Them                 |彼らに (かれらに)　　　　　　　　|_karera ni_
+|My                   |私の (わたしの)　　　　　　　　　|_watashi no_
+|Your                 |あなたの   　　　　　　　　　　　|_anata no_
+|His                  |彼の (かれの)　　　　　　　　　　|_kare no_
+|Her                  |彼女の (かのじょの)　　　　　　　|_kanojo no_
+|Ours                 |私たちの (わたしたちの)　　　　　|_watashitachi no_
+|Their                |彼らの (かれらの)　　　　　　　　|_karera no_
+|Mine                 |私のもの (わたしのもの)　　　　　|_watashi no mono_
+|Yours                |あなたのもの   　　　　　　　　　|_anata no mono_
+|Theirs               |彼らのもの (かれらのもの)　　　　|_karera no mono_
+|Myself               |自分自身 (じぶんじしん)　　　　　|_jibun jishin_
+|Yourself             |あなた自身 (あなたじしん)　　　　|_anata jishin_
+|Himself              |彼自身 (かれじしん)　　　　　　　|_kare jishin_
+|Herself              |彼女自身 (かのじょじしん)　　　　|_kanojo jishin_
+|Ourselves            |私たち自身 (わたしたちじしん)　　|_watashitachi jishin_
+|Themselves           |彼ら自身 (かれらじしん)　　　　　|_karera jishin_
+|No one / Nobody      |誰も～ない (だれも～ない)　　　　|_dare mo ... nai_
+|Anyone / Anybody     |誰か (だれか)　　　　　　　　　　|_dareka_
+|Someone / Somebody   |誰か (だれか)　　　　　　　　　　|_dareka_
+|Everyone / Everybody |みんな・誰でも (だれでも)　　　　|_minna / daredemo_
+|Everything           |全て (すべて)　　　　　　　　　　|_subete_
+|Anything             |何でも (なんでも)・何か (なにか) |_nandemo / nanika_
+|Something            |何か (なにか)　　　　　　　　　　|_nanika_
+|Nothing              |何も～ない (なにも～ない)　　　　|_nani mo ... nai_
+|These                |これら (これら)　　　　　　　　　|_korera_
+|Those                |それら (それら)・あれら (あれら) |_sorera / arera_
+|This                 |これ   　　　　　　　　　　　　　|_kore_
+|That                 |それ・あれ   　　　　　　　　　　|_sore / are_
+|===
+
+NOTE: 日语中，当主语或宾语在上下文中显而易见时，通常会省略。直接使用「私は」或「あなたを」反而可能显得不自然或过度强调。日语中很少直接使用“你”。通常用对方的名字加敬称（如 ~さん）来代替。あなた 也可能在口语中被妻子用来称呼丈夫，类似于中文的“孩子他爸”或“老公”，但语境很关键。没有直接对应 “Mine” (名词性) 的词。通常用 私のもの (watashi no mono——我的东西) 来表达。这些都是文化环境对语言的影响，作者一直在强调文化的重要性，不能按照英语思维照搬照套。
+
+[[P043]] [[P044]] [[P045]] [[P046]]
+
+=== KEY VERBS 
+
+In English, the verb doesn't really change much as you change subjects: I go, you go, he goes, she goes. However, in many languages the verb changes considerably. That is why they call the verb the infinitive form, meaning before changes. For the infinitive form you add the word to before the verb: to . go, to see. Then it is conjugated (or changed) as he goes. All the verbs in this section should be considered as having the word to in from of them. 
+
+Using this key verb short list, you should be able to communicate most of the basic actions you need. There are a few blank forms at the end of the key verb section for you to add your own verbs that do not appear on this list. Also, you can make a list of additional verbs in phase 2, "Expanding Your Vocabulary," for verbs that aren't as commonly used. 
+
+
+****
+TIP: In some languages, simple commands will help (e.g., tell me, show me, take me). There are key things that must be memorized. The trick is to know verbs and nouns; the grammar will follow. Next come adjectives and adverbs. 
+****
+
+[[P047]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+3+^|                          *日语核心动词*
+|*WORD/PHRASE*         |*日本語 (辞书形)*      |**原形读音**
+|(To) Come             |来る　　　　　　　　　  |_kuru_
+|Go                    |行く　　　　　　　　　  |_iku_
+|Eat                   |食べる　　　　　　　　  |_taberu_
+|Drink                 |飲む　　　　　　　　　  |_nomu_
+|Work                  |働く　　　　　　　　　  |_hataraku_
+|Buy                   |買う　　　　　　　　　  |_kau_
+|Sell                  |売る　　　　　　　　　  |_uru_
+|Sleep                 |寝る　　　　　　　　　  |_neru_
+|Play                  |遊ぶ　　　　　　　　　  |_asobu_
+|Give                  |あげる　　　　　　　　  |_ageru_
+|Take                  |取る　　　　　　　　　  |_toru_
+|Think                 |思う　　　　　　　　　  |_omou_
+|Believe               |信じる　　　　　　　　  |_shinjiru_
+|Know[•]               |知っている　　　　　　  |_shitte iru_ (状态) / 知る (shiru - 瞬时)
+|Read                  |読む　　　　　　　　　  |_yomu_
+|Write                 |書く　　　　　　　　　  |_kaku_
+|See                   |見る　　　　　　　　　  |_miru_
+|Watch                 |見る　　　　　　　　　  |_miru_
+|Look                  |見る　　　　　　　　　  |_miru_
+|Hear                  |聞こえる　　　　　　　  |_kikoeru_ (听到) / 聞く (kiku - 听)
+|Listen                |聞く　　　　　　　　　  |_kiku_
+|Smell                 |匂う・嗅ぐ　　　　　　  |_niou_ (散发气味) / kagu (嗅)
+|Taste                 |味わう　　　　　　　　  |_ajiwau_ (品尝)
+|Touch                 |触る　　　　　　　　　  |_sawaru_
+|Make                  |作る　　　　　　　　　  |_tsukuru_
+|Do                    |する　　　　　　　　　  |_suru_
+|Have                  |持っている・ある　　　　|_motte iru / aru_
+|Need                  |必要とする・いる　　　　|_hitsuyō to suru / iru_
+|Want                  |欲しい　　　　　　　　　|_hoshii_
+|Cost                  |かかる　　　　　　　　　|_kakaru_
+|Break                 |壊す　　　　　　　　　　|_kowasu_
+|Learn                 |学ぶ　　　　　　　　　　|_manabu_
+|Study                 |勉強する　　　　　　　　|_benkyō suru_
+|Teach                 |教える　　　　　　　　　|_oshieru_
+|Ask                   |聞く・尋ねる　　　　　　|_kiku / tazuneru_
+|Answer                |答える　　　　　　　　　|_kotaeru_
+|Repair                |修理する　　　　　　　　|_shūri suru_
+|Fix                   |直す　　　　　　　　　　|_naosu_
+|Wash                  |洗う　　　　　　　　　　|_arau_
+|Clean                 |掃除する・きれいにする　|_sōji suru / kirei ni suru_
+|Put (place)           |置く　　　　　　　　　　|_oku_
+|Choose                |選ぶ　　　　　　　　　　|_erabu_
+|Happen                |起こる　　　　　　　　　|_okoru_
+|Live                  |住む・生きる　　　　　　|_sumu / ikiru_
+|Die                   |死ぬ　　　　　　　　　　|_shinu_
+|Find                  |見つける　　　　　　　　|_mitsukeru_
+|Lose                  |失う・なくす　　　　　　|_ushinau / nakusu_
+|Rest                  |休む　　　　　　　　　　|_yasumu_
+|Drive                 |運転する　　　　　　　　|_unten suru_
+|Fly                   |飛ぶ　　　　　　　　　　|_tobu_
+|Sail                  |航海する・帆走する　　　|_kōkai suru / hansō suru_
+|Walk                  |歩く　　　　　　　　　　|_aruku_
+|Run                   |走る　　　　　　　　　　|_hashiru_
+|Ride                  |乗る　　　　　　　　　　|_noru_
+|Stop                  |止まる・止める　　　　　|_tomaru (intransitive) / tomeru (transitive)_
+|Stay                  |泊まる・滞在する　　　　|_tomaru / taizai suru_
+|Hurry                 |急ぐ　　　　　　　　　　|_isogu_
+|Understand            |分かる　　　　　　　　　|_wakaru_
+|Can (be able to)      |できる　　　　　　　　　|_dekiru_
+|Worry                 |心配する　　　　　　　　|_shinpai suru_
+|Fear                  |怖がる・恐れる　　　　　|_kowagaru / osoreru_
+|Fall                  |落ちる　　　　　　　　　|_ochiru_
+|Get up                |起きる　　　　　　　　　|_okiru_
+|Get (obtain)          |もらう・手に入れる　　　|_morau / te ni ireru_
+|Burn                  |燃える・焼ける　　　　　|_moeru_ (intransitive) / _yakeru_ (intransitive, for food/object)
+|Hit                   |打つ・当たる　　　　　　|_utsu / ataru_
+|Hide                  |隠す・隠れる　　　　　　|_kakusu_ (transitive) / _kakureru_ (intransitive)
+|Find                  |見つける　　　　　　　　|_mitsukeru_
+|Enter                 |入る　　　　　　　　　　|_hairu_
+|Exit                  |出る　　　　　　　　　　|_deru_
+|Send                  |送る　　　　　　　　　　|_okuru_
+|Receive               |受け取る・もらう　　　　|_uketoru / morau_
+|Win                   |勝つ　　　　　　　　　　|_katsu_
+|Cost                  |かかる　　　　　　　　　|_kakaru_
+|Try                   |試す・やってみる　　　　|_tamesu / yatte miru_
+|Join                  |参加する　　　　　　　　|_sanka suru_
+|Gather                |集まる・集める　　　　　|_atsumaru_ (intransitive) / _atsumeru_ (transitive)
+|Decide                |決める　　　　　　　　　|_kimeru_
+|Desire                |望む　　　　　　　　　　|_nozomu_
+|Borrow                |借りる　　　　　　　　　|_kariru_
+|Lend                  |貸す　　　　　　　　　　|_kasu_
+|Owe                   |借りがある　　　　　　　|_kari ga aru_
+|Promise               |約束する　　　　　　　　|_yakusoku suru_
+|Rent                  |借りる・賃貸する　　　　|_kariru / chintai suru_
+|Use                   |使う　　　　　　　　　　|_tsukau_
+|Laugh                 |笑う　　　　　　　　　　|_warau_
+|Cry                   |泣く　　　　　　　　　　|_naku_
+|Dream                 |夢を見る　　　　　　　　|_yume o miru_
+|===
+
+[•] Many languages have two words for this. One for people, and one for subjects. 
+
+****
+WARNING: 日语中，使用「・」黑点符号（i:中黒[なかぐろ]）表示并列，表格中的「・」可以表示单词的并列（止まる・止める），也可以表示单个多个假名与某些词汇短语的并列（持っている・ある）。还有容易产生歧义的，像表示 And 并列的这个「と・そして」，它指的是「と」和「そして」两种表达。为了消除歧义特此说明，读者需要自行辨别。
+****
+
+[[P048]] [[P049]] [[P050]] [[P051]] [[P052]] [[P053]] [[P054]] [[P055]] [[P056]] [[P057]]
+ 
+=== KEY NOUNS 
+
+Learning key nouns (or the nouns that are key to your communicating) is probably the single most effective thing you can do. After all, if you can utter the word for hotel, airport, or back in the language of the country you're visiting, you have communicated what you need clearly if not grammatically. 
+
+As with the verbs, there are blank forms at the end of the key noun section for you to add your own key nouns. Also you can make a list of less common nouns in phase 2. 
+
+****
+TIP: When you are struggling with a word, try using memory keys, such as how a word sounds or what it looks like or reminds you of. If the word for milk sounds like cat, then think: a cat drinks milk. That will cue you to the sound of the word and help you to remember it if it doesn't in fact trigger the exact word itself right away. Be creative in associating whatever the tricky word reminds you of to what that word actually means. If a word doesn't look like something to you, then listen to it ... take a few moments, play with it. Something will click, and then you'll have it. 
+****
+
+[[P058]]
+[%autowidth%header,cols="6",grid="cols"]
+|===
+|*WORD/PHRASE* |*日本語* |*罗马音*　　|*WORD/PHRASE* |*日本語* |*罗马音*
+|Person             |人　　　　　　　　|_hito_
+|Place              |場所　　　　　　　|_ba-sho_
+|Thing              |物　　　　　　　　|_mo-no_
+|Man                |男　　　　　　　　|_o-to-ko_
+|Woman              |女　　　　　　　　|_on-na_
+|Child              |子供　　　　　　　|_ko-do-mo_
+|Hotel              |ホテル　　　　　　|_ho-te-ru_
+|House              |家　　　　　　　　|_i-e_
+|Restaurant         |レストラン　　　　|_re-su-to-ra-n_
+|Airport            |空港　　　　　　　|_kū-kō_
+|Bus station        |バス停　　　　　　|_ba-su-tei_
+|Train station      |駅　　　　　　　　|_e-ki_
+|Airplane           |飛行機　　　　　　|_hi-kō-ki_
+|Train              |電車　　　　　　　|_den-sha_
+|Bus                |バス　　　　　　　|_ba-su_
+|Car                |車　　　　　　　　|_ku-ru-ma_
+|Bicycle            |自転車　　　　　　|_ji-ten-sha_
+|Boat               |ボート・船　　　　|_bo-to / fu-ne_
+|Taxi               |タクシー　　　　　|_ta-ku-shi-_
+|Tree               |木　　　　　　　　|_ki_
+|Animal             |動物　　　　　　　|_do-u-bu-tsu_
+|Dog                |犬　　　　　　　　|_i-nu_
+|Cat                |猫　　　　　　　　|_ne-ko_
+|Bird               |鳥　　　　　　　　|_to-ri_
+|Fish               |魚　　　　　　　　|_sa-ka-na_
+|Food               |食べ物　　　　　　|_ta-be-mo-no_
+|Water              |水　　　　　　　　|_mi-zu_
+|Meat               |肉　　　　　　　　|_ni-ku_
+|Chicken            |鶏肉　　　　　　　|_to-ri-ni-ku_
+|Beef               |牛肉　　　　　　　|_gyu-u-ni-ku_
+|Pork               |豚肉　　　　　　　|_bu-ta-ni-ku_
+|Egg                |卵　　　　　　　　|_ta-ma-go_
+|Coffee             |コーヒー　　　　　|_ko-o-hi-i_
+|Milk               |牛乳・ミルク　　　|_gyuunyuu / miruku_
+|Lunch              |昼ご飯　　　　　　|_hi-ru-go-ha-n_
+|Breakfast          |朝ご飯　　　　　　|_a-sa-go-ha-n_
+|Morning            |朝　　　　　　　　|_a-sa_
+|Afternoon          |午後　　　　　　　|_go-go_
+|Night              |夜　　　　　　　　|_yo-ru_
+|Evening            |夕方　　　　　　　|_yu-u-ga-ta_
+|Day                |日　　　　　　　　|_hi_
+|Week               |週　　　　　　　　|_shu-u_
+|Month              |月　　　　　　　　|_tsu-ki_
+|Year               |年　　　　　　　　|_to-shi_
+|Telephone          |電話　　　　　　　|_de-n-wa_
+|Radio              |ラジオ　　　　　　|_ra-ji-o_
+|Air Conditioner    |エアコン　　　　　|_e-a-ko-n_
+|Bed                |ベッド　　　　　　|_be-ddo_
+|Room               |部屋　　　　　　　|_he-ya_
+|Kitchen            |台所・キッチン　　|_daidokoro / kitchin_
+|Bathroom/toilet    |浴室・トイレ　　　|_yokushitsu / toire_
+|Table              |テーブル　　　　　|_te-e-bu-ru_
+|Chair              |椅子　　　　　　　|_i-su_
+|Window             |窓　　　　　　　　|_ma-do_
+|Door               |ドア　　　　　　　|_do-a_
+|Floor              |床　　　　　　　　|_yu-ka_
+|Walls              |壁　　　　　　　　|_ka-be_
+|Roof               |屋根　　　　　　　|_ya-ne_
+|Ceiling            |天井　　　　　　　|_te-n-jo-u_
+|Money              |お金　　　　　　　|_o-ka-ne_
+|Bank               |銀行　　　　　　　|_gi-n-ko-u_
+|Market             |市場　　　　　　　|_i-chi-ba_
+|Garage             |車庫・ガレージ　　|_shako / gareeji_
+|Street             |通り　　　　　　　|_to-o-ri_
+|Highway            |高速道路　　　　　|_kousoku-douro_
+|Map                |地図　　　　　　　|_chi-zu_
+|Paper              |紙　　　　　　　　|_ka-mi_
+|Pen                |ペン　　　　　　　|_pe-n_
+|Sun                |太陽　　　　　　　|_ta-i-yo-u_
+|Rain               |雨　　　　　　　　|_a-me_
+|Snow               |雪　　　　　　　　|_yu-ki_
+|Clouds             |雲　　　　　　　　|_ku-mo_
+|Doctor             |医者　　　　　　　|_i-sha_
+|Medicine           |薬　　　　　　　　|_ku-su-ri_
+|Hospital           |病院　　　　　　　|_byo-u-i-n_
+|Dentist            |歯医者　　　　　　|_ha-i-sha_
+|Face               |顔　　　　　　　　|_ka-o_
+|Head               |頭　　　　　　　　|_a-ta-ma_
+|Jaw                |顎　　　　　　　　|_a-go_
+|Hair               |髪　　　　　　　　|_ka-mi_
+|Neck               |首　　　　　　　　|_ku-bi_
+|Waist              |腰　　　　　　　　|_ko-shi_
+|Stomach/abdomen    |お腹　　　　　　　|_o-na-ka_
+|Leg                |足　　　　　　　　|_a-shi_
+|Foot               |足　　　　　　　　|_a-shi_
+|Knee               |膝　　　　　　　　|_hi-za_
+|Ankle              |足首　　　　　　　|_a-shi-ku-bi_
+|Thigh              |太もも　　　　　　|_fu-to-mo-mo_
+|Toe                |足の指　　　　　　|_a-shi-no-yu-bi_
+|Arm                |腕　　　　　　　　|_u-de_
+|Hand               |手　　　　　　　　|_te_
+|Elbow              |肘　　　　　　　　|_hi-ji_
+|Finger             |指　　　　　　　　|_yu-bi_
+|Eye                |目　　　　　　　　|_me_
+|Ear                |耳　　　　　　　　|_mi-mi_
+|Nose               |鼻　　　　　　　　|_ha-na_
+|Mouth              |口　　　　　　　　|_ku-chi_
+|Tongue             |舌　　　　　　　　|_shi-ta_
+|Tooth              |歯　　　　　　　　|_ha_
+|Clothing           |服　　　　　　　　|_fu-ku_
+|Shirt              |シャツ　　　　　　|_sha-tsu_
+|Pants              |ズボン　　　　　　|_zu-bo-n_
+|Dress              |ワンピース　　　　|_wa-n-pi-i-su_
+|Underwear          |下着　　　　　　　|_shi-ta-gi_
+|Shoes              |靴　　　　　　　　|_ku-tsu_
+|Belt               |ベルト　　　　　　|_be-ru-to_
+|Coat               |コート　　　　　　|_ko-o-to_
+|Hat                |帽子　　　　　　　|_bo-u-shi_
+|Laundry            |洗濯物　　　　　　|_sentakumono_
+|Umbrella           |傘　　　　　　　　|_ka-sa_
+|Reading Glasses    |眼鏡　　　　　　　|_me-ga-ne_
+|Cup                |カップ　　　　　　|_ka-ppu_
+|Glass              |グラス　　　　　　|_gu-ra-su_
+|Plate              |皿　　　　　　　　|_sa-ra_
+|Fork               |フォーク　　　　　|_fo-o-ku_
+|Knife              |ナイフ　　　　　　|_na-i-fu_
+|Spoon              |スプーン　　　　　|_su-pu-u-n_
+|Napkin             |ナプキン　　　　　|_na-pu-ki-n_
+|Bath               |お風呂　　　　　　|_o-fu-ro_
+|Sink/faucet        |流し・蛇口　　　　|_nagashi / jaguchi_
+|Blanket            |毛布　　　　　　　|_mo-u-fu_
+|Pillow             |枕　　　　　　　　|_ma-ku-ra_
+|Book               |本　　　　　　　　|_ho-n_
+|Office             |事務所　　　　　　|_ji-mu-sho_
+|Building           |建物　　　　　　　|_ta-te-mo-no_
+|Color              |色　　　　　　　　|_i-ro_
+|White              |白　　　　　　　　|_shi-ro_
+|Black              |黒　　　　　　　　|_ku-ro_
+|Gray               |灰色　　　　　　　|_ha-i-i-ro_
+|Yellow             |黄色　　　　　　　|_ki-i-ro_
+|Orange             |オレンジ　　　　　|_o-re-n-ji_
+|Red                |赤　　　　　　　　|_a-ka_
+|Blue               |青　　　　　　　　|_a-o_
+|Green              |緑　　　　　　　　|_mi-do-ri_
+|Gold               |金色　　　　　　　|_ki-n-i-ro_
+|Silver             |銀色　　　　　　　|_gi-n-i-ro_
+|Shape              |形　　　　　　　　|_ka-ta-chi_
+|Circle             |丸　　　　　　　　|_ma-ru_
+|Square             |四角　　　　　　　|_shi-ka-ku_
+|Box                |箱　　　　　　　　|_ha-ko_
+|Rectangle          |長方形　　　　　　|_chouhoukei_
+|Triangle           |三角形　　　　　　|_sankakukei_
+|Height             |高さ　　　　　　　|_ta-ka-sa_
+|Weight             |重さ　　　　　　　|_o-mo-sa_
+|Texture            |手触り・質感　　　|_tezawa-ri / shitsukan_
+|||
+|===
+
+[[P059]] [[P060]] [[P061]] [[P062]] [[P063]] [[P064]] [[P065]] [[P066]] [[P067]] [[P068]] [[P069]] [[P070]] [[P071]] [[P072]] [[P073]]
+
+== Day 4 
+
+1. Conjunctions 
+2. Adjectives 
+3. Adverbs 
+4. Prepositions
+
+As you recall, conjunctions are the joining words. In English, there are basically two types of conjunctions. Coordinating conjunctions (and, or, if, but) connect sentences, clauses, phrases or words. Subordinating conjunctions (although, because, after) introduce dependent (or subordinate) clauses. 
+
+[[P074]]
+=== CONJUNCTIONS 
+
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*     |*日本語*              |*ローマ字*
+|And               |と・そして　　　　　　 |_to・so-shi-te_
+|Or                |か・または　　　　　　 |_ka・ma-ta-wa_
+|If                |もし～なら・たら　　　 |_mo-shi ~ na-ra・-ta-ra_
+|But               |しかし・けど　　　　　 |_shi-ka-shi・ke-do_
+|Nor               |も～ない　　　　　　　 |_mo ~ na-i_
+|With              |と一緒に・で　　　　　 |_to is-sho-ni・de_
+|Unless            |～ない限り　　　　　　 |_~ na-i ka-gi-ri_
+|Before            |前に　　　　　　　　　 |_mae-ni_
+|Although          |けれども・のに　　　　 |_ke-re-do-mo・no-ni_
+|However           |しかしながら　　　　　 |_shi-ka-shi-na-ga-ra_
+|As (because)      |ので・から　　　　　　 |_no-de・ka-ra_
+|Since (because)   |～だから・～から　　　 |_~ da-ka-ra・~ ka-ra_
+|Therefore         |従って　　　　　　　　 |_shi-ta-gat-te_
+|Because           |なぜなら　　　　　　　 |_na-ze-na-ra_
+|Whether           |かどうか　　　　　　　 |_ka dō ka_
+|Until             |まで　　　　　　　　　 |_ma-de_
+|In order that     |～ように　　　　　　　 |_~ yō-ni_
+|As soon as        |～するとすぐに　　　　 |_~ su-ru to su-gu ni_
+|As long as        |～ない限り・～する限り |_~ na-i ka-gi-ri・~ su-ru ka-gi-ri_
+|Now that          |～だから・～以上は　　 |_~ da-ka-ra・~ i-jō-wa_
+|===
+
+[[P075]] [[P076]] [[P077]]
+
+=== ADJECTIVES 
+
+Adjectives turn plain nouns into descriptive ones, adding color and detail to speech. In English, adjectives can come before the noun or after the linking verb (the beautiful sunset; the sunset was beautiful), but both still modify the noun, sun set. Their placement varies with other languages. 
+
+There are three things that you can do to make learning adjectives easier: 
+
+1. Learn the suffixes that turn words into adjectives in the target language. These suffixes are usually listed in the appropriate section in a grammar book. The make building words from root stems very easy. 
+2. Learn the comparative and superlative forms of adjectives (good, better, best). 
+3. Learn adjectives in opposites for easier retention (hot, cold). (More on this in the section on antonyms.) 
+
+[[P078]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*                |*日本語*        |*ローマ字*
+|Good / bad                   |良い・悪い　　　 |_yo-i_・_wa-ru-i_
+|High / low                   |高い・低い　　　 |_ta-ka-i_・_hi-ku-i_
+|Large / small                |大きい・小さい　 |_ō-ki-i_・_chii-sa-i_
+|Thick / thin                 |厚い・薄い　　　 |_a-tsu-i_・_u-su-i_
+|Same / different             |同じ・違う　　　 |_o-na-ji_・_chi-gau_
+|Light / dark (brightness)    |明るい・暗い　　 |_a-ka-ru-i_・_ku-ra-i_
+|Light / heavy (weight)       |軽い・重い　　　 |_ka-ru-i_・_o-mo-i_
+|Full / empty                 |いっぱい・空っぽ |_ip-pai_・_ka-rap-po_
+|Hot / cold (objects/weather) |熱い・冷たい　　 |_a-tsu-i_・_tsu-me-ta-i_
+|Pretty / ugly                |綺麗・醜い　　　 |_ki-rei_・_mi-ni-ku-i_
+|Warm / cool                  |温かい・涼しい　 |_a-ta-ta-ka-i_・_su-zu-shii_
+|Many / few                   |多い・少ない　　 |_ō-i_・_su-ku-na-i_
+|Short / long (length)        |短い・長い　　　 |_mi-ji-ka-i_・_na-ga-i_
+|First / last                 |最初・最後　　　 |_sai-sho_・_sai-go_
+|Above / below                |上・下　　　　　 |_u-e_・_shi-ta_
+|Ahead / behind               |前・後ろ　　　　 |_mae_・_u-shi-ro_
+|In / out                     |中・外　　　　　 |_na-ka_・_so-to_
+|Happy / sad                  |嬉しい・悲しい　 |_u-re-shii_・_ka-na-shii_
+|Fast / slow                  |速い・遅い　　　 |_ha-ya-i_・_o-so-i_
+|Easy / difficult             |簡単・難しい　　 |_kan-tan_・_mu-zu-ka-shii_
+|Hard / soft                  |硬い・柔らかい　 |_ka-ta-i_・_ya-wa-ra-ka-i_
+|Wet / dry                    |濡れた・乾いた　 |_nu-re-ta_・_ka-wa-i-ta_
+|Smooth / rough               |滑らか・粗い　　 |_na-me-ra-ka_・_a-ra-i_
+|Tight / loose                |きつい・緩い　　 |_ki-tsu-i_・_yu-ru-i_
+|Far / near                   |遠い・近い　　　 |_tō-i_・_chi-ka-i_
+|Young / old                  |若い・年老いた　 |_wa-ka-i_・_to-shi-o-i-ta_
+|Weak / strong                |弱い・強い　　　 |_yo-wa-i_・_tsu-yo-i_
+|Left / right                 |左・右　　　　　 |_hi-da-ri_・_mi-gi_
+|Up / down                    |上がる・下がる　 |_a-ga-ru_・_sa-ga-ru_
+|Under / over                 |下に・上に　　　 |_shi-ta-ni_・_u-e-ni_
+|Rich / poor                  |お金持ち・貧乏　 |_o-ka-ne-mo-chi_・_bin-bō_
+
+3+^|*形容詞追加*
+|New / old                    |新しい・古い　　　　　　　　 |_a-ta-ra-shii_・_fu-ru-i_
+|Wide / narrow                |広い・狭い　　　　　　　　　 |_hi-ro-i_・_se-ma-i_
+|Deep / shallow               |深い・浅い　　　　　　　　　 |_fu-ka-i_・_a-sa-i_
+|Sweet / bitter               |甘い・苦い　　　　　　　　　 |_a-ma-i_・_ni-ga-i_
+|Salty / sour                 |塩辛い・酸っぱい　　　　　　 |_shi-o-ka-ra-i_・_sup-pa-i_
+|Delicious / awful            |美味しい・まずい　　　　　　 |_o-i-shii_・_ma-zu-i_
+|Interesting / boring         |面白い・つまらない　　　　　 |_o-mo-shi-ro-i_・_tsu-ma-ra-na-i_
+|Fun / hard (as in tough)     |楽しい・辛い　　　　　　　　 |_ta-no-shii_・_tsu-ra-i_
+|Relieved / anxious, worried  |安心・不安・心配　　　　　　 |_anshin_・_fuan_・_shinpai_
+|Expensive / cheap            |高い・安い　　　　　　　　　 |_ta-ka-i_・_ya-su-i_
+|Bright / dim                 |輝いている・薄暗い　　　　　 |_ka-ga-ya-i-te-i-ru_・_u-su-gu-ra-i_
+|Clear / vague                |はっきりしている・曖昧　　　 |_hak-kiri shi-te-i-ru_・_ai-mai_
+|Safe / dangerous             |安全・危険　　　　　　　　　 |_an-zen_・_ki-ken_
+|Convenient / inconvenient    |便利・不便　　　　　　　　　 |_ben-ri_・_fu-ben_
+|Important / trivial          |大切・些細　　　　　　　　　 |_tai-setsu_・_sa-sai_
+|Necessary / unnecessary      |必要・不要　　　　　　　　　 |_hi-tsu-yō_・_fu-yō_
+|Possible / impossible        |可能・不可能　　　　　　　　 |_ka-nō_・_fu-ka-nō_
+|Early / late                 |早い・遅い　　　　　　　　　 |_ha-ya-i_・_o-so-i_
+|Noisy / quiet                |うるさい・静か　　　　　　　 |_u-ru-sa-i_・_shi-zu-ka_
+|Busy (with people/places) / empty |混んでいる・空いている |_kon-de-i-ru_・_a-i-te-i-ru_
+|Skilled / unskilled          |上手・下手　　　　　　　　　 |_jō-zu_・_he-ta_
+|Loved / hated                |人気・嫌われている　　　　　 |_nin-ki_・_ki-ra-ware-te-i-ru_
+|===
+
+
+[[P079]] [[P080]] [[P081]] [[P082]] [[P083]] [[P084]] [[P085]]
+
+=== ADVERBS 
+
+An adverb typically modifies a verb, an adjective, another adverb, a preposition, a phrase, a clause, or a sentence. Adverbs typically express quality, place, time, degree, number, cause, opposition, affirmation, or denial. In English, the same word can often function as an adverb or adjective, such as high (the plane is high; the plane flew high). Adverbs can also serve to connect, and their function is sometimes confused with that of a preposition. 
+
+As with adjectives, the learning of adverbs can be furthered in three ways: 
+
+1.  Learn the suffixes that turn words into adverbs. In English, adverbs are often formed by adding _ly_ to an adjective (slow + ly = slowly). 
+2.  Learn the comparative and superlative forms of adverbs (quickly, more quickly, most quickly). 
+3.  Learn adverbs in opposite pairs when applicable for greater efficiency (quickly/ slowly). 
+
+[[P086]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*                |*日本語*              |*ローマ字*
+|Inside / Outside             |中・外　　　　　　　　 |_na-ka_・_so-to_
+|Opposite / Beside            |反対・隣　　　　　　　 |_han-tai_・_to-na-ri_
+|Through                      |〜を通って　　　　　　 |_~ o tō-tte_
+|Away                         |離れて・向こうへ　　　 |_ha-na-re-te_・_mu-kō e_
+|Now / Later                  |今・後で　　　　　　　 |_i-ma_・_a-to de_
+|Probably                     |多分　　　　　　　　　 |_ta-bun_
+|Possibly                     |もしかすると　　　　　 |_mo-shi-ka-su-ru to_
+|Rather                       |むしろ　　　　　　　　 |_mu-shi-ro_
+|Instead                      |代わりに　　　　　　　 |_ka-wa-ri ni_
+|Between                      |〜の間に　　　　　　　 |_~ no a-i-da ni_
+|About (approximately)        |約・くらい　　　　　　 |_ya-ku_・_ku-rai_
+|Only (just)                  |だけ・しか（〜ない）　 |_da-ke_・_shi-ka (~ na-i)_
+|Again                        |また・再び　　　　　　 |_ma-ta_・_fu-ta-ta-bi_
+|Very                         |とても・非常に　　　　 |_to-te-mo_・_hi-jō-ni_
+|Never / Always               |決して〜ない・いつも　 |_ke-sshi-te ~ na-i_・_i-tsu-mo_
+|Together                     |一緒に　　　　　　　　 |_is-sho-ni_
+|Above all                    |何よりも　　　　　　　 |_na-ni-yo-ri-mo_
+|At last                      |ついに　　　　　　　　 |_tsu-i-ni_
+|Little (a little)            |少し　　　　　　　　　 |_su-ko-shi_
+|Perhaps                      |たぶん・もしかして　　 |_ta-bun_・_mo-shi-ka-shi-te_
+|Each                         |それぞれ　　　　　　　 |_so-re-zo-re_
+|Some (a few)                 |いくつか　　　　　　　 |_i-ku-tsu-ka_
+|Slowly / Quickly             |ゆっくり・早く　　　　 |_yuk-kuri_・_ha-ya-ku_
+|Fair / Unfair                |公平・不公平　　　　　 |_kō-hei_・_fu-kō-hei_
+|Cheaply / Costly             |安く・高く　　　　　　 |_ya-su-ku_・_ta-ka-ku_
+|Rarely / Often               |めったに〜ない・よく　 |_met-ta ni ~ na-i_・_yo-ku_
+|Early / Late                 |早く・遅く　　　　　　 |_ha-ya-ku_・_o-so-ku_
+|Straight                     |まっすぐ　　　　　　　 |_mass-gu_
+|Fast / Slow                  |速く・遅く　　　　　　 |_ha-ya-ku_・_o-so-ku_
+|Bright (light)               |明るい　　　　　　　　 |_a-ka-ru-i_
+|Close (near)                 |近い　　　　　　　　　 |_chi-ka-i_
+|Deep                         |深い　　　　　　　　　 |_fu-ka-i_
+|Direct                       |直接　　　　　　　　　 |_choku-setsu_
+|Even (level)                 |平ら・均等　　　　　　 |_tai-ra_・_kin-tō_
+|First / Last                 |最初・最後　　　　　　 |_sai-sho_・_sai-go_
+|Hard / Soft                  |硬い・柔らかい　　　　 |_ka-ta-i_・_ya-wa-ra-ka-i_
+|High / Low                   |高い・低い　　　　　　 |_ta-ka-i_・_hi-ku-i_
+|Loud                         |うるさい・大きい（声） |_u-ru-sa-i_・_ō-kii (koe)_
+|Quick                        |速い　　　　　　　　　 |_ha-ya-i_
+|Right / Left                 |右・左　　　　　　　　 |_mi-gi_・_hi-da-ri_
+|Right / Wrong                |正しい・間違い　　　　 |_ta-da-shii_・_ma-chi-gai_
+|Rough / Smooth               |粗い・滑らか　　　　　 |_a-ra-i_・_na-me-ra-ka_
+|Sharp                        |鋭い　　　　　　　　　 |_su-ru-do-i_
+|Tight / Loose                |きつい・緩い　　　　　 |_ki-tsu-i_・_yu-ru-i_
+|Here / There                 |ここ・そこ・あそこ　　 |_ko-ko_・_so-ko_・_a-so-ko_
+|Everywhere / Nowhere         |どこでも・どこも〜ない |_do-ko de-mo_・_do-ko mo ~ na-i_
+|Anywhere                     |どこでも・どこか　　　 |_do-ko de-mo_・_do-ko-ka_
+|Somewhere                    |どこか　　　　　　　　 |_do-ko-ka_
+|Never / Always               |決して〜ない・いつも　 |_ke-sshi-te ~ na-i_・_i-tsu-mo_
+|Today / Tomorrow / Yesterday |今日・明日・昨日　　　 |_kyō_・_a-shita_・_ki-nō_
+|More / Less                  |もっと・より少ない　　 |_mot-to_・_yo-ri su-ku-na-i_
+|===
+
+
+[[P087]] [[P088]] [[P089]] [[P090]] [[P091]] [[P092]] [[P093]]
+
+=== PREPOSITIONS 
+
+In some languages, including English, prepositions connect a noun, a pronoun, or a noun phrase to a verb (she drove by me), to a noun (the smell of fresh bread), or to an adjective (old in age). As you can see, many of the prepositions listed here can also function as adverbs in English, and that is true in other languages as well. So you have to note the word's use in a sentence to know whether it is functioning as an adverb or preposition. 
+
+[[P094]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*                |*日本語*                 |*ローマ字*
+|For (purpose)                |～のために　　　　　　　　 |~ _no ta-me ni_
+|For (time/duration)          |～の間・～間　　　　　　　 |~ _no a-i-da_・_~ kan_
+|In (time)                    |～に・～で　　　　　　　　 |~ _ni_・_~ de_
+|In (place inside)            |～の中に　　　　　　　　　 |~ _no na-ka ni_
+|At (time/place)              |～に　　　　　　　　　　　 |~ _ni_
+|By (means/agent)             |～で・～によって　　　　　 |~ _de_・_~ ni yo-tte_
+|By (near/beside)             |～のそばに　　　　　　　　 |~ _no so-ba ni_
+|To (direction)               |～へ・～に　　　　　　　　 |~ _e_・_~ ni_
+|On (surface/attached)        |～の上に　　　　　　　　　 |~ _no u-e ni_
+|From (origin/source)         |～から　　　　　　　　　　 |~ _ka-ra_
+|With (accompaniment)         |～と一緒に・～と　　　　　 |~ _to is-sho-ni_・_~ to_
+|With (using/instrument)      |～で　　　　　　　　　　　 |~ _de_
+|Within (a period/boundary)   |～以内に　　　　　　　　　 |~ _i-nai ni_
+|Among                        |～の中で　　　　　　　　　 |~ _no na-ka de_
+|Around (location)            |～の周りに　　　　　　　　 |~ _no ma-wa-ri ni_
+|Around (approximate time)    |～ごろ・～くらい　　　　　 |~ _go-ro_・_~ ku-rai_
+|During                       |～の間に　　　　　　　　　 |~ _no a-i-da ni_
+|Between                      |～の間に　　　　　　　　　 |~ _no a-i-da ni_
+|Except for                   |～を除いて　　　　　　　　 |~ _o no-zo-i-te_
+|Inside                       |～の中に　　　　　　　　　 |~ _no na-ka ni_
+|Opposite                     |～の向かい側に　　　　　　 |~ _no mu-kai-ga-wa ni_
+|Beside                       |～の隣に　　　　　　　　　 |~ _no to-na-ri ni_
+|Through (via)                |～を通って　　　　　　　　 |~ _o tō-tte_
+|Toward                       |～のほうへ・～に向かって　 |~ _no hō e_・_~ ni mu-kat-te_
+|Unless                       |～ない限り　　　　　　　　 |~ _na-i ka-gi-ri_
+|While (during)               |～している間に　　　　　　 |~ _shi-te i-ru a-i-da ni_
+|Instead of                   |～の代わりに　　　　　　　 |~ _no ka-wa-ri ni_
+|According to                 |～によると・～次第で　　　 |~ _ni yo-ru to_・_~ shi-dai de_
+|Against (oppose/contact)     |～に対して・～に反して・～にもたれて |~ _ni tai-shi-te_・_~ ni han-shi-te_・_~ ni mo-ta-re-te_
+|About (regarding)            |～について　　　　　　　　 |~ _ni tsu-i-te_
+|About (approximately)        |約・～くらい　　　　　　　 |_ya-ku_・_~ ku-rai_
+|===
+
+[[P096]] [[P095]] [[P097]]
+
+== Days 5
+
+1. Synonyms 
+2. Antonyms 
+3. Numbers, time, weather 
+4. Commands/imperatives 
+
+Beginning with day five we leave the primary parts of a sentence and go on to other nuances of language that can make learning a language either easier or harder for you, depending on the language itself and the way you approach it. My approach stresses learning only what you really need to know, based on your individual needs, and the simple rules that apply most of the time. 
+
+[[P098]]
+
+=== SYNONYMS 
+
+As stated in the "Key Words for Words" section, synonyms are words that are similar in meaning. Though differences may exist, they are so subtle as to be imperceptible to most people. We talked about synonyms when we were listing adjectives and adverbs, but synonyms can be nouns, pronouns, and verbs as well as adjectives or adverbs. 
+
+Anytime you find a synonym that is easier for you to remember than the real word you are searching for, substitute it. You'll probably be close enough in meaning to get your point across. If your grammar book has a section for synonyms, use them to add to the your collection for memorization on the following pages or in your notebook. 
+
+[[P099]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*        |*日本語*              |*ローマ字*
+|Road / route         |道・道順　　　　　　　 |_mi-chi_・_mi-chi-jun_
+|Country / nation     |国・国家　　　　　　　 |_ku-ni_・_kok-ka_
+|City / town          |都市・町　　　　　　　 |_to-shi_・_ma-chi_
+|Work / labor         |仕事・労働　　　　　　 |_shi-go-to_・_rō-dō_
+|Market / store       |市場・店　　　　　　　 |_i-chi-ba_・_mi-se_
+|Automobile / car     |自動車・車　　　　　　 |_ji-dō-sha_・_ku-ru-ma_
+|Medium / average     |普通・中　　　　　　　 |_fu-tsū_・_na-ka (or chū)_
+|Large / big          |大きい・巨大　　　　　 |_ō-ki-i_・_kyodai_
+|Happy / glad         |嬉しい・幸せ　　　　　 |_u-re-shii_・_shi-a-wa-se_
+|Angry / mad          |怒ってい・キレる　　　 |_o-kot-te i-ru・_kireru_ 
+|Restaurant / cafe    |レストラン・喫茶店　　 |_re-su-to-ran_・_kis-sa-ten_
+|===
+
+[[P100]] [[P101]] [[P102]] [[P103]]
+
+=== ANTONYMS
+
+Antonyms are the opposite of synonyms-they are words with opposite meanings (hot/ cold). As with synonyms, antonyms can be nouns, pronouns, and verbs, as well as adjectives and adverbs. 
+
+Always try to learn your words in pairs and you double your retention. For example, if you need to know the word for to draw, you should also look up the word for to erase. 
+
+We have already listed may antonyms in the adjective and adverb section, but use the following pages to record other pairs that you may need in your travels. Or you can list them in your notebook. 
+
+[[P104]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*                |*日本語*        |*ローマ字*
+|Late / early                 |遅い・早い　　　 |_o-so-i_・_ha-ya-i_
+|Hot / cold (weather)         |暑い・寒い　　　 |_a-tsu-i_・_sa-mu-i_
+|Hot / cold (object/thing)    |熱い・冷たい　　 |_a-tsu-i_・_tsu-me-ta-i_
+|Good / bad                   |良い・悪い　　　 |_yo-i_・_wa-ru-i_
+|Peace / war                  |平和・戦争　　　 |_hei-wa_・_sen-sō_
+|Friendly / mean              |親切・意地悪　　 |_shin-setsu_・_i-ji-wa-ru_
+|Clean / dirty                |きれい・汚い　　 |_ki-re-i_・_ki-ta-na-i_
+|Agree / disagree             |賛成・反対　　　 |_san-sei_・_han-tai_
+|Pleased / displeased         |喜ぶ・不快　　　 |_yoro-ko-bu_・_fu-kai_
+|Tired / rested               |疲れた・休んだ　 |_tsu-ka-re-ta_・_ya-sun-da_
+|===
+
+[[P105]] [[P106]] [[P107]]
+
+=== NUMBERS, TIME, WEATHER 
+
+These are standard categories that every one focuses on. I put them here as a matter of protocol for those who want to learn them. However, I encourage you to ask yourself, "When was the last time I asked anyone for the time, what date it is, or how the weather is?" The weather words alone can kill ya. I say skip 'em, but if you don't want to, look up the ones you think are essential to your travels and include just those. 
+
+[[P108]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*     |*日本語*        |*ローマ字*
+|1 (one)           |一　　　　　　　 |_ichi_
+|2 (two)           |二　　　　　　　 |_ni_
+|3 (three)         |三　　　　　　　 |_san_
+|4 (four)          |四　　　　　　　 |_shi_・_yon_
+|5 (five)          |五　　　　　　　 |_go_
+|6 (six)           |六　　　　　　　 |_roku_
+|7 (seven)         |七　　　　　　　 |_shichi_・_nana_
+|8 (eight)         |八　　　　　　　 |_hachi_
+|9 (nine)          |九　　　　　　　 |_ku_・_kyuu_
+|1O (ten)          |十　　　　　　　 |_juu_
+|===
+
+[[P109]] [[P110]] [[P111]]
+
+=== COMMANDS/IMPERATIVES 
+
+You might need these for emphasis, especially with taxi drivers or other insistent vendors or service providers. Look up the rules for the language you wish to learn. If they are too complex, skip 'em. Just write down the key ones such as Stop! 
+
+[[P112]]
+
+[%autowidth%header,cols="3",grid="rows"]
+|===
+|*WORD/PHRASE*          |*日本語*               |*ローマ字*
+|Stop!                  |止まれ！　　　　　　　　 |_to-ma-re!_
+|Go!                    |行け！　　　　　　　　　 |_i-ke!_
+|Take me to the hotel.  |ホテルまで連れて行って。 |_ho-te-ru ma-de tsu-re-te i-tte._
+|Bring me the check.    |お会計をお願いします。　 |_o-kai-kei o o-ne-gai-shi-ma-su._
+|Wait here.             |ここで待って。　　　　　 |_ko-ko de mat-te._
+|Don't do that.         |やめて。　　　　　　　　 |_ya-me-te._
+|Shut up.               |黙って。　　　　　　　　 |_da-mat-te._
+|Answer me.             |答えて。　　　　　　　　 |_ko-ta-e-te._
+|===
+
+****
+TIP: 轻到重的表达“别吵”：i:静[しづ]かにして（礼貌）、i:黙[だま]って（你闭嘴吧，朋友间半开玩笑）、うるさい（你给我闭嘴，吵死了）、i:[だま]れ（闭嘴！非常粗暴，几乎等于骂人）。
+****
+
+[[P113]]　[[P114]]　[[P115]]
+
+== Days 6 and 7 
+
+Grammar-Write as much down as you can stand on day six so that you can finish the rest on day seven. Use the rest of day seven to review all your work. 
+
+A. Past-tense rules 
+B. Present-tense rules 
+C. Future-tense rules 
+D. Case 
+E. Gender 
+F. Plural and singular (number) 
+G. Articles 
+H. Possession 
+
+[[P116]]
+
+=== GRAMMAR 
+
+****
+TIP: Learn to conjugate helping verbs (to be, to do, to have, to want) and use them with infinitives and gerunds to avoid having to conjugate every verb. 
+****
+
+This is where it starts getting tougher, where you stop memorizing words and start learning something about the mechanics of the target language and why you make certain changes to indicate tense, case, gender, plurals, and possession Again, remember that how much grammar you should learn depends on the level of functionality or proficiency in the language you need to accomplish your mission. 
+
+日语有两点是出了名的麻烦的：➊汉字读音规律性极差；➋动词变位 (Conjugation) 极度繁琐。尽管日语没有像英语那样的时态上的困扰，但是动词变形的复杂度要大于英语的动词变形＋人称变化＋时态等等的总和。总的来说英语是“助动词堆叠 + 人称变化”复杂，日语是“动词词尾变化种类”复杂。日语不仅动词有变形，形容词通用有变形。日语还有什么词没有变形的吗？确实日语几乎什么词都可能有变形，但变形最少、最稳定的是副词 / 连体词 / 感叹词（可视为不变形）。连体词：この・その・あの・どの 完全不变；副词：とても・ゆっくり・もっと 基本不变，极少数可加「に」「と」；接续词：しかし・だから・でも 不变形，只负责连接句子成分；感叹词：あっ・わあ・おい 完全独立也不变形。真正需要花精力掌握的变形也是最重要的内容：动词（五段／一段／カ変／サ変）、い形容词、助动词（たい・ない・ます・だ・です）。日语里真正主动变形的只有：*动词* 和 *い形容词*。其他都是 **助动词**（だ・です・ます・たい・ない）在变。所谓**主动变形**指的是：动词有自己的词尾变化，不是靠后面挂助动词进行变形。
+
+日语的底层系统就是黏着语言模型，动词的变形充当了胶水的功能，通过不同的变形来连接不同形式的句子成分。日语还有敬体（通过敬体助动词表达）、还有有限的时态（非过去、过去）也是通过助动词来表达。整个系统的所有材料就像是在搭积木一样，根据不同的需要，将不同的词汇、词汇的变形组装（连接）成句子。举个例子来说：「作る」动词，这是它的原型（辞書形），意思是“制作”。一般不能直接将原型用在句子中（一个特例是用作谓语放在句尾结句），需要根据需求变形后连接到句子中。这里以动词的其中两种活用形为例子解释这个搭积木的过程，这里暂且不管变形的规则，只关注这个积木搭建过程：
+
+•  动词：作る ➜ 变位：て形（作って）＋补助动词：いる ＝ 作っている（正在做）。
+•  动词：作る ➜ 变位：て形（作って）＋补助动词：ある ＝ 作ってある（已经做完）。
+•  动词：作る ➜ 变位：連用形（作り）＋助动词：ます　 ＝ 作ります（已经做完，簡体的表达）。
+•  动词：作る ➜ 变位：連用形（作り）＋助动词：ました ＝ 作りました（已经做完，礼貌的表达）。
+
+用数学式子来表示，連用形「作り」＝ 作ります － ます。而这个带有「ます」这个外挂尾巴的形式称为 「ます形」，也就是日语动词礼貌体的核心形式，也是动词变形中最实用、最先学的形态。礼貌体的日语称呼为i:丁寧体[ていねいたい]。助动词「ます」除了内含礼貌体，还同时包含的时态：ます 表示现在/未来（非过去）；ました 表示过去；ません 表示否定形礼貌体。除了**ます**，还有一个**です**，也就是这两个助动词和英语的各种时态打了个平手。表示礼貌体（丁寧体）的两个核心助动词就是「です・ます」，呈现出一种给予尊重的表达方式。与之相对的是普通体（简体），用于朋友、家人或书面语。这两个助动词需要根据不同词类来选用。
+
+日语在动词时态的处理上，“do/did”和“was/were, go/went, have/had”一样处理，日语不通过人称变化来区分“did”或“was”。所有动词的过去时在日语中都对应专用助动词的过去形（～た / ～ました）。并且没有英语中的单数、复数区别。日语中不同词类分别用不同的过去时表达，对应各种词类的其中一种活用形，「だった・でした」用于名词和な形容词，「ました」用于动词，「かった」用于い形容词。
+
+也就是说，这些助动词承担多种语法功能，尽管它们不表达具体的动作，但是它承担的语法功能除了给句子添加「礼貌」这个状态，还隐含了时态「现在/未来时态」（还好够简单），对应不同的动词变位。特别是**断定助动词**的核心形态，「だ・です」分别用于简体和礼貌体的不同时态。以及**敬体助动词**，正如其名「ます」只用来添加“礼貌”，所以它没有简体形式。各种类词的过去与现在、简体与礼貌体、肯定与否定的助动词搭配表如下。其中动词的简体否定：未然形＋ない。展开就是：五段动词词干末尾母音变位 (u ➜ a) 再接否定词（書く ➜ 書か ➜ 書かない）；一段动词直接替换词尾（食べる ➜ 食べ ➜ 食べない）；カ変特殊形式：来る ➜ 来（こ） ➜ 来ない；和サ特殊形式：する ➜ し ➜ しない。
+
+WARNING: 为了简化表格，此表省略了名词、な形容詞的否定形式中需要使用到的「では／じゃ」，包括丁寧体否定，需要自行补充完整。
+
+// 过去与现在、简体与礼貌体、肯定与否定的助动词搭配表
+[%autowidth%header,grid="all"]
+|===
+|     4+^|           *簡体*                    4+^|           *丁寧体*
+|词类　　 |简体　　 |否定　　　　 |过去　 |过去否定　 |礼貌　 |否定　　　 |过去　　 |过去否定
+|动词　　 |原形　　 |未然形＋ない |た形　 |なかった　 |～ます |～ません　 |～ました |～ませんでした
+|名词　　 |词干＋だ |～ではない　 |だった |なかった　 |～です |ありません |でした |ありませんでした
+|な形容詞 |词干＋だ |～ではない　 |だった |なかった　 |～です |ありません |でした |ありませんでした
+|い形容詞 |词干＋い |～くない　　 |かった |くなかった |～です |くないです{br}くありません|かったです|くなかったです{br}くありませんでした
+|===
+
+此表的使用例子：
+
+[%autowidth%header]
+|===
+|例詞　　　　　|简体　　　　　　|礼貌过去　　　|过去否定　　　　　|礼貌过去否定
+|动词：食べる　|食べる。　　　　|食べました。　|食べなかった。　　|食べませんでした。
+|名词：学生　　|学生だ。　　　　|学生でした。　|学生ではなかった。|学生ではありませんでした。
+|ナ形容詞：静かだ　|静かだ。　　|静かでした。　|静かではなかった。　|静かではありませんでした。
+|イ形容詞：美味しい|美味しい。　|美味しかったです。|美味しくなかった。|美味しくなかったです。
+|===
+
+日语核心的「i:助動詞[じょどうし]」列表（按功能分类）如下，助动词和其它动词一样，也有各种活用形式，但是这张表不按活用形为组织线索，而是以助动词的功能来制表。助动词的功能在第一列，各个助动词及其变化形态在第二列。这种安排的一个缺点就是助动词的各种变位的关联性变弱，没有经验就看不出来这里面的变形关系。简单来说，ます/ました/ません/ませんでした 是用于动词礼貌体专用的四种核心变位：现在时+礼貌 / 过去时+礼貌 / 现在时+否定+礼貌 / 过去时+否定+礼貌。可以看到就是在用动词变位及其它助动词在搭积木。而服务与 名词 和 な形容词 的断定助动词就多了“有没有礼貌”的组合方式。断定助动词四种基本形态 だ / です / だった / でした 代表了 简体+断定 / 敬体+断定 / 简体+过去+断定 / 敬体+过去+断定。另外还可以组合否定，并且否定也是可以有礼貌或没有礼貌，这样的组合出现的表达式就翻倍地增长。还好只是按同一套模板去组合，不然会累死。礼貌体的否定使用 ません 它本身隐含现在时，过去时通过挂尾巴 でした 来表达。断定助动词的现在时否定也用到 ません，但是它是另外一套助动词组合，需要使用 ～ある 助动词。注意，这里没有用到和 ～ある 配对的 ～いる 助动词，虽然有「いません」这样的表达，但是它是动词「居る」的礼貌否定形，与「断定」不相干。简单来说就是组合了 ～ある / ない / ません / でした 等助动词或动词变位形式，具体来说就是：「断定」的否定通过添加「では／じゃ」和「ない」的时态变化来表达。「では」这种结构是断定助动词「だ」的连用形 「で」 + 强调/否定助词 「は」。「じゃ」则是「では」的口语缩略形式，更口语化、日常。可以看到如何组合这些“积木”来表达各种「断定」：だ (简体肯定) ➜ です（礼貌肯定） ➜ ではない (简体否定) ➜ ではありません (礼貌否定) ➜ ではなかった (简体+否定+过去) ➜ ではありませんでした（礼貌+否定+过去）。口语化的「断定」就是：じゃない（简体否定） ➜ じゃないです（礼貌否定） ➜ じゃなかったです（否定+过去+礼貌）。回到最简单的形式，动词的礼貌体就是：动词连用形 + ます/ました/ません。名词・な形容词的礼貌与断定就是：名词・な形容词词干 + です/でした/ではない。
+
+[%autowidth%header]
+|===
+|功能　　　　　　 |助动词 (简体/礼貌) 　|接续　　　　　　|核心意义　　　　　 |例子
+|敬体 (做～)　　　|ます (无简体)　　　　|動詞連用形　　　|表示礼貌　　　　　 |行きます。
+|过去 (做了～)　　|た / ました　　　　　|動詞・イ形容詞　|表示过去或完了　　 |行った。行きました。
+|断定 (是～)　　　|だ / です　　　　　　|名詞・ナ形容詞　|“A是B”　　 　　　  |学生だ。学生です。
+|否定 (不～)　　　|ない / ません　　　　|動詞・イ形容詞　|否定动作或状态　　 |行かない。行きません。
+|愿望 (想做～)　　|たい / たいです　　　|動詞連用形　　　|想要做某事　　　　 |食べたい。食べたいです。
+|推量 (大概～吧)　|う・よう / でしょう　|動詞未然形　　　|推测、劝诱　　　　 |行こう。行くでしょう。
+|樣態 (看起来～)　|そうだ / そうです　　|動詞連用形　　　|看样子要～　　　　 |雨が降りそうだ。
+|传闻 (听说～)　　|そうだ / そうです　　|普通形　　　　　|听说～　　　　　　 |雨が降るそうだ。
+|比喻 (像～一样)　|ようだ / ようです　　|普通形　　　　　|比喻、例示　　　　 |花のようだ。
+|被动/可能/尊敬　 |れる・られる   　　　|動詞未然形　　　|被～/能～/尊敬～　 |食べられる。
+|使役 (让～)　　　|せる・させる   　　　|動詞未然形　　　|让～做～　　　　　 |食べさせる。
+|===
+
+再来说说 ～いる 和 ～ある 这两个最重要的存在动词，同时也是补助动词（接在て形后面）。作为独立动词，它们分别表示生命、物体（包括抽象概念）的存在，用例句解释最清楚：公園に子供がいる（公园里有孩子）；机の上に本がある（桌子上面有书）。作为补助动词，需要续接在其他动词的て形后面，～ている / ～てある 分别表示动作的持续、完成。～ている 的焦点在动作主体（谁在做）。～てある 的焦点在事物状态（东西被怎么样了）。上表中的「ありません」就是 ある 的連用形连接了丁寧否定助动词「ません」。所以，可以尝试推理，对于生命对象可以使用 “いりません”，对吗？这种猜测是非常合理的，尽管这个结果是错误的，但是这种探索对于学习语言规则来说是非常正确的，意味着一种主动探索。比之通过查询语法书罗列的规则这种被动学习法，要胜过千百倍。之所以说查语法书是被动学习法，原理就在于它罗列的规则是现成的，对于学习者来说就是一堆躺着的文字，除非花足够的时间去剖析它形成自己的理解，不然就是一种填鸭式的教学过程。回到 いる 和 ある 这两个词，这里直接给出结论：它们属于不同的动词分类，連用形規則不同。いる 的连用形是 い，因为一段动词连用形规则是：去掉「る」，いる ➜ い。后续可接「ます」 ➜ 「います」，或者续接「て」 ➜ 「いて」。ある 是五段动词，连用形规则是：词尾的「う」段假名改成该行「い」段假名。更准确地说，是将词尾音节的母语（元音）变位到 i 元音，ある (_a-ru_) ➜ あり (_a-ri_)。到此，学习日语的任务又多了一个：根据词尾来辨别动词的类型。
+
+需要注意一下，日语附属词分为四大类：助动词・补助动词・形式名词・助词，这是日本学校语法分类法。部分语言学观点将「补助动词」视为助动词的一种，但是理解日语语法上，最好不要认为补助动词 ∈ 助动词。**补助动词**用在动词て形后给动作添加体态（进行、状态、准备、完成等），比如：いる・ある・いく・くる・おく・しまう・みる。**助动词**用在各种词类的特定形态后，给句子添加语法意义（时态、否定、礼貌、被动、可能等），比如：ます・た・ない・れる・られる・せる・させる。
+
+简单来说，直接使用**动词原形**，可以将它作为谓语（句尾）使用，用来结束句子（i:結句[けっく]）。动词原型是在字典上直接可查的形态，也叫做**辞書形**。因为可以用来结句，所以也叫做**終止形**，并且是简体、现在时。例句：明日、ケーキを作る（明天做蛋糕）。**动词连用形**作名词、接其他词、句中停顿，也就是动词名词化。例句：作り方が悪い（制作方法太糟糕了）；料理の作り（菜的制作）。
+
+日本学校语法的标准说法有 8 种基本的活用形（て形、た形、未然形、連用形、終止形、連体形、仮定形、命令形），还有其它可以进行组合的活用形，这里只介绍活用形的其中最简单的最基础的 5 中：ます形 / て形 / た形 / 連用形 / 終止形，它们分别意味着礼貌、连接、过去、名词化、终结句子。其中「て形」完整功能包括：连接／请求／原因／并列，连接功能是最基本的，连用形也有连接功能，日语系统的底层逻辑就是连接——黏着语的本质属性。連体形作为名词，同时也隐含了終止形，与现代日语中绝大部分动词同形一样具有结句功能。至此，动词标准的 8 种活用形中还有「未然形、連体形、仮定形、命令形」四种活用形没有介绍。所有这些活用变形的规则细节，都按动词的分类（五段／一段／カ変／サ変）而有所不同，当然，动词的全变形规则模板完全可以压缩到一张 A4 纸以内。简单来说这四种活用形的用途：**未然形**接「ない・れる・させる・う・よう」，表达否定、意志、使役、被动；**連体形** 修饰名词（原形与终止形基本同形）；**仮定形** 接「ば」表示假设；**命令形** 表达命令指示。如果用五颗星给活用形的复杂度打分，那么最复杂一档的活用形是「て形・た形」：⭐⭐⭐⭐⭐ 它们与五段动词密切相关，有音便处理（書いて・読んで・買って・行って）。第二档是「未然形」：⭐⭐⭐⭐，涉及五段・一段・カ変・サ変，并且全部不同。第三档是可能・受身・使役：⭐⭐⭐，规则性强，但一段和五段不一样。其它的都是比较容易，連用形的基本规则就是五段动词的连用形：原形末尾 う段 → い段。这是日语活用中最规则、最不用费脑的规则之一。终止形/连体形几乎就是原形。在学校语法（日文）之外，还有一种「否定形」，也就是通过使用「ない」助动词来表达否定的意思。实际上它是「未然形＋ない」，学校语法中不认为是一种活用形。但是在日语教育语法（对外国人）中称之为「ない形」或者「否定形」，显然「ない形」这样的叫法比「未然形」更直观，就是可以方便完成教学任务。为了方便教学，会把「ない形」「ます形」「て形」「た形」都称为“活用形”，下表就是按照这种逻辑编制。
+
+[%autowidth%header,grid="rows"]
+|===
+|活用形＼词例　|五段动词 |一段动词　 |カ変動詞 |サ変動詞 |名詞　 |イ形容詞 |ナ形容詞 
+|原型（辞書形）|書く　　 |食べる　　 |来る　　 |する　　 |学生　 |高い　　 |静かだ
+|ます／です　　|書きます |食べます　 |来ます　 |します　 |ー　　 |高いです |静かです
+|て形　　　　　|書いて　 |食べて　　 |来て　　 |して　　 |ー　　 |高くて　 |静かで
+|た形（過去）　|書いた　 |食べた　　 |来た　　 |した　　 |ー　　 |高かった |静かだった
+|ない形（否定）|書かない |食べない　 |来ない　 |しない　 |ー　　 |高くない |静かではない／じゃない
+|連用形　　　　|書き　　 |食べ　　　 |来（き） |し　　　 |ー　　 |高く　　 |静かに
+|連体形　　　　|書く　　 |食べる　　 |来る　　 |する　　 |学生の |高い　　 |静かな
+|仮定形　　　　|書け　　 |食べれ　　 |来れ　　 |すれ　　 |ー　　 |高けれ　 |静かなら
+|未然形　　　　|書か　　 |食べ　　　 |来（こ） |し　　　 |ー　　 |高かろ　 |ー
+|可能形　　　　|書ける　 |食べられる |来られる |できる　 |ー　　 |ー　　　 |ー
+|受身形　　　　|書かれる |食べられる |来られる |される　 |ー　　 |ー　　　 |ー
+|使役形　　　　|書かせる |食べさせる |来させる |させる　 |ー　　 |ー　　　 |ー
+|命令形　　　　|書け　　 |食べろ　　 |来い　　 |しろ　　 |ー　　 |ー　　　 |ー
+|===
+
+「ー」表示：い形容詞 没有 可能／受身／使役／命令 这些动词专属的变形。
+
+在日语语境中，无论如何强调「て形」的作用都不为过。可以说，如果没有“て形”，日语会彻底瘫痪，无法正常表达。所以很有必要好好认识「て」这个特别的符号。
+
+•  **最简单的「て」**就是以单独假名出现的符号——作为日语的发音系统中的一个音节出现；
+•  其次，作为单词中天然包含的假名出现，比如 i:手[て]、i:出[で]る 等等（包括其浊音）；
+•  **最复杂的「て」**是作为黏着语的关键字（胶水符号）出现，「て」总是黏在动词、形容词、名词后面，不单独使用；
+•  作为句法枢纽，几乎所有复合谓语（～ている、～てある、～ておく、～てみる）都从「て」出发，实现多种句法功能。
+
+作为黏着语的关键字，「て」的 7 大核心用法都是「て形」延伸出来的。这也会「て」这个符号在日语中最核心功能角色——连接助词之一。「て」本身没有独立的意思，只有将动词、形容词、名词连接起来，作为构建句子的关键性材料而存在，并在最终构造好的句子中体现出其内涵，包括表达连接、原因、并列、请求、许可、对比等多种功能「て形」的 7 大核心用法如下表。其中 1–4 是「て」的核心句法功能，5–7 是「て」作为“形态接头”的功能。
+
+[%autowidth%header]
+|===
+|用法   　　　　　 |功能　　　　　　　 |例句　　　　　　　　 |中文
+|1. 动作的顺序　　 |做完Ａ，再做Ｂ　　 |ご飯を食べて、寝る　 |吃了饭再睡
+|2. 原因／理由　　 |因为Ａ，所以Ｂ　　 |風邪を引いて、休んだ |因为感冒，所以休息了
+|3. 并列／对比　　 |既Ａ又Ｂ（也）　　 |安くて美味しい　　　 |便宜又好吃
+|4. 方法／手段　　 |通过Ａ做Ｂ　　　　 |歩いて学校へ行く　　 |走路去学校
+|5. 请求／命令　　 |～てください等　　 |待って　　　　　　　 |等一下
+|6. 否定请求　　　 |请不要～　　　　　 |食べないで　　　　　 |请不要吃
+|7. 补助动词连接　 |～ている／てある等 |持っている　　　　　 |拿着／有
+|===
+
+作为句法枢纽，「て」构建的核心语法项（复合谓语）如下表。为了直观的感受「て形」在句子中的表现，这里拆装完整的句子作说明：i:父[ちち]は IT のi:会社[かいしゃ]にi:勤[つと]めていて、i:母[はは]はi:翻訳[ほんやく]をしています。父亲在一家 IT 公司工作，母亲则是在做翻译。「～ていて」这种双「て形」结构在日语中很常见，前面一个「～て」一般是主要的实义动词「て形」，后面的「～いて」则是動詞「いる」的「て形」。「いる」动词本身有两种词性：作为独立动词使用表示“在、有（人/动物）”，还可以表达“需要”的意思，对应了动词的两大用法（存在动词，需要动词）；作为补助动词（接て形后），也就是这里的例句中使用到的方式，表示“正在～／已经～了”	，相当于英语中的现在进行时 (be doing) 以及现在完成进行时 (have been doing)。但是注意，日语「ている」并不区分“进行”和“状态持续”，要靠语境判断，这里只能将它看作是“相当”的功能。例句还有后半句，～をしています：这里的谓语标记符号是「を」，后面的是谓语动词，也就是特殊的「サ変」的「テ形」叠加「いる」的連用形再叠加丁寧形：「ます」的过去式「ました」。如果将这个句子的实义词汇（用言、体言）提取出来，就可以得到以下元组（数学词汇）：〈父，母，IT，会社，勤める，翻訳，する〉。「いる」作为补助动词、「ました」作为礼貌体不属于实义词汇，可以归类到语法词（助词、助动词）这个元组：〈は，の，に，を，する（し），ます（ました）〉。至此，从完整的句子到语言的原始要素拆解就完成了，从这个例子可以得到一种管中窥豹的体验。这里用到的元组 (tuple) 这个概念，是是数学/计算机科学中的基本概念，简单来说就是一个长度固定的有序列表，这里用它来包装语言的基本要素。
+
+[%autowidth%header]
+|===
+|语法项　　　　 |构成   　　　　　|功能　　　　　　　|例子　　　　　　 |中文
+|～ている　　　 |て形 + いる　　　|进行／状态／习惯　|食べている　　　 |正在吃
+|～てある　　　 |て形 + ある　　　|人为结果状态　　　|書いてある　　　 |写好了
+|～ておく　　　 |て形 + おく　　　|事先准备　　　　　|読んでおく　　　 |事先读好
+|～てしまう　　 |て形 + しまう　　|做完／遗憾　　　　|忘れてしまった　 |忘掉了
+|～てみる　　　 |て形 + みる　　　|试着做　　　　　　|やってみる　　　 |试试看
+|～ていく　　　 |て形 + いく　　　|从近到远／持续　　|歩いていく　　　 |走下去
+|～てくる　　　 |て形 + くる　　　|从远到近／变化　　|増えてくる　　　 |多起来
+|～てほしい　　 |て形 + ほしい　　|希望对方做　　　　|説明してほしい　 |希望对方说明
+|～てください　 |て形 + ください　|请求　　　　　　　|待ってください　 |请等一下
+|～てもいい　　 |て形 + もいい　　|许可　　　　　　　|食べてもいい　　 |可以吃
+|～てはいけない |て形 + はいけない|禁止　　　　　　　|入ってはいけない |不准进
+|～てから　　　 |て形 + から　　　|做完～之后　　　　|終わってから　　 |结束后
+|～てあげる　　 |て形 + あげる　　|为别人做　　　　　|貸してあげる　　 |借给对方
+|～てくれる　　 |て形 + くれる　　|别人为我做　　　　|教えてくれた　　 |教给我了
+|～てもらう　　 |て形 + もらう　　|请别人为我做　　　|直してもらう　　 |请人修理
+|～てあげる　　 |て形 + あげる　　|我为对方做（施惠）|貸してあげる		 |借给对方
+|～てくれる　　 |て形 + くれる　　|对方为我做（受惠）|教えてくれた		 |教给我了
+|～てもらう　　 |て形 + もらう　　|我请、让对方为我做|直してもらう		 |请人修理
+|===
+
+WARNING: 强调一下，虽然这里列表了很多语法要素，但是列表的目的不是为了方便背诵，背诵不是正确的学习语言的方法，使用并且频繁地使用语言来表达思维才是！这是因为语言是思维的组织工具，如果不进行思维活动（思维的表达），那么背诵无意义。既不能提高你的语言运用能力，也不能提升你的思维能力，只会浪费时间而已。
+
+从宏观视角来看动词数量分布，基于语料库和词典统计的大致比例，五段动词约 1000～1500 个占据常用动词的 65% 数量，并且还会随着发展不断有新词。比如「ググる」就是一个非常典型的现代日语动词，意思是 “用 Google 搜索”。一段动词约 500～700 个，约为 30% 的常用动词。サ変（する）本身只剩下一个，但是可以无限派生（名词＋する），比如：報告する。如果能够掌握汉字的基本发音规律，就可以高效地学习和运用大量的汉字词汇。カ変（来る）只有一个，有且仅有一个。日语变形复杂度 80% 集中在动词，尤其是五段动词的音便和可能／受身／使役。い形容詞的变形数量远少于动词，而且它的变形规则非常规律：ない／くて／かった／ければ。
+
+➊五段：原形末尾是 う段（部分特殊的也像一段动词以～る结尾，比如「作る」），并且音节中母语（元音）可以在 「/a/i/u/e/o/」五段间变形。➋一段：原形末尾 ～る，并且前面是 い／え 段，也就是いる、える两种尾巴，分别称为上一段动词、下一段动词，比如食べる就是下一段动词，这里的上下指的是五十音图中い／え相对与る的段位。➌カ変：只有 来る；➍サ変：只有 する。日语所有动词都是**变位动词 (conjugation)**，其中カ変、サ変两类动词只有唯二的变位动词，它们在日语中的地位就如同像 be 不规则变位动词在英语中的地位（am / are / is / was / were / been / being）。也一样都各种不规则的活用形式，这需要另外讨论。英语中还有**变格 (declension)**算是不小的难题，它包括了名词、代词、形容词的变化（主格、宾格、属格等变化，比如 I / me / my / mine 是一个第一人称代词的四种变格）。需要注意的是，日语中使用“変格活用”来陈述动词变位，这可能引起语义上的混淆，它其实是指动词变位，而非名词性的变格。
+
+「原型（辞書形）」那一行，对动词和い形容词来说就是「終止形」。終止形就是用来结束句子（结句）的形态，「终止」就死句子在这里终止、结束的意思。容易混淆的是「终止形」和「连体形」同形，对于动词或者イ形容词来说，它们各自的这三种活用形都是同一种形式。比如「食べる」或者「高く」，既是终止形（用于结句）又是连体形（连接名词），终止形和连体形长得一样，这是混淆的根源。但是这些活用形使用时的位置不同，功能也不同。用同一个词「食べる」来看不同活用形在句子中的作用：彼は食べる（终止形，结束句子）、食べる人（连体形，修饰名词）、食べます（连用形，接助动词）。
+
+“辞书形”不是一个稳定的定义，不同的词典编制采用的标准会有差异，「辞书形」本身泛指词典上记载的形式，但对于「な形容詞」，它指的就是去掉「だ」的词干。这和动词、形容词直接以原形登载的习惯是一致的。日语的「な形容詞」也就是形容动词，不同于其它词，在辞典中通常以去掉词尾「だ」的词干形态出现。「静か（しずか）」是可以查到的ナ形容詞条目，但是它的辞书形是「静かだ」，这才是完整的形态：是“词干 + だ”。词干「静か」本身只表示“安静”这个概念，加上词尾「だ」后，才构成了完整单词，让它能独立在句尾使用（表示“是安静的”）。但是为何叫「ナ形容詞」？ナ形容词之前叫做「形容動詞」，它的连体形是「～なる」，现代日语中将「なる」简化为「な」。所以「な」是历史残留的一个功能标记，就是在说：“那接下来要接名词了”。所以，古文的“静かなる部屋”就是现代日语的“静かな部屋”。简单来说，「ナ形容詞」是因为它在修饰名词（体言）时必须使用「な」而得名。而这个「な」属于連体形尾，也就是修饰名词的那个结构是「な形容詞」的連体形。
+
+这里要说一下两种形容词的活用变形逻辑，先明确词干 (stem)、词尾 (tail) 的概念。い形容词词干就是去掉词尾「い」的部分（高い → 高）。な形容词词干就是去掉词尾「だ」的部分（静かだ → 静か）。イ形容詞、ナ形容詞的活用规则完全不同：イ形容詞变的是词尾（い ➜ く／かっ／けれ），这个词尾本身是附属于词干的一部分。ナ形容詞变化的词尾「だ」实际是助动词「だ」，词干不变。这就是为什么 ナ形容詞 也叫「形容動詞」：词干本身不变，后面的「だ／です／な／に」在变动。
+
+💡 日语教育语法中常用「特殊一段动词」或简称「特一」来归类这些特殊的五段动词。这个归类的逻辑就是：那些形态上看起来是一段动词，「いる・える」结尾，但实际活用方式是五段的动词。记忆建议：虽然“特一动词”总数有 36 个，但实际使用频率差异很大。建议按优先级分层记忆：
+
+•   日常高频 8 个 — i:要[い]る -- 需要・i:帰[かえ]る -- 回家，回去・i:切[き]る -- 切，剪・i:知[し]る -- 知道・i:滑[すべ]る -- 滑・i:入[はい]る -- 进入・i:走[はし]る -- 跑・i:減[へ]る -- 减少・i:入[い]る -- 进入（「はいる」的稍旧说法，现代语境下它可能让人误将这个“进入”理解为“在”）
+•   阅读常用 10 个 — i:焦[あせ]る -- 着急，急躁・i:返[かえ]る -- 归还，恢复・i:限[かぎ]る -- 限定，限于・i:蹴[け]る -- 踢・i:散[ち]る -- 凋谢，飘散・i:照[て]る -- 照耀・i:握[にぎ]る -- 握，抓住・i:練[ね]る -- 推敲，锻炼・i:参[まい]る -- 去，来（谦让语）・i:混[ま]じる -- 混合，夹杂
+•   其余 18 个 — i:嘲[あざけ]る -- 嘲笑，讥讽・i:煎[い]る -- 炒，煎・i:覆[くつがえ]る --被推翻，翻倒・i:遮[さえぎ]る -- 遮挡，打断・i:茂[しげ]る -- 茂盛・i:湿[しめ]る -- 潮湿・i:罵[ののし]る -- 辱骂・i:漲[みなぎ]る -- 充满，高涨・i:捻[ひね]る -- 拧，扭转・i:耽[ふけ]る -- 沉湎，热衷・i:裏切[うらぎ]る -- 背叛，出卖・i:噛[かじ]る -- 咬，啃・i:喋[しゃべ]る -- 说话，聊天・i:千切[ちぎ]る -- 撕开，揪下・i:蘇[よみがえ]る --苏醒，复活
+
+在辨识动词类型时，可以根据词尾来做识别。動詞原型只有 ～う、～いる、～える 三种尾巴，但是还不能完全靠词尾来识别动词类型。动词原形词尾 ～う 标记了 99% 的五段动词，并且不会与一段动词重合。 ～いる／～える 标记了 90% 的一段动词，剩下的特殊动词虽然尾巴和一段动词重叠，但是它们是五段动词，约有 36 个，它们都是日常高频使用的词汇。可以在使用中慢慢掌握它们，不要尝试机械的去死记硬背，而是在实际使用中慢慢完成记忆。辨别这些特殊五段动词可以利用的两条高效线索：➊ます形、➋て形变形规则。**ます形**变形规则：一段动词是去掉「る」+ ます，例如：食べる ➜ 食べます。而五段动词需要改变原型尾巴的母音：う ➜ い（u ➜ i），例如：切る ➜ 切ります。如果一个「いる/える」动词没有变成「～iます」或者「～eます」，而是变成「～iります、～eります」（注意变化的母音），那它十有八九就是特一动词。**「て形／た形」**变形规则：一段动词的「て形／た形」变换是挂小尾巴 「～て／～た」。五段动词的「て形／た形」需要根据词尾做音便处理，而且有四种音便处理方式，这也就最复杂的动词变位形式之一：
+
+1. く・ぐ ➜ イ音便（いて・いで／いた・いだ）
+2. う・つ・る ➜ 促音便（って／った）
+3. ぶ・む・ぬ ➜ 撥音便（んで／んだ）
+4. す ➜ シ音便（して／した）
+5. 仅有的例外：行く ➜ 行って・行った（促音便）
+
+可以利用口诀：つうる 此无路真急促って，むぶぬ 母不怒感恩德 んで。识别特特殊五段动词的要点就在于“此无路”中的 る 这里出现的促音便（って／った）。特殊五段动词て形变形必有“促音便”现象，这是识别特一动词最可靠的现场测试法，只需要利用音便逻辑即可判断：音便只发生在て形・た形（以及少数复合词）中，是为了发音便利而产生的不规则音变。音便涉及促音・拨音・元音脱落等发音层面的调整。如果一个动词的尾巴是「～いる／～える」，尝试将它变成「て形／た形」时，需要音便处理才能更顺畅地发音，那么比如就是特殊五段动词。一段动词的「て形/た形」没有音便现象。测试方法就是默念一下这个动词的「て形」，比如「食べる ➜ 食べて」「見る ➜ 見て」，発音正常顺畅无需音便处理，推断为一段动词。在来试试「切る ➜ きて」「帰る ➜ かえて」「入る ➜ いて」，极大概率是特一动词。这个音便推断过程唯一的缺点就是需要一定的发音经验才能正确运用，需要掌握正确日语发音。这里涉及的音节变化 kiru ➜ kite、kaeru ➜ kaete、iru ➜ ite，可能就是最后这个容易辨别出需要促音便处理，然后是 kite，其实它和 ite 是一样的音节构成，对应的一个类似发音且有音便处理的单词就是 きって【切手】。认真分析「いて」这个组合，会发现「い」到「て」的发音过渡时，会存在一个临时的口腔闭塞状态，由舌头完成气道的封闭动作，舌头需要移动到「て」的位置（齿龈），目的是为了「て」的发音做准备。母语者在长时间的使用中，会将这个临时的气道封闭状态强化，这可以使得「いって」的促音便在发音上更“干脆”，而不是瞬时的那种可有可无的状态。这个现象也导致了「行く」这个五段动词的特殊性，它的词尾虽然是「く」，但是不按イ音便规律来处理，而是按照促音便来处理，就是因为它包含了「ite」这样的音节关系。较难的是 ete 这个发音的辨别，没有经验是很难发现它的正确音便是 ette。目前，只需要记住 itte・ette 这两种促音便的形式即可，它们对应了一段动词的两个尾巴，然后代入特殊五段动词中做练习积累发音经验。另外还需要对照一段动词，比较两类动词间不同的「て」处理逻辑差异。比如上一段：見る ➜ 見て；寝る ➜ 寝て；借りる ➜ 借手；起きる ➜ 起きて。下一段：見える ➜ 見えて；聞こえる ➜ 聞こえて；覚える ➜ 覚えて；食べる ➜ 食べて。从这些词汇发音的比较中，就可以发现一个规律。可以从一个问题出发：「見て」能不能音便处理为「見って」，或者说这种音便有什么发音层面上的问题？先给结论避免过渡思考，有三大理由来拒绝这种音便处理：发音不需要、历史没发生、功能上没必要。语言倾向于保持区别，一段动词的无音便「て形」与五段动词的促音便「て形」形成明确对立，这有助于听话人快速识别动词类型。如果一段动词也变成促音便，这个区别就消失了。用词汇发音实例来解释这种促音便处理的不必要：「見て」与「待って」就可以很好地呈现促音便的效果，「見て」的发音 _mite_ 在进入「て」位前，口型是一个近似闭合的一个状态，在这里做促音便处理，无疑就是让口型进入「闭闭开」的这样一个过程，可以简单认为促音是多余的，它没有让发音更顺畅。另一边，五段动词「まって」，它做促音便处理后的口型变化过程是「开闭开」这样的一个有律动的变化状态，也就是日语特有的“顿挫感”。同样的分析方法还可以运用到其它词汇的分析中，比如「食べて」，它的词根前部多了一个“开口形”，然后的「べ」近似闭合口型，促音便处理的结果是「开闭闭开」，显得多余，所以不需要促音便处理。这种多余的音节并不是说让发音不那么顺畅，而是它没有实质上的优化作用。以上就是实践探索中总结而来的「**日语动词口型律动模型**」，我想这种自由探索中获得的成就感就是应试教育与非应试教育（自由探索与实践）的最大区别，不以形式主义的 papers 论成败！如果你愿意，也可以投入非应试教育中，去自由探索与实践，去收集专属于自己的人生勋章。
+
+
+
+=== PAST-TENSE RULES 
+
+After present tense, probably the one you will use most often is past tense. Most of the time in English this is simple: *work, worked*. However, there are exceptions; these are called _irregular verbs_. *See* becomes *saw* in past tense. For these verbs (which it seems are always the most commonly used ones in any language), you have to list them and learn the various tenses. Learn as many as you can right away. The rest will come to you as you refer to your easy-reference chart. 
+
+If you don't want to learn the various forms of irregular verbs, you have a couple of options. 
+
+1. You can learn the rule for using _helping or auxiliary verbs_ with the _infinitive form_ of the verb (especially of to do) and use it whenever possible. For instance, I saw can be said with almost identical meaning as I did see. 
+2. You can try the little trick of using past participle with the helping verb _have_ or _be_ or both (she *has* looked or she *has been* looking). In most languages, participles are easily created for regular verbs. In English you usually add _ed_ to the end of the word to form the past participle (work/worked). Other languages have different rules, but once you learn them, it's much easier than learning how to conjugate every verb. 
+3. Even if it leaves a little to be desired in terms of grammar, you can always add an adverb to a sentence to indicate tense (e.g., "I buy yesterday" or "I pay next week" isn't correct, but it gets the point across). 
+
+[[P117]]
+Of course, not all languages will have all three options, but almost all will have at least one. If you learn to just one of these tricks, you'll master past tense in little time. Choose whichever option is easiest for you. As I noted earlier, the key to mastering a language (or any task, for that matter) is to use tried-and-true principles, and these are. 
+
+****
+TIP: If you learn to conjugate only three verbs (_to be_, _to do_, _to go_) properly, in past, present, and future tense for all your pronouns, you will be able to say almost anything you will ever need-if not perfectly, then at least clearly. The reason this works is that because in almost every single language, when two verbs are used together, you don't conjugate the second verb. If you can only learn to conjugate one verb correctly, choose "I did." 
+****
+
+[[P118]]
+==== PAST TENSE TO BE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*        |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I                |was           |だった　　　　  |_datta_
+|You              |were          |だった　　　　  |_datta_
+|You (f, formal)  |were          |でした　　　　  |_deshita_
+|He               |was           |だった　　　　  |_datta_
+|She              |was           |だった　　　　  |_datta_
+|It               |was           |だった　　　　  |_datta_
+|We               |were          |だった　　　　  |_datta_
+|You (p, plural)  |were          |だった　　　　  |_datta_
+|They             |were          |だった　　　　  |_datta_
+|===
+
+[[P119]]
+==== PAST TENSE TO DO 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*        |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I                |did           |した　　　　　  |_shi-ta_
+|You              |did           |した　　　　　  |_shi-ta_
+|You (f)          |did           |しました　　　  |_shi-ma-shi-ta_
+|He               |did           |した　　　　　  |_shi-ta_
+|She              |did           |した　　　　　  |_shi-ta_
+|It               |did           |した　　　　　  |_shi-ta_
+|We               |did           |した　　　　　  |_shi-ta_
+|You (p)          |did           |した　　　　　  |_shi-ta_
+|They             |did           |した　　　　　  |_shi-ta_
+|===
+
+[[P120]]
+==== PAST TENSE TO GO 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*        |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I                |went          |行った　　　　  |_it-ta_
+|You              |went          |行った　　　　  |_it-ta_
+|You (f)          |went          |行きました　　  |_iki-ma-shi-ta_
+|He               |went          |行った　　　　  |_it-ta_
+|She              |went          |行った　　　　  |_it-ta_
+|It               |went          |行った　　　　  |_it-ta_
+|We               |went          |行った　　　　  |_it-ta_
+|You (p)          |went          |行った　　　　  |_it-ta_
+|They             |went          |行った　　　　  |_it-ta_
+|===
+
+[[P121]]
+==== PAST TENSE TO HAVE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I           |had           |持っていた　    |_mot-te-ita_
+|You         |had           |持っていた　    |_mot-te-ita_
+|You (f)     |had           |持ってました 　 |_motte-ma-shi-ta_
+|He          |had           |持っていた　    |_mot-te-ita_
+|She         |had           |持っていた　    |_mot-te-ita_
+|It          |had           |持っていた　    |_mot-te-ita_
+|We          |had           |持っていた　    |_mot-te-ita_
+|You (p)     |had           |持っていた　    |_mot-te-ita_
+|They        |had           |持っていた　    |_mot-te-ita_
+|===
+
+英语助动词 have 不同含义对应的日语表达：
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*Verb Form* |*含义*　　　　　 |*日本語*　　　　　　　　|*ローマ字*
+|have        |拥有（现在）　　　|持っている　　　　　　 |_mot-te i-ru_
+|have        |吃、喝、做（惯用）|〜する　　　　　　　　 |_〜suru_
+|have to     |必须、不得不　　　|〜なければならない　　 |_〜nakereba naranai_
+|have to     |必须（口语轻量）　|〜なきゃ　　　　　　　 |_〜nakya_
+|had         |拥有（过去）　　　|持っていた　　　　　　 |_mot-te i-ta_
+|had to      |当时不得不　　　　|〜なければならなかった |_〜nakereba naranakatta_
+|===
+
+
+[[P122]]
+==== PAST TENSE TO WANT 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE* |*想要物品：车*　　　　|*想要做：吃*
+|I           |wanted        |車が欲しかった　　　　 |食べたかった
+|You         |wanted        |車が欲しかった　　　　 |食べたかった
+|You (f)     |wanted        |車が欲しかったです　　 |食べたかったです
+|He          |wanted        |車が欲しかった　　　　 |食べたかった
+|She         |wanted        |車が欲しかった　　　　 |食べたかった
+|It          |wanted        |それが欲しかった　    |食べたがっている
+|We          |wanted        |車が欲しかった　　　　 |食べたかった
+|You (p)     |wanted        |車が欲しかった　　　　 |食べたかった
+|They        |wanted        |車が欲しかった　　　　 |食べたかった
+|===
+
+[[P123]]
+==== PAST TENSE TO SEE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I           |saw           |見た　　        |_mi-ta_
+|You         |saw           |見た　　        |_mi-ta_
+|You (f)     |saw           |見ました        |_mi-ma-shi-ta_
+|He          |saw           |見た　　        |_mi-ta_
+|She         |saw           |見た　　        |_mi-ta_
+|It          |saw           |見た　　        |_mi-ta_
+|We          |saw           |見た　　        |_mi-ta_
+|You (p)     |saw           |見た　　        |_mi-ta_
+|They        |saw           |見た　　        |_mi-ta_
+|===
+
+[[P124]]
+==== PAST TENSE TO BE ABLE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*            |*日本語*　　　　|*ローマ字*
+|I           |could (can, was able to) |できた　　      |_dekita_
+|You         |could (can, was able to) |できた　　      |_dekita_
+|You (f)     |could (can, was able to) |できました      |_dekimashita_
+|He          |could (can, was able to) |できた　　      |_dekita_
+|She         |could (can, was able to) |できた　　      |_dekita_
+|It          |could (can, was able to) |できた　　      |_dekita_
+|We          |could (can, was able to) |できた　　      |_dekita_
+|You (p)     |could (can, was able to) |できた　　      |_dekita_
+|They        |could (can, was able to) |できた　　      |_dekita_
+|===
+
+
+[[P125]]
+==== PAST TENSE TO MAKE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I           |made          |作った　　      |_tsuku-t-ta_
+|You         |made          |作った　　      |_tsuku-t-ta_
+|You (f)     |made          |作りました      |_tsukuri-mashita_
+|He          |made          |作った　　      |_tsuku-t-ta_
+|She         |made          |作った　　      |_tsuku-t-ta_
+|It          |made          |作った　　      |_tsuku-t-ta_
+|We          |made          |作った　　      |_tsuku-t-ta_
+|You (p)     |made          |作った　　      |_tsuku-t-ta_
+|They        |made          |作った　　      |_tsuku-t-ta_
+|===
+
+[[P126]]
+==== PAST TENSE TO NEED 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE* |*日本語*　　　　|*ローマ字*
+|I           |needed        |必要だった      |_hitsuyou-datta_
+|You         |needed        |必要だった      |_hitsuyou-datta_
+|You (f)     |needed        |必要でした      |_hitsuyou-deshita_
+|He          |needed        |必要だった      |_hitsuyou-datta_
+|She         |needed        |必要だった      |_hitsuyou-datta_
+|It          |needed        |必要だった      |_hitsuyou-datta_
+|We          |needed        |必要だった      |_hitsuyou-datta_
+|You (p)     |needed        |必要だった      |_hitsuyou-datta_
+|They        |needed        |必要だった      |_hitsuyou-datta_
+|===
+
+
+[[P127]]
+=== PRESENT-TENSE RULES 
+
+Much of the same applies to _present tense_. If you know how to conjugate the magic three verbs (to be, to do, to go) properly in _present tense_, then you can say most anything you need: I am happy, I do work, I go to work. 
+
+****
+TIP: There is also a nice trick you can do with _present tense_: use the _present participle_ and you won't have to conjugate different verbs. In English, the present paticiple is formed by using a _helping verb_ and adding ing to the main verb (I am reading). Other languages may form the present participle in different ways or call it something else. 
+****
+
+
+[[P128]]
+==== PRESENT TENSE TO BE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |am               |だ               |_da_
+|You         |are              |だ               |_da_
+|You (f)     |are              |です             |_desu_
+|He          |is               |だ               |_da_
+|She         |is               |だ               |_da_
+|It          |is               |だ               |_da_
+|We          |are              |だ               |_da_
+|You (p)     |are              |だ               |_da_
+|They        |are              |だ               |_da_
+|===
+
+
+[[P129]]
+==== PRESENT PARTICIPLE TO BE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |am being         |でいる         |_de-iru_
+|You         |are being        |でいる         |_de-iru_
+|You (f)     |are being        |でいます       |_de-imasu_
+|He          |is being         |でいる         |_de-iru_
+|She         |is being         |でいる         |_de-iru_
+|It          |is being         |でいる         |_de-iru_
+|We          |are being        |でいる         |_de-iru_
+|You (p)     |are being        |でいる         |_de-iru_
+|They        |are being        |でいる         |_de-iru_
+|===
+
+[[P130]]
+==== PRESENT TENSE TO GO 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |go               |行く           |_iku_
+|You         |go               |行く           |_iku_
+|You (f)     |go               |行きます       |_iki-masu_
+|He          |goes             |行く           |_iku_
+|She         |goes             |行く           |_iku_
+|It          |goes             |行く           |_iku_
+|We          |go               |行く           |_iku_
+|You (p)     |go               |行く           |_iku_
+|They        |go               |行く           |_iku_
+|===
+
+[[P131]]
+==== PRESENT PARTICIPLE TO GO 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |am going         |行っている      |_it-te-iru_
+|You         |are going        |行っている      |_it-te-iru_
+|You (f)     |are going        |行っています    |_it-te-imasu_
+|He          |is going         |行っている      |_it-te-iru_
+|She         |is going         |行っている      |_it-te-iru_
+|It          |is going         |行っている      |_it-te-iru_
+|We          |are going        |行っている      |_it-te-iru_
+|You (p)     |are going        |行っている      |_it-te-iru_
+|They        |are going        |行っている      |_it-te-iru_
+|===
+
+⚠️ “be going to” 的核心意思是 “正要做 / 打算做”，不是单纯的“正在去”。可用表达：～するつもりだ 打算做、计划做；～しようとしている 正要准备做；～するところだ 正要开始做。
+
+[[P132]]
+==== PRESENT TENSE TO HAVE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |have             |持っている      |_motte-iru_
+|You         |have             |持っている      |_motte-iru_
+|You (f)     |have             |持っています    |_motte-imasu_
+|He          |has              |持っている      |_motte-iru_
+|She         |has              |持っている      |_motte-iru_
+|It          |has              |持っている      |_motte-iru_
+|We          |have             |持っている      |_motte-iru_
+|You (p)     |have             |持っている      |_motte-iru_
+|They        |have             |持っている      |_motte-iru_
+|===
+
+⚠️ 此表仅对应 “拥有” 的 have。英语 have 的“吃／喝／做／必须”等含义不能使用此翻译。
+
+[[P133]]
+==== PRESENT TENSE TO WANT 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |want             |欲しい         |_hoshii_
+|You         |want             |欲しい         |_hoshii_
+|You (f)     |want             |欲しいです     |_hoshii-desu_
+|He          |wants            |欲しい         |_hoshii_
+|She         |wants            |欲しい         |_hoshii_
+|It          |wants            |欲しい         |_hoshii_
+|We          |want             |欲しい         |_hoshii_
+|You (p)     |want             |欲しい         |_hoshii_
+|They        |want             |欲しい         |_hoshii_
+|===
+
+⚠️ 此表仅对应 “想要某物” 的 want。“想要做某事”必须用 「～たい」。
+
+[[P134]]
+==== PRESENT TENSE TO SEE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |see              |見る           |_miru_
+|You         |see              |見る           |_miru_
+|You (f)     |see              |見ます         |_mi-masu_
+|He          |sees             |見る           |_miru_
+|She         |sees             |見る           |_miru_
+|It          |sees             |見る           |_miru_
+|We          |see              |見る           |_miru_
+|You (p)     |see              |見る           |_miru_
+|They        |see              |見る           |_miru_
+|===
+
+[[P135]]
+==== PRESENT TENSE TO BE ABLE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |can              |できる         |_dekiru_
+|You         |can              |できる         |_dekiru_
+|You (f)     |can              |できます	     |_deki-masu_
+|He          |can              |できる         |_dekiru_
+|She         |can              |できる         |_dekiru_
+|It          |can              |できる         |_dekiru_
+|We          |can              |できる         |_dekiru_
+|You (p)     |can              |できる         |_dekiru_
+|They        |can              |できる         |_dekiru_
+|===
+
+[[P136]]
+==== PRESENT TENSE TO MAKE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |make             |作る 	         |_tsukuru_
+|You         |make             |作る 	         |_tsukuru_
+|You (f)     |make             |作ります       |_tsukuri-masu_
+|He          |makes            |作る 	         |_tsukuru_
+|She         |makes            |作る 	         |_tsukuru_
+|It          |makes            |作る 	         |_tsukuru_
+|We          |make             |作る 	         |_tsukuru_
+|You (p)     |make             |作る 	         |_tsukuru_
+|They        |make             |作る 	         |_tsukuru_
+|===
+
+
+[[P137]]
+==== PRESENT TENSE NEED 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |need             |必要だ 	       |_hitsuyō da_
+|You         |need             |必要だ 	       |_hitsuyō da_
+|You (f)     |need             |必要です 	     |_hitsuyō desu_
+|He          |needs            |必要だ 	       |_hitsuyō da_
+|She         |needs            |必要だ 	       |_hitsuyō da_
+|It          |needs            |必要だ 	       |_hitsuyō da_
+|We          |need             |必要だ 	       |_hitsuyō da_
+|You (p)     |need             |必要だ 	       |_hitsuyō da_
+|They        |need             |必要だ 	       |_hitsuyō da_
+|===
+
+⚠️ 「必要だ」是な形容词＋断定，“需要”。要表达“需要做某事”则用 「～する必要がある」。
+
+[[P138]]
+=== FUTURE-TENSE RULES 
+
+As with the two primary tenses, you must ascertain which form of the future tense is the easiest for you to use. For example, in Spanish there are actually 17 cases. Many natives don't even know them all or how to use them properly. It's sad to say, but much the same is true in English. Most of us do not use correct English. The point is to find the form of future case verb rules that are easiest for you and write them down here. Do not worry if it is not perfectly correct. 
+
+The fact that you saying the verb in a future form will convey your intention and serve your purposes. In English, using the future tense makes conjugation very easy: I will go, he will go, she will go, they will go-everyone will go! But not all languages are quite this easy. After you learn how to form the future tense you can add a time frame to make your intentions more specific and clarify any misconceptions your sentence structure might have created (e.g., I will work tomorrow). 
+
+****
+TIP: Learn _I will_ and put this with the infinitive to solve most of your your problems. 
+****
+
+作者在书中给出了英语中三个最重要的时态参照表，组合各种人称代词进行最基本的表达，由于日语中并不是主要通过英语这样的时态结构来表达动作的时间维度，只有极少的一两个助动词和时态有关，并且和礼貌体一起表达（です、ます、でした、ました），更多的是通过动词的活用形——「た形」来表现，这里只简单地给表格填充一些简单的词汇。
+
+•  PAST-TENSE RULES 
+•  PRESENT-TENSE RULES 
+•  FUTURE-TENSE RULES 
+
+日语中未来与现在同形，主要通过时间词（明日、来週、後で）或上下文区分。日语中“will be”没有独立形式。单纯将来用「だ／です」，强调“将会成为”用「になる」。「欲しい」是形容词，不能用“will want”直译，翻訳为「欲しくなる」（变得想要）。「できる」是サ変動詞「する」的可能形，但作为独立动词使用时，用法非常广泛。
+
+[%autowidth%header]
+|===
+|英语结构         |	日语常用表达      |	例
+|will be         |だ／です／になる　　|雨になるだろう。
+|will do         |する／します　　　　|後でする。
+|will make       |作る／作ります　　　|作るつもりだ。
+|will want       |欲しくなる　　　　　|欲しくなると思う。
+|will be able to |できる　　　　　　　|明日できる。
+|will need       |必要になる　　　　　|もっと練習が必要になる。
+|will [verb]     |原形／ます形　　　　|行く、食べる、見る
+|===
+
+[[P139]]
+==== FUTURE TENSE TO BE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |will be          |だ             |_da_
+|You         |will be          |だ             |_da_
+|You (f)     |will be          |です           |_desu_
+|He          |will be          |だ             |_da_
+|She         |will be          |だ             |_da_
+|It          |will be          |だ             |_da_
+|We          |will be          |だ             |_da_
+|You (p)     |will be          |だ             |_da_
+|They        |will be          |だ             |_da_
+|===
+
+[[P140]]
+==== FUTURE TENSE TO DO 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |will do          |する           |_suru_
+|You         |will do          |する           |_suru_
+|You (f)     |will do          |します         |_shimasu_
+|He          |will do          |する           |_suru_
+|She         |will do          |する           |_suru_
+|It          |will do          |する           |_suru_
+|We          |will do          |する           |_suru_
+|You (p)     |will do          |する           |_suru_
+|They        |will do          |する           |_suru_
+|===
+
+[[P141]]
+==== PRESENT TENSE TO MAKE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |will make        |作る           |_tsukuru_
+|You         |will make        |作る           |_tsukuru_
+|You (f)     |will make        |作ります       |_tsukuri-masu_
+|He          |will make        |作る           |_tsukuru_
+|She         |will make        |作る           |_tsukuru_
+|It          |will make        |作る           |_tsukuru_
+|We          |will make        |作る           |_tsukuru_
+|You (p)     |will make        |作る           |_tsukuru_
+|They        |will make        |作る           |_tsukuru_
+|===
+
+[[P142]]
+==== FUTURE TENSE TO WANT 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |will want        |欲しくなる      |_hoshiku-naru_
+|You         |will want        |欲しくなる      |_hoshiku-naru_
+|You (f)     |will want        |欲しくなります  |_hoshiku-nari-masu_
+|He          |will want        |欲しくなる      |_hoshiku-naru_
+|She         |will want        |欲しくなる      |_hoshiku-naru_
+|It          |will want        |欲しくなる      |_hoshiku-naru_
+|We          |will want        |欲しくなる      |_hoshiku-naru_
+|You (p)     |will want        |欲しくなる      |_hoshiku-naru_
+|They        |will want        |欲しくなる      |_hoshiku-naru_
+|===
+
+[[P143]]
+==== FUTURE TENSE TO BE ABLE 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |will be able to  |できる         |_dekiru_
+|You         |will be able to  |できる         |_dekiru_
+|You (f)     |will be able to  |できます       |_deki-masu_
+|He          |will be able to  |できる         |_dekiru_
+|She         |will be able to  |できる         |_dekiru_
+|It          |will be able to  |できる         |_dekiru_
+|We          |will be able to  |できる         |_dekiru_
+|You (p)     |will be able to  |できる         |_dekiru_
+|They        |will be able to  |できる         |_dekiru_
+|===
+
+[[P144]]
+==== FUTURE TENSE TO NEED 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+|*PRONOUN*   |*WORD/PHRASE*    |*日本語*　　　　|*ローマ字*
+|I           |will need        |必要になる      |_hitsuyou-ni-naru_
+|You         |will need        |必要になる      |_hitsuyou-ni-naru_
+|You (f)     |will need        |必要になります  |_hitsuyou-ni-nari-masu_
+|He          |will need        |必要になる      |_hitsuyou-ni-naru_
+|She         |will need        |必要になる      |_hitsuyou-ni-naru_
+|It          |will need        |必要になる      |_hitsuyou-ni-naru_
+|We          |will need        |必要になる      |_hitsuyou-ni-naru_
+|You (p)     |will need        |必要になる      |_hitsuyou-ni-naru_
+|They        |will need        |必要になる      |_hitsuyou-ni-naru_
+|===
+
+[[P145]]
+==== FUTURE TENSE (FILL IN VERB) 
+
+[%autowidth%header,cols="4",grid="rows"]
+|===
+^|*PRONOUN*   ^|*WORD/PHRASE*    ^|*WORD/PHRASE PHRASE {br}IN TARGET LANGUAGE*  ^|*PRONUNCIATION {br}GUIDE*
+|I           |will             |               |
+|You         |will             |               |
+|You (f)     |will             |               |
+|He          |will             |               |
+|She         |will             |               |
+|It          |will             |               |
+|We          |will             |               |
+|You (p)     |will             |               |
+|They        |will             |               |
+|===
+
+
+[[P146]]
+
+
+[[P147]]
+=== A FINAL NOTE ON VERBS 
+
+You might want to consider making your verb lists so that all that is important is together on one page if possible so that it is easier for you to carry, reference, and study. Consolidating alone often tends to help you put things in relational perspective, which contributes to ease in memorization. 
+
+[[P148]]
+=== CASE 
+
+There are just no two ways about it. Case is probably the toughest aspect of learning another language because case really doesn't play that much of a role in English. 
+
+Case is the aspect of grammar that involves the inflection of nouns, pronouns, and adjectives that denotes the syntactic relation of these words to others in the sentence. In English, we normally use a word (such as a preposition) to indicate the relationship between words. For example, we would say, "I give that to you." In another language, such as Spanish, there is a rule that changes the verb to imply both the preposition and the noun or pronoun receiving the action. For example, in the phrase _I give to you_, the word that changes is _you_. The way the word changes is called the case. The rules might change depending on whether the word is singular or plural, whether the word is used as a _direct object_ or an _indirect object_, or some other factor. Therefore, in a foreign language there could be many variations of one simple noun, instead of using one preposition or conjunction and one verb conjugation and tense. 
+
+Foreign languages often change all the adjectives to match the gender and number according to the rules of that case. This makes learning some languages challenging. If your target language has these complex rules for case, just accept the parameters and do the best you can. Fortunately, only a few of the most difficult languages for English speakers have these case rules. Just do your best to learn the case as you learn your key verbs and use them the best you can. 
+
+Don't be intimidated. Remember that many natives don't speak perfectly, and they don't expect you to. As we keep emphasizing, the important thing is to learn your key nouns and verbs and you will do fine. 
+
+[[P149]]
+=== GENDER 
+
+This is an obvious and important element of any language, but it is not critical to master. Most of the time, you'll know when you make a gender mistake by the shy or embarrassed chuckles you elicit. Try to learn the gender of the important nouns when you learn the noun itself. Many times this will be in the form of an article, pronoun, or adjective. 
+
+=== NUMBER 
+
+Number refers to whether a word is singular or plural. These are generally very easy to learn in most languages. 
+
+=== ARTICLES 
+
+In English, the articles are _a_, _an_, and _the_. Some languages use articles and some don't. If the language you are studying does, write them down and memorize them. Be sure to learn the rules for when the word is plural, feminine, or masculine. Some articles have feminine and masculine derivatives. 
+
+=== POSSESSION 
+
+Simple rules usually apply here. As we discussed in the section on pronouns, possession is sometimes shown by the use of a possessive pronoun (his book). It might also be indicated by the use of an apostrophe and an s added to a word (John's book), or a prepositional phrase (the book of John). In some languages it might involve the case rule of changing the noun to indicate its possession of an item. 
+
+Write down all the rules of possession in your target language. Review and select the easiest for you to learn. Summarize and make this part of your daily grammar review. 
+
+* * * 
+
+[[P150]]
+
+That's the end of phase one. Be sure to review all your basics for 15 minutes everyday before you begin phase two. The words and phrases from the first week are the most important tools you'll need, and you must have them as your active vocabulary. That means you must know them inside out because they are what you will pull from every time you need to communicate, whether you're initiating or responding to communication. 
+
+[[P151]]
+= PHASE 2 EXPANDING YOUR VOCABULARY (DAY 8-30)
+
+[[P152]] [[P153]]
+
+== ADDING NEW 
+
+Now that you have finished the basics, you should be functional in your target language. Or at least as functional as you need to be as determined by your specific needs and focus. Now is the time to move on to expanding your vocabulary by learning new words and phrases, as well as to tackle some of the complexities and nuances of the language that you didn't bother with in phase one. 
+
+This phase is less structured than phase one. About the only specific daily tasks I suggest here are continuing your daily cumulative reviews and tackling the letters of the alphabet to incorporate new words into your vocabulary, as we have already discussed. You have approximately 22 days (days 8 through 30). (Hopefully, you didn't start your study in February-in which case you have only 20 days to cram!) In the Romanized alphabet (A through Z), you have 26 letters, so you'll have to double up on a few days. 
+
+[[P154]]
+As we have already discussed, if your target language does not use the Romanized alphabet, you can divide your study into areas of activity, such as accommodations, transportation, dining out, socializing, shopping, sight-seeing, etc. Try to come up with one heading for each day remaining in the month. 
+
+Learn the words and phrases you think you will need in addition to the key ones you learned in phase one. Also learn any rules (e.g., for gender or case or conjugation) that apply as you learn the the new words or phrases. 
+
+[[P155]]
+== CREATING YOUR OWN CHEAT SHEET
+
+One last thing before you head out into the world to try your new language skills: a cheat sheet. Create an easy-reference sheet on one page (or back and front) of all the key words and phrases you think you will need most. The order that you list the key items is also up to you. Just make sure that you can glance at it and find what you need quickly. 
+
+Cheat sheets are very personal. What works for a tourist interested in sight-seeing and recreation won't be that useful for a businessman. And a bicyclist or backpacker would have comletely different needs from someone who's staying in a hotel in the middle of a city. 
+
+Because you will use this a lot, at least at first, you might want to have it laminated so it will last. 
+
+[[P156]]
+Another idea is to have a series of small cheat sheets for different occasions. For example, you might have a laminated card for dining out, another for getting around, and another for business customs. That way you could take just the ones you needed for your various excursions. 
+
+You might also take a tip from smart travelers who don't speak the language of the country they're visiting. They often have a native speaker write out a card or sheet of paper for them saying something like, "Take me to the Shangri-La Hotel," or "Take me to the Golden Lotus restaurant," with them before they venture out. That way they can just show the card to a taxi driver and get to their destination easily. You could prepare a series of emergency cards like this to meet your needs, whatever they might be. In any language, it's best to be prepared. 
+
+*** 
+
+That's it. It sounds like a lot, and it is. Learning a language involves a lot of work. Many of us spend our entire lives learning even our native tongue. 
+
+Don't be frustrated or intimidated. Just follow the steps outlined in this book. Take it bit-by-bit, day-by-day, step-by-step. Each part will make sense alone and will contribute to the whole. Always refer to the down-and-dirty parts to get the real gist real fast, and your growing confidence will encourage you to fill in between as you go. 
+
+Good luck and write to me in care of the publisher and let me know what you think of this method as well as any suggestions you have. 
+
+[[P157]]
+== RECOMMENDED RESOURCES
+
+To help make your study more effective, I will recommend some books and other items of help. 
+
+[[P158]]
+1. Barrons books seem to me to be the best because they are the closest to my system. However, even these guides still spend a lot of time on unimportant phrases and nonessential methods that make you learn things that are readily apparent to you or that you'll never need. It is their nicely simplistic breakdown of grammar rules, the categorization of subjects, and the commonly used words mini-dictionaries that make them worthy of your attention-and your funds. 
+
+2. Berlitz books are generally pretty good as well. However, for some reason, Berlitz doesn't apply the same formula to all of its books. So, do some comparative analysis of its books for your specific language before you buy. After reading this guide, you'll know what you're looking for and how to choose the best book for you. 
+
+3. Both Barron and Berlitz use similar methods, so the key here is the language itself. As you browse through the Barron and Berlitz books, select the one that offers the simplest phrases for you to use as replies. Also look for the best breakdowns of synonyms and antonyms because these will get you further faster. 
+
+4. The other guides are all right in general, but they often leave you with more questions than answers. With some of the more exotic, non-Latin-based languages, you're going to have to go with whatever you can get your hands on. If your local bookstores don't offer much, and their clerks can't get you anything promising ... then try accessing the Internet before settling for whatever they have to offer. In some cases, there might very well be only one book in some rare language. 
++
+If you run across this, try to get some tapes, CDs, movies, music of the language, whatever you can and use them as described earlier. Those tapes that ask you to memorize long phrases or learn phrases with little changes in them (e.g., he said, she said, I said) aren't as good. Remember, you're paying for the tape and its time is limited-you need those things in the first-person singular. If it's all you can get, take it. Also, those that repeat the same sentence more than once are wasting your money because they are cutting in half what they could put on the tape for you. That's why they make a stop and rewind but ton. You'll need them. Use them. 
+
+5. Another method for getting a study guide or tape is to get someone you know who can write and speak the language to make one for you. For an audiotape, provide your volunteer speaker with a recorder and tape, pay him whatever you two agree on (maybe dinner or such), and have him read English words followed by the corresponding word in the foreign language into the tape recorder. This way you are creating your own tailor-made tape with exactly what you need. 
+
+[[P159]]
+Likewise, you can make a written guide by having the person write the foreign words (better to print) beside the list of words you have copied from this guide. Then, after he has gone through the list and written the foreign words beside your English ones, you can read it to him. Have the person correct you and then write down how the correct pronunciation of that word sounds to your ears. This will give you a great guide to study and will have you speaking more correctly and quickly. You can also use your tailor-made guide as a point-and-show reference chart when you are traveling in that country. When your pronunciation is not close enough for someone to understand what you're saying, just point to the word you're trying to convey. Your partner can read it, and soon you'll be all sorted out. 
+
+[[P160]]
+== LEARNING TIPS
+
+[[P161]] [[P162]]
+
+1. Watch movies, read children's books, listen to music, and go to restaurants to get an insight the culture and nuances of your target lanuage. 
+2. A really neat trick for learning the grammar of another language is to do just like children do get a kids' grammar book for that language. Grammar will tell you how to put the sentences together the way they do, as well as those little things you need to know for each group of words such as tense, case, and conjugation. 
+3. Learning adjectives and adverbs is greatly enhanced by studying them in antonym pairs. 
+4. Learn to use cognates to maximize your usable vocabulary. 
+5. Rely on synonyms to express the greatest number of ideas with the least amount of vocabulary. 
+6. The most difficult part of communicating is listening/translating. So, slow the speaker down and repeat what he said in words you know to ensure that you understand what was said. 
+7. Becoming functional depends on your individual needs, goals, and interests. The focus you choose in your study will be defined by these. 
+8. Common nouns are easily learned by labeling these objects around your home and office. 
+9. You get a lot more mileage out of the verb to live than the preposition from, which usually requires more grammar. 
+10. Learn useful colloquial phrases and use them to supplement your basics to be more expressive. 
+11. In some languages, simple commands will help (e.g., tell me, show me, take me). 
+12. When you are struggling with a word, try using memory keys, such as how a word sounds or what it looks like or reminds you of. 
+13. Learn to conjugate helping verbs (to be, to do, to have, to want) and use them with infinitives and gerunds to avoid conjugating every verb. 
+14. If you learn to conjugate only three verbs (to be, to do, to go) properly, in past, present, and future tense for all your pronouns, you will be able to say almost anything you will ever need-if not perfectly, then at least clearly. The reason this works is because in almost every single language, when two verbs are used together, you don't conjugate the second verb. If you can only learn to conjugate one verb correctly, choose "I did." 
+15. A nice trick to do with present tense: use the present participle and you won't have to conjugate differeent verbs. In English, the present participle is formed by using a helping verb and adding __ing__ to the main verb (I am read__ing__. Other languages may form the present participle in different ways or call it something else, but they all have a similar shortcut you can use. 
+16. Learn __I will__ and put this with the infinitive (to + a verb, as explained in the section on verbs) to solve most of your problems (I will meet). 
+
+[[P163]]
+= APPENDIX: PEERPRODUCIBLE FORMS
+
+On the following two pages are the workbook forms that were used through out this book. The first form is useful for words and phrases the second is intended to help with conjugation of verbs. You can photocopy these forms, and then fill in the category at the top-e.g., key nouns, verb to be conjugated, or letter of the alphabet (or situation for non-Latin based languages) for that day's vocabulary expansion. If you wish, you can place the forms in your notebook and fill them out on the days indicated in the book. 
+
+
+[[P164]]
+
+[.big]**CATEGORY:**
+[%header,cols="3",grid="all"]
+|===
+^|*VERB/PHRASE*     ^|*VERB/PHRASE {BR}IN TARGET Language*  ^|*PRONUCIATION GUIDE*
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|・                  |                                       |                    
+|===
+
+[[P165]]
+[.big]**VERB TO BE CONJUGATED:**
+[%header,cols="1,2,2,1",grid="all"]
+|===
+^|*PRONOUN*   ^|*VERB OF {BR}VERB PHRASE* ^|*VERB/PHRASE {BR}IN TARGET {BR}Language*  ^|*PRONUCIATION GUIDE*
+|I           |                    |                    |                    
+|You         |                    |                    |                    
+|You (f)     |                    |                    |                    
+|He          |                    |                    |                    
+|She         |                    |                    |                    
+|It          |                    |                    |                    
+|We          |                    |                    |                    
+|You (p)     |                    |                    |                    
+|They        |                    |                    |                    
+|            |                    |                    |                    
+|===
+
+[[P166]] [[P167]]
+
+== ABOUT THE AUTHOR
+
+Alexander Hawke has been rated in seven languages by the Defense Language Tests using this method. He has served more than a dozen years in the U.S. Army with the cavalry, Rangers, and Special Forces, and has six military occupational skills, three of which are in Special Forces. He is a black belt in aikido and an avid outdoor enthusiast. He has been featured on MTV and has lectured for the Congress of Solutions for Disasters. 
