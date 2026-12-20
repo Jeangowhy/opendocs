@@ -651,34 +651,36 @@ https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=0&article=1009&c
 link:./bjp_voices/Lesson_0_Say_it_in_Japanese.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=4&article=1009&context=pdxopen&type=additional[Lesson 0. Say it in Japanese (49.3 MB)] +
 
-|link:./bjp_voices/Lesson_1_Dialogue_1_Drill_A.ogg[icon:play-circle-o[2x]]
+|link:./bjp_voices/Lesson_01_Dialogue_1.ogg[icon:play-circle-o[2x]]
+https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=7&article=1009&context=pdxopen&type=additional[01. Dialogue 1 (7.1 MB)] +
+link:./bjp_voices/Lesson_01_Dialogue_1_Drill_A.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=5&article=1009&context=pdxopen&type=additional[01. Dialogue 1 - Drill A (8.0 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_1_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_1_Drill_B.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=6&article=1009&context=pdxopen&type=additional[01. Dialogue 1 - Drill B (9.7 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_1_Drill_C.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_1_Drill_C.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=17&article=1009&context=pdxopen&type=additional[01. Dialogue 1 - Drill C (9.8 MB)] +
 
-|link:./bjp_voices/Lesson_1_Dialogue_2.ogg[icon:play-circle-o[2x]]
+|link:./bjp_voices/Lesson_01_Dialogue_2.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=8&article=1009&context=pdxopen&type=additional[01. Dialogue 2 (7.9 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_2_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_2_Drill_A.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=9&article=1009&context=pdxopen&type=additional[01. Dialogue 2 - Drill A (14.6 MB)] +
-link:./bjp_voices/Lesson_1_Dilaogue_2_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dilaogue_2_Drill_B.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=18&article=1009&context=pdxopen&type=additional[01. Dialogue 2 - Drill B (15.4 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_2_Drill_C.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_2_Drill_C.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=10&article=1009&context=pdxopen&type=additional[01. Dialogue 2 - Drill C (10.3 MB)] +
 
-|link:./bjp_voices/Lesson_1_Dialogue_3.ogg[icon:play-circle-o[2x]]
+|link:./bjp_voices/Lesson_01_Dialogue_3.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=11&article=1009&context=pdxopen&type=additional[01. Dialogue 3 (8.6 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_3_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_3_Drill_A.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=12&article=1009&context=pdxopen&type=additional[01. Dialogue 3 - Drill A (13.5 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_3_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_3_Drill_B.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=13&article=1009&context=pdxopen&type=additional[01. Dialogue 3 - Drill B (13.0 MB)] +
 
-|link:./bjp_voices/Lesson_1_Dialogue_4.ogg[icon:play-circle-o[2x]]
+|link:./bjp_voices/Lesson_01_Dialogue_4.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=14&article=1009&context=pdxopen&type=additional[01. Dialogue 4 (8.8 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_4_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_4_Drill_A.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=15&article=1009&context=pdxopen&type=additional[01. Dialogue 4 - Drill A (11.1 MB)] +
-link:./bjp_voices/Lesson_1_Dialogue_4_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_4_Drill_B.ogg[icon:play-circle-o[2x]]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=16&article=1009&context=pdxopen&type=additional[01. Dialogue 4 - Drill B (15.1 MB)] +
 
 |link:./bjp_voices/Lesson_02_Dialogue_1.ogg[icon:play-circle-o[2x]]
@@ -1589,7 +1591,7 @@ Cue: 本田です。　Response: 本田さんですか。はじめまして。
 == Lesson 1.1
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=7&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 1 (7.1 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_1.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_1.ogg[icon:play-circle-o[2x]]
 
 
 Along with the accompanying audio, practice each line aloud and keep adding one line at a time until you memorize the entire dialogue.
@@ -1726,7 +1728,7 @@ Listen to the audio. Following the first two model exchanges, respond to each cu
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=5&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 1 - Drill A (8.0 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_1_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_1_Drill_A.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -1752,7 +1754,7 @@ Cue: 食べますか。　Response: ええ、よく食べます。
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=6&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 1 - Drill B (9.7 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_1_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_1_Drill_B.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -1779,7 +1781,7 @@ Cue: 食べますか。　Response: いいえ、あまり食べませんねえ�
 
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=17&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 1 - Drill C (9.8 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_1_Drill_C.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_1_Drill_C.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -1817,7 +1819,7 @@ You are talking about a Japanese dish. You’ve been asked if you eat it.
 === Dialogue 2
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=8&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 2 (7.9 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_2.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_2.ogg[icon:play-circle-o[2x]]
 
 Ms. Honda and Mr. Smith are in a store.
 
@@ -1973,7 +1975,7 @@ The particle _mo_ performs the opposite function of that performed by the partic
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=9&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 2 - Drill A (14.6 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_2_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_2_Drill_A.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -2009,7 +2011,7 @@ Cue: しますよ。　Response: これもしますか。
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=18&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 2 - Drill B (15.4 MB)]
-link:./bjp_voices/Lesson_1_Dilaogue_2_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dilaogue_2_Drill_B.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -2037,7 +2039,7 @@ You are talking about smartphone apps. You’ve been asked if you use them.
 
 icon:headphones[2x]
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=10&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 2 - Drill C (10.3 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_2_Drill_C.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_2_Drill_C.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -2086,7 +2088,7 @@ A group of co-workers are going out tonight.
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=11&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 3 (8.6 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_3.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_3.ogg[icon:play-circle-o[2x]]
 
 .Vocabulary
 [%autowidth%header]
@@ -2225,7 +2227,7 @@ Needless to say, when correcting someone, you need to first make sure that you a
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=12&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 3 - Drill A (13.5 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_3_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_3_Drill_A.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -2256,7 +2258,7 @@ Cue: しますか。　Response:　はい、します。本田さんもしませ
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=13&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 3 - Drill B (13.0 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_3_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_3_Drill_B.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -2322,7 +2324,7 @@ Mr. Smith and Ms. Honda are preparing PPT for an upcoming presentation.
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=14&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 4 (8.8 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_4.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_4.ogg[icon:play-circle-o[2x]]
 
 .Vocabulary
 [%autowidth%header]
@@ -2396,7 +2398,7 @@ _Ee, chotto kaimasenka._ |ええ、ちょっと買いませんか。|Yes, why do
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=15&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 4 - Drill A (11.1 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_4_Drill_A.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_4_Drill_A.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
@@ -2432,7 +2434,7 @@ Cue: 買いますか。　Response: ええ、ちょっと買いませんか。
 |===
 
 https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?filename=16&article=1009&context=pdxopen&type=additional[icon:play-circle[2x]][Audio - Lesson 01. Dialogue 4 - Drill B (15.1 MB)]
-link:./bjp_voices/Lesson_1_Dialogue_4_Drill_B.ogg[icon:play-circle-o[2x]]
+link:./bjp_voices/Lesson_01_Dialogue_4_Drill_B.ogg[icon:play-circle-o[2x]]
 
 .Drill Tape Script
 ****
