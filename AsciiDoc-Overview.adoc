@@ -2437,7 +2437,7 @@ Verbatim substitution group::
 Pass substitution group::
   直通内容分组 (`pass`) 不会进行内容的替换，包括 passthrough block, 以及
   inline pass macro 和 triple plus macro，也就是内联 `pass` 宏的各种形式：
-  `\pass:[...]`, `pass:[+...+]`, `pass:[++...++]`, `pass:[+++...+++]`。
+  `\pass:[...]`, `\pass:[\+...+]`, `\pass:[\++...++]`, `\pass:[\+++...\+++]`。
 
 None substitution group::
   非替换内容分组 (`none`) 只用于注解内容块，包括单行注解（//） 和块注解（///），
