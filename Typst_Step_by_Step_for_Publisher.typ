@@ -1237,6 +1237,130 @@ SVG 中有多种座标系统，其中最常用的有图形边界盒 (objectBound
 #Drawio 是一款基于开源交互式绘图框架 mxGraph 开发的图表设计软件，它本身也是开源软件，基于浏览器运行，桌面版本基于 Electron 技术开发。mxGraph 交互式绘图库有多种语言实现，包括 JavaScript 和 Java。早在 2002 年发布了基于 Java 实现的 JGraph，2005 年升级到 JGraph 5.x 后开始使用 JavaScript 实现，并且将项目命名名为 mxGraph，原版本更名为 JGraphX，并且版本与 mxGraph 保持一致。mxGraph 源代码中包含了大量示范案例供学习 mxGraph 框架之用。
 
 
+== Color: Fill & Stroke
+
+#let tgriadient = box.with(height: 0.7em, outset: 0.22em, radius: 0.5em, 
+  fill: gradient.linear(..color.map.turbo.slice(60,-80)))
+#let tstroke = box.with(height: 0.7em, outset: 0.32em, radius: 0.5em, 
+  stroke: 1pt + gradient.linear(..color.map.turbo.slice(60,-80)))
+
+Typst 程序画绘图有两种着色方式，对应 Typst 各种可视化元素的两个属性：fill 与 stroke 属性。同时与这两个属性对应的是两个最基础的色彩类型：#tgriadient[gradient] 渐变和 #tstroke[stroke] 笔触描边。这两个属性唯一区别就是：#tstroke[stroke] = color + length，#tgriadient[fill] = color，颜色可以是纯色，也可以 gradient（一种渐变处理方式）。这种细小差别使得 #tgriadient[griadient] 几乎等价于 color 类型，也就是说所有 #tstroke[stroke] 类型可以使用的地方，渐变色也一样可以。
+
+接下来就是两种使用颜色的基本属性，颜色类型（包括渐变）可用于 fill 和 stroke 属性，这两种属性的差别在于，stroke 属性则可以搭配长度使用，这也就决定 #tstroke[stroke] 类型不能用于 fill 属性。所有支持这两个属性的元素都可以它们来丰富视觉外观的材料，或者说它们就是画师手中那支沾了颜料的画笔。Typst 大多数元素其实都支持 fill 和 stroke 两个属性。特别的，fill / stroke 属性通常分别指图形内部的填充和边线的描绘。但是对于 `text` 类型来说有点反直觉，直觉的理解是不是认为 fill 应该填充字体占据的那个格子的空间，stroke 应该给这个格子描边？特别是方块字用户，有这种想法是契合 fill 属性的。但是深入到字体内部，每个字符，它的形状是矢量描绘的一个封闭区，也就看到的字符外观，就是因为字体的矢量封闭区填充了颜色（通常是黑色）。而字体的描边就是字体轮廓部分，它才是通过 stroke 属性控制的部分。
+
+对于 #tstroke[stroke] 类型，这是 Typst 中最重要的和视觉效果呈现相关的类型，它直接决定了 line 和 path 等绘图函数呈现的线条效果。通过 paint / thickness 属性设置色彩和线宽。其次还有用于控制线条外观的 cap / join / dash 参数，在其它绘图类软件中，这些参数通常作为绘图函数或对象的属性存在。Typst 中它们作为 #tstroke[stroke] 类型的属性存在。其中 cap / join 俩个控制条线段的端点（Endings）和拐角（Corners）的形状，俗称线条的盖帽和关节。而虚线（dash）控制的是线条本身的模式（Pattern），比如虚线、打点线，或者组合这些模式。
+
+以下使用同样尺寸（7em）的线条展示 cap 属性的作用，可以看到截头式（butt）方形端点，边缘与线段终点平齐（默认），比 square 短了一个“方块”的长度，方形端点则会向外延伸超出终点半个线宽。圆盖帽（"round"）的圆形端点则以线段终点为中心画圆包裹两端点。
+
+#let out = example(seprate: true, ```typ
+#let brush(..opts) = stroke(thickness:0.578em, paint: aqua, ..opts)
+#let ops = (curve.move((0em,0em)),curve.line((6.7em,1em)),curve.line((6em,0em)))
+#table(
+  columns: 4, stroke: none, column-gutter: 0.51em,
+  [cap: "butt"],
+  [cap: "round"],
+  [cap: "square"],
+  [dash: (8pt, 16pt)],
+  [#line(length: 6.7em, stroke: brush(cap: "butt"))],
+  [#line(length: 6.7em, stroke: brush(cap: "round"))],
+  [#line(length: 6.7em, stroke: brush(cap: "square"))],
+  [#line(length: 6.7em, stroke: brush(thickness: 3pt, dash: (4pt, 8pt)))],
+
+  [join: "miter"],
+  [join: "round"],
+  [join: "bevel"],
+  [dash: (2pt, 4pt, 8pt)],
+  [#curve(..ops, stroke: brush(join: "miter"))],
+  [#curve(..ops, stroke: brush(join: "round"))],
+  [#curve(..ops, stroke: brush(join: "bevel"))],
+  [#line(length: 6.7em, stroke: brush(thickness: 3pt, dash: (2pt, 4pt, 8pt)))],
+)
+```, fontsize: (9pt, 1em), size:(auto, auto))
+#out.at(0)
+#out.at(1)
+
+折线（join）控制折线或路径的拐角处的连接，默认的是 "miter" 斜角（尖角）连接，在较小角度时仍然会像倒角（"bevel"）一样处理，切掉尖角变成倒角连接，默认设置条件下（miter-limit: 4.0），触发截断的角度大概在 30° 以下时。因为角度越小尖角伸展就越长，最终超出物理边界，只能采取截断处理（倒角）。设置的 miter-limit 值表示触发截断的长度值，值越大，角可以越尖锐。圆弧角（"round"）连接，则是给线条关节套上皮套，不管什么角度都让关节处平滑。
+
+虚线模式（dash）同数组的值控制线条是按什么方式绘制（"dot" 点、"solid" 实线、空白间隔），Typst 提供了一套默认的模式配置，以下是这是配置名称与对于的模式数组设置。通过数组自定义虚实长度，每两个值对应：先画线，再空间隔，如此循环。如果数组有三个值，那么没一轮循环都会反转线或间隔的长度。还可以通过字典来控制，这是可以增加相位（phase）控制起始位置的偏移量，比如 (array: (5pt, 3pt), phase: 2pt) 表示偏移 2pt 位置开始画 5pt 线段再空 3pt，如此循环往复。
+
+#table(
+  columns: 2, stroke: none,
+  align: (right, right),
+  table.header[*Variant*][*Details*],
+  table.hline(),
+  ["solid"],                [()],
+  ["dotted"],               [("dot", 2pt)],
+  ["densely-dotted"],       [("dot", 1pt)],
+  ["loosely-dotted"],       [("dot", 4pt)],
+  ["dashed"],               [(3pt, 3pt)],
+  ["densely-dashed"],       [(3pt, 2pt)],
+  ["loosely-dashed"],       [(3pt, 6pt)],
+  ["dash-dotted"],          [(3pt, 2pt, "dot", 2pt)],
+  ["densely-dash-dotted"],  [(3pt, 1pt, "dot", 1pt)],
+  ["loosely-dash-dotted"],  [(3pt, 4pt, "dot", 4pt)],
+)
+
+为了配合 gradient 渐变色的使用，更多是为了不同用途（数据可视化、装饰等等），Typst 内置一系列色图，也就是一组组的颜色。比如彩虹色 `color.map.rainbow` (#color.map.rainbow.len() 个颜色) 就是一组基本覆盖了可见光的全彩色放到一起。渐变效果需要插值，这个过程通过 space 参数指定的色彩空间控制，不同的色彩空间使用的数学转换关系不同。需要给 space 参数传递代表各种颜色空间模型的颜色构造函数，包括 `rgb`, `luma`, `cmyk`, `oklab`, `oklch`, `color.linear-rgb`, `color.hsl`, `color.hsv`, 或者专色（spot colorant）
+
+#let map-rect(colors) = rect.with(width: 5em, height: 5em, stroke: none, 
+  fill: gradient.radial(..colors, focal-center: (10%, 40%), focal-radius: 7%,) )()
+#let map-circle(colors) = circle.with(radius: 2.5em, fill: gradient.radial( ..colors, ))()
+#let map-stripe(colors) = place(top + center, float: true,
+  rect(stroke: none, width:100%, height: 1em, 
+  fill: gradient.linear( ..colors, )))
+
+#table(
+  columns: 4, stroke: none,
+  table.header[Map][Details],
+  table.hline(stroke: gradient.linear( ..color.map.rainbow, )),
+
+  [`rainbow`],   table.cell(colspan: 3)[彩虹色图是全光谱循环：红，橙、黄、绿、蓝、紫，再回到红色，形成一个色环的循环。适合装饰，由于颜色丰富且变化明显，它能很好地用于需要视觉吸引的装饰元素，如背景、标题或艺术图形。但是，彩虹色不适合数据可视化，因为它在感知上不是均匀的（比如绿色区域可能看起来比蓝色区域更宽），会导致数据中的数值差异在视觉上被扭曲，让读者难以准确理解。这是最关键的一点。
+   #map-stripe(color.map.rainbow)],
+
+  [`turbo`],     table.cell(colspan: 3)[Google 开发的彩虹色图的替代品，比传统彩虹更均匀，但仍需谨慎使用。 #map-stripe(color.map.turbo)],
+
+  [`cividis`],   table.cell(colspan: 3)[设计上是感知均匀的，人眼能感知到色值上的均匀变化（blue > gray > yellow），非常适合于科学数据的准确呈现。同时是色觉障碍友好色图，为改善色觉障碍可读性的设计。它的蓝-灰-黄颜色方案，能确保在大多数类型的色觉缺陷下，颜色之间的差异依然清晰可辨。#link("https://bids.github.io/colormap/")[参考文章] #map-stripe(color.map.cividis)],
+
+  [`spectral`], [Red → yellow → blue 传统彩虹（光谱），仅适合装饰。#map-stripe(color.map.spectral)], 
+  [`viridis`],  [purple → teal → yellow 从紫色到黄色，感知均匀，是目前最推荐的科学绘图色图之一。科学绘图首选，通用性极强。#map-stripe(color.map.viridis)], 
+  [`inferno`],  [black → red → yellow 深色背景或强调高值区域。#map-stripe(color.map.inferno)], 
+  [`magma`],    [black → purple → yellow 类似 inferno，紫色调更突出。#map-stripe(color.map.magma)], 
+  [`plasma`],   [purple → pink → yellow 类似 viridis，但色调变化更丰富，也具有良好的感知均匀性。 #map-stripe(color.map.plasma)], 
+  [`rocket`],   [black → red → white 从深色到浅色的连续数据。#map-stripe(color.map.rocket)], 
+  [`mako`],     [black → teal → white 类似 rocket，冷色调版本。#map-stripe(color.map.mako)], 
+  [`coolwarm`], [blue → white → red 发散数据（有正负或高低点）。#map-stripe(color.map.coolwarm)], 
+  [`vlag`],     [light blue → white → red 类似 coolwarm 的另一种发散方案。#map-stripe(color.map.vlag)], 
+  [`icefire`],  [light teal → black → orange 发散数据，颜色过渡强烈。#map-stripe(color.map.icefire)], 
+  [`flare`],    [orange → purple 特定场景的暖色渐变。#map-stripe(color.map.flare)], 
+  [`crest`],    [light green → blue 特定场景的温和渐变。#map-stripe(color.map.crest)], 
+)
+
+Typst 只提供三种渐变形式，线性 (linear)、径向 (radial)，圆锥 (conic)，以下按照 oklab、cmyk、hsl、oklch 等色彩空间呈现这三种渐变效果，以便比较不同模型的色彩处理效果差异。
+
+#let out = example(seprate: true,
+```typ
+#let colors = color.map.viridis
+#let map-rect(..opts) = rect(width: 8.2em, ..opts)
+#let ds = ((10%, 50%), ())
+#grid( columns: 4, column-gutter: 8.5em, row-gutter: 0.5em, 
+  [oklab], [cmyk], [hsl], [oklch],
+  map-rect(fill: gradient.linear(..colors, space: color.oklab)),
+  map-rect(fill: gradient.linear(..colors, space: color.cmyk)),
+  map-rect(fill: gradient.linear(..colors, space: color.hsl)),
+  map-rect(fill: gradient.linear(..colors, space: color.oklch)),
+  map-rect(fill: gradient.radial(..colors, space: color.oklab)),
+  map-rect(fill: gradient.radial(..colors, space: color.cmyk)),
+  map-rect(fill: gradient.radial(..colors, space: color.hsl)),
+  map-rect(fill: gradient.radial(..colors, space: color.oklch)),
+  map-rect(fill: gradient.conic(..colors, space: color.oklab, angle: 0deg)),
+  map-rect(fill: gradient.conic(..colors, space: color.cmyk, angle: -45deg)),
+  map-rect(fill: gradient.conic(..colors, space: color.hsl, angle: -90deg)),
+  map-rect(fill: gradient.conic(..colors, space: color.oklch, angle: 180deg)),
+)
+```, size: (auto, 30%))
+#out.at(0)    #out.at(1)
+
+
 == Table vs Grid Layout
 
 本小节标题为“表格与网格”，但是主题其实是布局（Layout），所谓布局，就是对内容版式的编排。当谈论“布局”一词时，它可能的含义是有多个层面的，除了其基本的编排内容的含义之外，还可以表示一种布局类型，对应的是 Typst 布局引擎暴露给用户使用的一个布局函数。根据 Typst 的架构概览图 ⟨@architecture⟩ 可知，布局引擎工作在后端，它包含了 typst-realize / typst-layout 代码模块，然后根据上下文中的 target 指示将布局好的内容对应输出到 PDF / SVG / HTML 等等格式。这个过程就像是通用编程语言中，编译器将解析过的代码生成相应的机器指令，只不过 Typst 是排版语言，输出的不是针对具体 CPU 架构的机器指令（Instructions），而是不同的文档格式。
