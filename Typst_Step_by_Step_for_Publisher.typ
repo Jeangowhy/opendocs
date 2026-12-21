@@ -11,7 +11,6 @@
 
 #show heading: jeango-book.heading-block
 #show raw.where(block: true): jeango-book.rawblock
-#set page(..jeango-book.paging(),)
 
 #set heading(numbering: "1.")
 #set page(paper: "a5", margin: ( top: 3cm, bottom: 2cm, x: 1.5cm, ))
@@ -53,7 +52,7 @@
 
 #let Tinymist = link("https://github.com/Myriad-Dreamin/tinymist")[Tinymist Typst]
 
-现在就可以免安装使用在线应用，支持多文件的文档工程，登录 web app 即可使用高级功能，或者通过 VSCode + #Tinymist 扩展开始排版你的出版物。
+现在打开电脑联网就可以免安装使用 Typst 在线版应用，支持多文件的文档工程，登录 web app 即可使用高级功能，或者通过 VSCode + #Tinymist 扩展开始排版你的出版物。
 
 #import "@preview/tiaoma:0.3.0"
 #let let-go(url, body) = {
@@ -116,7 +115,7 @@ docker run ghcr.io/typst/typst:latest --help
 ```
 
 #TIP([
-  Nix 是一个纯粹的函数式包管理器，它用一种独特的方法来管理软件，旨在解决传统包管理工具（如 apt、yum）长期以来面临的一些根本性问题。link("https://github.com/typst/typst-flake")[Typst flake] 是官方和社区为 Nix 生态中制作的构建与开发环境自动化配方，以便捷地获取、构建和运行 Typst。
+  Nix 是一个纯粹的函数式包管理器，它用一种独特的方法来管理软件，旨在解决传统软件包管理工具（如 apt、yum）长期以来面临的一些根本性问题。#link("https://github.com/typst/typst-flake")[Typst flake] 是官方和社区为 Nix 生态中制作的构建与开发环境自动化配方，以便捷地获取、构建和运行 Typst。
 ])
 
 
@@ -165,7 +164,7 @@ Typst 还为 sehll 环境提供了自动补全脚本，用于为 typst 命令行
 # Generates shell completion scripts
 typst completions bash > completions.sh
 source completions.sh
-typst[][TAB][TAB]
+typst[TAB][TAB]
 -h   --color  --help     compile  watch   init    eval    update       info
 -V   --cert   --version  c        w       query   fonts   completions  help
 ```
@@ -194,18 +193,18 @@ printf "
 + DejaVu Sans Mono：等宽字体，适合代码排版
 ]
 
-== Co-Founders <sponsors>
-
-GitHub Sponsors 页面列出的核心团队信息显示，Typst GmbH 核心团队有两人：
-
-+ Laurenz Mädje (laurmaedje) —— 语言架构师，编译器开发、社区管理；
-+ Martin Haug (reknih) —— 系统构建者，Web 应用、PDF、业务增长；
+== About Typst <about_typst>
 
 #let pmlf = link("https://laurmaedje.github.io/programmable-markup-language-fortypesetting.pdf")[Programmable Markup Language Fortypesetting]
 #let ftic = link("https://github.com/qiuchuy/compiler-papers/")[Fast Typesetting with Incremental Compilation]
 #let mhablog = link("https://mha.ug/post/get-my-other-thesis/")[Martin Haug's Blog]
 
-Typst 这个开源作品的诞生的故事发生在 Laurenz 从写作其硕士论文到成立商业公司的过程中。Laurenz Mädje 是 Typst GmbH 的联合创始人兼 CTO，也是对 Typst 是什么样的一门语言负责任的人。他于 2022 年 9 月在柏林理工大学提交硕士论文 #pmlf 事关一种用于排版的可编程标记语言。本质上就是 Typst 作品的设计文档。该论文阐述了核心论点：TeX 的宏系统不可预测，错误信息晦涩难懂，且整个系统难以实现自动化。他提出的替代方案是一种用纯函数代替宏、支持可组合样式和结构内省的语言，这就是 Typst 排版语言崛起的动力。
+Typst 这个开源作品的诞生的故事发生在 Laurenz 从写作其硕士论文到成立商业公司的过程中。GitHub Sponsors 页面列出的核心团队信息显示，Typst GmbH 核心团队有两人：
+
++ Laurenz Mädje (laurmaedje) —— 语言架构师，编译器开发、社区管理；
++ Martin Haug (reknih) —— 系统构建者，Web 应用、PDF、业务增长；
+
+Laurenz Mädje 是 Typst GmbH 的联合创始人兼 CTO，也是对 Typst 是什么样的一门语言负责任的人。他于 2022 年 9 月在柏林理工大学提交硕士论文 #pmlf 事关一种用于排版的可编程标记语言。本质上就是 Typst 作品的设计文档。该论文阐述了核心论点：TeX 的宏系统不可预测，错误信息晦涩难懂，且整个系统难以实现自动化。他提出的替代方案是一种用纯函数代替宏、支持可组合样式和结构内省的语言，这就是 Typst 排版语言崛起的动力。
 
 Martin Haug 是 Typst GmbH 的联合创始人兼 CEO，他于 2022 年 6 月发布的硕士论文 #ftic 事关增量编译的快速排版，论文本体依然使用 LaTeX 编写，探讨了 Typst 命题的另一半：不仅关乎语言是什么样子，更关乎如何让它快起来。Laurenz 设计了语言，而 Martin 设计了让 100 毫秒内的重新编译成为可能的编译管线。Martin 专攻全栈 Web 开发和 Rust，并撰写了四篇计算机科学论文。他在 Typst GmbH 的重心是 Web 应用、PDF 输出和业务增长。GitHub 上的用户名是 reknih，他是重要设计提案的共同作者，例如 PDF 中的自定义 XMP 元数据功能，该问题由他与 Laurenz 共同设计，Martin 发布了更新草案。Martin 还在两年及未来的博客文章（#mhablog）中明确了 Typst 的商业化发展轨迹，描述了公司如何从两位创始人成长为跨越三个国家的五人团队，以及 Typst 如何从学术工具演变为部署在 UBS 等财富 500 强公司和 IABG 等航空航天企业中的产品。
 
@@ -223,10 +222,163 @@ World 的主要实现（子类）包括：SystemWorld 作为 CLI 命令行工具
 DeepWiki 能也相当是一位随时待命的准资深工程师，它至少能帮你自动生成结构化文档：分析代码、README 和配置文件，自动生成项目概览、架构图、核心模块说明、依赖关系图等。作为 AI 问答助手，你可以用自然语言提问，回答内容基于 RAG（检索增强生成）技术，结合代码上下文给出精准解答。为源代码阅读者进行深度研究提供辅助：面向高阶用户，它能执行代码审计、技术债务分析、跨仓库对比等复杂任务。目前，DeepWiki 已索引超过 3 万个仓库，处理了超过 40 亿行代码，这些数据都免费向公众开放。
 ]
 
+根据新闻出版事业单位的岗位设置管理规定，出版单位的人员统一分为三类：
+
+1. 管理岗位：担负领导职责或管理任务，如社长、总编辑、主编、编辑室主任等。
+2. 专业技术岗位：从事专业技术工作，是出版单位的主体，一般不低于单位岗位总量的70%，其中编辑（记者、翻译、技术编辑、校对）为主体。
+3. 工勤技能岗位：承担技能操作、维护和后勤保障，如印刷、发行环节的实操人员。
+
+随着数字化与新兴市场化延伸出来多种岗位，根据行业招聘趋势显示，传统“编印发”岗位需求趋于稳定或收窄，而数字化媒体岗位需求在增加：数字出版类有数字出版产品经理、数字审读编辑、电子出版操作员；内容运营与营销类有新媒体渠道运营、短视频拍摄制作、内容运营；知识产权（IP）与文创类有文创产品设计师、版权开发；技术应用类有 AI 产品经理，以及要求具备 AI 应用能力的编辑岗位。
+
+职业层面，掌握 Typst 这种数字排版技术也直接对应市场上已经存在的职位需求，尤其是在需要大规模、高质量文档生成的领域。比如*文档自动化工程师*：岗位要求明确包括设计可复用的 Typst 模板、开发自定义函数和宏、将 Typst CLI 集成到 CI/CD 流水线、用 JSON/CSV 等数据驱动文档生成。高复杂度排版场景需要定制服务，这些项目专门寻找 Typst 专家来处理传统排版工具难以应对的复杂需求，比如希伯来语书籍的双流脚注（源注释和评注注释分栏、跨页溢出处理），这需要深度运用 show 规则、layout、measure、state 等高级机制。
+
+数字化排版技术是目前招聘市场上最直接、需求量最明确的对应岗位。多家 IT 服务与咨询公司（如 Tech Mahindra、DoublU、xTag Services）都在招聘这个职位，经验要求通常在 5 到 12 年。核心工作包括用 Typst 设计和维护可复用的文档模板（报告、发票、合同、技术文档），并通过 JSON、CSV、XML 或数据库驱动，自动生成 PDF。本质上是用代码替代手工排版，把文档生产变成一条可维护的流水线。技能要求除了 Typst 本身的标记和脚本能力（Show/Set 规则、上下文管理、布局函数），通常还要求掌握至少一门后端语言（Python、TypeScript、Java 或 Rust），并熟悉 REST API、CI/CD、Git 等软件工程实践。Typst 在这里是“文档领域的编程语言”，而不是一个孤立的排版工具。
+
+#let WeasyPrint = link("https://weasyprint.org/")[WeasyPrint]
+#let Scribus = link("https://www.scribus.net/")[Scribus]
+
+更底层还有*排版引擎研发*，要求深入研究 Typst 的源码（Rust），理解其增量编译、函数式样式和布局算法，甚至参与自研排版引擎或对开源项目进行二次开发。排版引擎研发工程师这是更硬核、更偏底层的方向。国内有公司（如北京京城新安文化传媒）在招聘排版引擎研发工程师 / DTP 软件（Desktop Publishing，桌面出版/桌面排版）开发工程师，明确要求研究 Typst、#Scribus、#WeasyPrint 等开源项目的实现原理，甚至进行二次开发或自研替代。核心工作是实现自动断行、分页、字距调整、中英文混排等核心排版算法；开发 PDF 输出引擎（字体子集嵌入、色彩管理）；构建支持可编程排版的模板系统。除了需要掌握数字排版软件，还需要精通 Rust、C++ 或 Go 等任意一门系统级编程语言，理解 Knuth-Plass 断行算法、OpenType 字体技术、PDF 技术栈。Typst 在这里是作为一个用 Rust 写的、现代排版引擎的参考实现来被研究，而不是仅仅作为一个“文档编程”工具使用。
+
+Typst 官方团队本身也在招聘 Rust 工程师，薪资约 57k 欧元（柏林），定位偏初级/中级，看重开源贡献经验和对 Rust 的熟练掌握，而非硬性的行业工作年限。这说明 Typst 生态本身还在扩张期，核心开发岗的门槛更多在语言能力与编译器/排版兴趣，而不是资历。
+
+Scribus 是开源的桌面页面布局程序，目标是产出商业级印刷 PDF 和 PostScript。它走的是传统 DTP 路线：母版页、CMYK 分色、专色、PDF/X 导出。核心优势是基于 XML 文件格式，可以用文本编辑器读取和修复，数据控制权在用户手里。它是世界上第一个支持 PDF/X-3 的 DTP 软件，1.6.0 起还支持 PDF/X-1a 和 PDF/X-4。排版精细度和 OpenType 特性处理不如商业软件，开发节奏也被社区批评为“冰川期”。
+
+WeasyPrint 是一个用 Python 写的 HTML/CSS 视觉渲染引擎，采用 BSD-3-Clause 许可证，专门面向打印场景导出 PDF。它不是完整的浏览器引擎，不基于 WebKit 或 Gecko。其 CSS 布局引擎只为分页设计的，依赖 cairo, Pango 和 GDK-PixBuf 软件库。它的定位很清晰：让 Web 开发者用已有的 HTML/CSS 技能生成 PDF，不需要学新的排版语言。适合生成：发票、收据和报价单；统计报告；证书、票据和信件；多页文档、书籍和打印版网页； 带页眉、页脚、页码和目录的 PDF。
+
+综合以上，Typst 本身能产出高质量的 PDF，已经具备的印前能力。但商业印刷（尤其是胶印、大批量数字印刷）要求的是一套更严格的“交付规格”，Typst 目前覆盖了其中一部分，剩下的需要靠外部工具链或人工预检来补齐。Typst 支持的这些功能包括：
+
+1. 出血（Bleed）与裁切框：Typst 的 page 函数原生支持 bleed 参数。设置非零出血值后，PDF 导出时会自动定义 TrimBox，印刷厂据此知道最终裁切位置。这是商业印刷的基础要求。
+2. CMYK 色彩：Typst 提供了 cmyk() 色彩构造函数，可以定义印刷用的四色值。有印前参考文档建议，正文纯黑用 K-only（0,0,0,100），大面积黑底用富黑（如 40,30,20,100），并控制总墨量不超过 300%。Typst 0.14 之后的 PDF 导出管线也修复了 CMYK 图像嵌入的问题。
+3. PDF/A 归档标准：Typst 支持设置 pdf.standard 为 PDF/A 系列（如 a-3b、ua-1）。PDF/A 要求所有字体嵌入、色彩不依赖外部配置文件，Typst 会在编译时强制检查，不合规的文档会直接编译失败。对于需要长期归档或公共机构交付的场景，这是现成的合规路径。
+4. 书籍级排版能力：有项目用 Typst 的 preamble 实现了出版社级的书籍布局，包括双面装订（binding: left + 内外边距）、奇偶页不同的页眉、章节公式编号重置、booktabs 风格表格、首行缩进、悬挂缩进参考文献等。这些说明 Typst 的排版控制力足以覆盖长文档的出版需求。
+
+Typst 目前缺失或需要外部补齐的出版印刷相关环节：
+
+1. PDF/X 标准不原生支持：商业印刷最常要求的 PDF/X-1a 或 PDF/X-4，Typst 并不直接输出。有印前文档的建议是：Typst 导出 PDF/A-2b，然后确认印刷厂是否接受这种格式作为替代。如果需要严格的 PDF/X，得靠外部工具（如 Ghostscript）做后处理转换。
+2. OutputIntent（输出意图）注入：PDF/A 合规和印刷色彩准确性有时需要嵌入 ICC 色彩配置文件作为 OutputIntent。Typst 本身不做这件事，但 pagemaker 这类外部工具可以调用 Ghostscript 来注入 sRGB 或其他 ICC profile。
+3. 图像格式与分辨率限制：Typst 能放置 PNG、JPEG、SVG，但不能直接嵌入 PDF 页面。如果设计稿来自 Illustrator 或 InDesign，需要先导出为 300 dpi 的位图（A4 约 2480×3508）才能放进 Typst。而且 Typst 没有图像不透明度控制，只能用白色矩形覆盖来“变淡”，这在非白底上会出问题。
+4. 渐变印刷的兼容性风险：有用户报告 Typst 生成的锐利渐变在屏幕显示正常，但打印时颜色会互相渗入。问题可能出在打印机对 PDF 1.7 渐变特性的处理上，临时方案是“打印为图像”或导出 SVG 再转 PDF。这说明 Typst 的 PDF 输出在某些印刷设备上还需要实测。
+5. 印前预检（Preflight）需要人工或外部脚本：出血是否到位、安全边距是否留够、图像分辨率是否达标、总墨量是否超限、字体是否全部嵌入——这些检查 Typst 不做。有印前参考文档列了一份完整的预检清单，需要逐项人工核对或写脚本验证。
+
+以下提供一个务实的 Typst 出版印刷工作流供参考：
+
+1. 结合现有工具，Typst 到印刷品的路径大致是：
+2. Typst 负责主体排版：书籍正文、报告、技术文档，利用其排版规则和脚本能力生成 PDF。
+3. Scribus 补位精细/表单环节：有项目用 Typst 编译主体，用 Scribus 编辑和导出可填写的 PDF 表单，因为 Typst 对 PDF 表单的支持不完善。Scribus 还能处理 PDF/X-1a、PDF/X-3、PDF/X-4 导出。
+4. 外部工具做印前后处理：用 Ghostscript 注入 OutputIntent、用 qpdf 修复或规范化 PDF、用 mutool 做 SVG/PNG 回退。
+5. 人工预检：按印刷厂要求核对出血、色彩模式、分辨率、字体嵌入、PDF 版本。
+
+
+== More Portable Document (PDF, HINT, ZIM)
+
+#let pdf10 = link("https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.0.pdf")[PDF 1.0 Reference Manual (First Printing, June 1993)]
+#let pdf11 = link("https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.0.pdf")[PDF 1.1 Reference Manual (November 27, 1996)]
+#let pdf17 = link("https://gitcode.com/open-source-toolkit/c2390/")[PDF 1.7 Reference Manual 6th Edition (2006)]
+#let pscript = link("https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf")[PostScript® Language Reference 3rd Edition]
+
+众多电子文档中，PDF（Portable Document Format）是最成熟功能也是最丰富的开源文档格式，是电子文档的事实标准。可以从 Adobe 公司网站上获取其开源格式文档，其中 #pdf10 是最好的入门手册，最新版 #pdf17 虽然内容更完善更能体现现代 PDF 格式特性，但是内容也更庞大，从手册页面数量就可以感受到差异：PDF 1.0 230p vs PDF 1.7 1310p（1.46MB vs 30.9MB）。PDF 1.3 / 1.4 经过大量功能更新迭代，基本趋于成熟，到了 PDF 1.6 / 1.7 则是添加了更现代的一些功能补充，包括 OpenType 字体，3D 内容，AES 加密，新颜色空间，XFA 2.4，新类型的字符串，公钥体系结构的扩展等等。现在 PDF 格式已经是 ISO 32000-1:2008 规范。
+
+PDF 完全向后兼容（支持 PDF 1.7 的阅读器也支持 PDF 1.0）并且大部分功能向前兼容（支持 PDF 1.0 的阅读器也支持 PDF 1.7）。
+
+#table(
+  stroke: none, columns: 3,
+  table.header()[PDF Version][Publish][Features],
+  table.hline(),
+  [1.0    ],[1993    ],[首发版本],
+  [1.1    ],[1996    ],[设备无关的颜色空间，加密（40位），文章线程，命名目标和超链接。],
+  [1.2    ],[1996    ],[AcroForms 交互式表单，电影和声音，更多压缩方法，Unicode 支持。],
+  [1.3    ],[2000    ],[更多色彩空间，嵌入文件，数字签名，注释，蒙版图像，渐变填充，逻辑文档结构，印前支持。],
+  [1.4    ],[2001    ],[透明度，128-bit 加密，更好的表单支持，XML 元数据流，标记 PDF，JBIG2 压缩。],
+  [1.5    ],[2003    ],[对象流和交叉引用流，用于更紧凑的文件，JPEG 2000 支持，XFA 表单，公钥加密，自定义加密方法，可选内容组。],
+  [1.6    ],[2004    ],[OpenType 字体，3D 内容，AES 加密，新颜色空间。],
+  [1.7 (ISO 32000-1:2008) ],[2006   ],[XFA 2.4，新类型的字符串，公钥体系结构的扩展。],
+  [1.7 Extension Level 3        ],[2008   ],[256-bit AES 加密。],
+  [1.7 Extension Level 5        ],[2009   ],[XFA 3.0 动态智能表单技术，PDF 2.0 出于安全顾虑弃用。],
+  [1.7 Extension Level 8        ],[2011   ],[未知],
+  [2.0    ],[2017    ],[ISO 32000-2:2017: Digital signature features, 256-bit AES encryption, rich media annotations, geospatial features and PRC, a 3D format。],
+)
+
+Adobe Systems 这家全球顶尖的设计行业软件公司创业的起点在施乐 PARC，当时约翰·沃诺克(John Warnock)、查尔斯·格什克(Charles Geschke) 共同开发了 Interpress 页面描述语言，该语言源于沃诺克加入施乐之前的工作。两人重写了用于超大规模集成电路设计和字体打印研究的系统，花了两年时间试图说服施乐公司实现 Interpress 的商业化，遭到高层拒绝。两人坚信 Interpress 的商业价值，相信它会成为企业标准，于是他们在 1982 年离开施乐，创立了 Adobe，第一款产品是 PostScript，这是在 Interpress 基础上进行完善的页面描述语言，用来提高计算机处理图形的能力。Adobe 采取了与施乐公司完全不同的商业模式，它直接向美国各大计算机公司销售字库和图形软件等产品，比如与苹果公司合作，改进 PostScript 使之成为驱动激光打印机的语言，这一创新使 Adobe 声名鹊起，PostScript 最终创造出一个全新的行业——桌面出版，鼓励创新也成为 Adobe 的文化基因。Adobe 的另一个伟大创新是 PDF (Portable Document Format，便携式文档格式) ，它的出现源于一个无纸化的梦想。
+
+PDF 以 PostScript 语言图像模型为基础（#pscript），不管使用哪种打印机，都会忠实再现原稿中的字符、颜色和图象。后来，Adobe 公司又为 PDF 开发了阅读器、编辑器集于一身的 Adobe Acrobat 软件。随着电子存储的普及，PDF 的优势更加明显，在全球电子文档市场领先多年。Adobe 善收购，最成功的收购当属 Photoshop。这款产品由两个年轻人研发，Adobe 在 1989 年买断了该产品的销售权，1995 年收购了这家公司。Photoshop 堪称历史上最成功的软件，直接奠定 Adobe 设计软件的江湖地位。
+
+
+免费版的 PDF 阅读器（Acrobat Reader）的历史几乎与 PDF 格式本身一样悠久，它的演变过程也标志着 PDF 从一种新兴格式成为全球标准的过程。1993 年 PDF 格式与 Acrobat 软件套装一同诞生。其中，Acrobat Reader（当时就叫这名字）被设计为免费分发的 PDF 查看器，以推广这一新格式。最初完整版 Acrobat 售价高达 695 美元，因此免费阅读器是 PDF 生态能够起步的关键。为了与更专业、需付费的 Adobe Acrobat 产品线区分，Adobe 从 2003-2014 年将免费的阅读器更名为 Adobe Reader。2015 年后推出订阅制的 Acrobat DC（Document Cloud），又将免费版的名字改回了 Acrobat Reader，强调它依然是 Acrobat 家族的一员，并与云服务紧密相连。如果你只需要打开、阅读、批注和签署 PDF，免费的 Acrobat Reader 完全足够。若需要创建、编辑或转换 PDF，则需考虑升级至付费订阅版。
+
+PDF 伴生的软件还有 Acrobat Distiller，这是 Adobe 开发的 PostScript 文件到 PDF 文件的转换工具。可以把它理解为一个“高级 PDF 打印机驱动程序”，但它不仅仅是转换，而是提供了对生成过程的精细控制。
+
+#let Martin = link("https://hint.userweb.mwn.de/")[Prof. Dr. Martin Ruckert]
+#let HINT = link("https://github.com/ruckertm/HINT")[The HINT source]
+#let HINTViwer = link("https://hint.userweb.mwn.de/hint/hintview.html")[The HINT Viewer]
+
+The HINT Project 是 #Martin 教授的个人开源项目，名字还是 Hint Is Not TEX 这种递归方式，写作 Hint 还是 HINT 完全取决于是哪个词，如果要强调与 TeX 的差异那就是 HINT。这种格式设计目标定位就是用于屏幕阅读，它的杀手锏就是可重排（reflowable），能让文档内容像网页一样，根据显示窗口的大小自动调整布局。这听起来似乎就和 Web 浏览器一样。
+
+此文档目标是替代 DVI (device independent) 格式。因为现有的 PDF或者 DVI 文档是固定尺寸的，HiTeX 带来的新格式则是 reflowable，即可以随时调整文档流改变布局。HINT格式存在两种形态，二进制格式（.hnt）是阅读器最终解析和显示的格式，体积小、解析速度快，适合在移动设备上使用。它包含了渲染所需的所有资源（如字体、图片）。ASCII 长格式（.hint）是直接可读的文本格式，主要用于调试、编辑或手动修改文档内容。你可以使用 histretch 工具将二进制 .hnt 文件解码成文本格式，或使用 hishrink 工具将文本格式编码回二进制格式。
+
+阅读器（#HINTViwer） 使用 C 语言与 OpenGL 或者 OpenEGL 图形接口渲染，试用过程中发现运行非常流畅，并且文本或公式符号的渲染也非常清晰，就是软件功能上还比较简单，以及在缩放字体时渲染算法不够优化，符号会跳动。虽然是无级缩放，但是由于算法的不足，字符或者行内容会来回跳动。HINT View 2.2.2 发布后，流畅性提高了，但是软件功能性、交互性还十分欠缺。比如，一页内容太多时，软件整屏看不完也不能用鼠标滚动，只能缩小字体或使用键盘 Page Down 换页（方向键都不能用）。总体上，排版是优秀的，软件生态欠缺，交互性不足。
+
+HiTeX 或者 HiLaTeX 是与 TeX Live 一起发布的新引擎，TeX Live 2023 + HiTeX 2.0。HiTeX 是一个基于 TeX 的新排版引擎，它不生成 PDF 或 DVI，而是生成全新的 HINT (Hypermedia INterchange format) 文件。HiTeX 引擎、#HINT 文件格式支持以及 hintview 阅读器的核心源码仓库里面包含了 hilatex 目录（LaTeX 支持文件）、hintview 目录（阅读器源码）以及相关二进制文件。HiTeX 目前已经作为 TeX Live 的一部分被正式收录，与 hitex（对应 plain TeX）和 hilatex（对应 LaTeX）两个引擎一同发布。
+
+Martin 网站上提供了《野性的呼唤》和《钦定版圣经》电子书的 HINT 格式：Jack London: The Call of the Wild, The King James Bible。
+
+
+#let TypstDocsOffline = link("https://typst-community.github.io/extra-docs/zim/index.html")[Typst Extra Docs]
+#let OpenZIM = link("https://github.com/openzim/")[OpenZIM]
+#let KiwixReader = link("https://wiki.openzim.org/wiki/Readers")[Kiwix Reader]
+#let VIM = link("https://www.vim.org/")[VIM = VI Improved]
+#let GoldenDict = link("https://github.com/xiaoyifang/goldendict-ng")[The Next Generation GoldenDict]
+#let ZIMFormat =link("https://wiki.openzim.org/wiki/ZIM_file_format")[ZIM file format specification]
+#let ZIMMetadata =link("https://wiki.openzim.org/wiki/Metadata")[ZIM file Metadata specifications]
+#let KiwixLibrary = link("https://library.kiwix.org")[Kiwix Library]
+#let FileTree = link("https://download.kiwix.org")[File Tree]
+#let KiwixServer = link("https://get.kiwix.org/en/solutions/applications/kiwix-server/")[Easy to use]
+
+#TypstDocsOffline 这里提供了 Typst 文档的离线版，使用的是 ZIM 格式，这是一种专门为离线存储和浏览 Wiki 类网站内容而设计的开放文件格式。ZIM (Zeno IMproved) 也就是改进的 Zeno 格式，这种命名风格和 #VIM 开源编辑器的命名完全一致。ZIM 是为了克服其前身——Zeno 文件格式的局限性而设计的优化格式，Zeno 主要的局限性在于压缩效率低下和技术生态的落后。ZIM 关键改进包括引入集群数据结构，将多个小文件合并压缩，主要使用 Zstandard 和 LZMA2 进行压缩，大大提升了压缩率和访问效率，且不考虑向后兼容以最求极致性能。从这些基本信息来看，ZIM 都是 PDF 的潜在且有实力的对手，在大数据知识库离线访问这个细分领域 ZIM 完胜 PDF。一个典型的应用就是电子词典，#GoldenDict 通过 libzim 程序库实现对 ZIM 格式的支持，这种格式是非常适合作为词典格式使用。link("https://zimit.kiwix.org/")[Zimit] 是一个在线服务，可以帮你把任何网站打包成一个 .zim 文件，供离线阅读。#KiwixServer 是专用的 Web 服务程序，没有 #KiwixReader 那样自带图形界面。不过服务程序也不麻烦，执行以下命令即可从浏览器访问，根据自己的 ZIP 文件存放目录修改参数，IP 地址：
+
+```sh
+❯ kiwix-serve -p 80 D:\books\*.zim
+❯ kiwix-serve.exe --library D:\books\library.xml
+Loading the library from the following files:
+        D:\books\library.xml
+The library was successfully loaded.
+The Kiwix server is running and can be accessed in the local network at: http://192.168.3.11:80
+
+❯ kiwix-manage "D:\books\library.xml" add "D:\books\*.zim"
+❯ kiwix-manage.exe 'd:\books\library.xml' show
+id:             1d839237-3cdf-c7d7-f38d-afb3bef4325e
+path:           d:\books\typst.app_docs_v0.15.1_017ca619_2026-07-20_patched.zim
+
+# Powershell
+$ Start-Process -FilePath kiwix-serve.exe -ArgumentList --library,-d,"D:\books\library.xml" -WindowStyle Hidden
+```
+
+直接加载 ZIM 文档是最简单用法，另一种是按规范 XML (Kiwix library XML) 加载图书库，使用 --library 参数的跟着一个有有 XML 配置文件的目录路径。图书库管理程序（kiwix-manage）需要管理员账户来执行读写操作，否则可能遇到 *Cannot read the library* 或者 *Unable to add the ZIM file 'xxx.zim' to the internal library.* 问题。注意自己的操作系统，Windows 下只能使用反斜杠作为文件路径分割符号，否则会因为路径问题出错。注意检查报错信息中的路径是否正确无误。成功运行后会提示 Web 服务地址，浏览器打开即可。非常建议使用 Web 服务版，毕竟 Kiwi Reader 桌面程序基于 Electron 实现太占地方，直接用浏览器使用同样的 UI 是更好的选择。
+
+#let ZIMWriterFS = link("https://download.openzim.org/release/zimwriterfs/")[ZIM Writer FS]
+#let KiwixBuild = link("https://github.com/kiwix/kiwix-build/blob/main/kiwixbuild/dependencies/zim_tools.py")[Kiwix Build]
+#let ZIMTools = link("https://download.openzim.org/release/zim-tools/")[ZIM Tools]
+#TIP[ZIM 应用案例——本地电子图书馆。假设磁盘中有一个 books 目录存放了大量 PDF 之类的电子书，可以通过一个 HTML 页面来建立这些电子书的书库目录，再用 #ZIMTools 工具集中的 zimwriterfs 将 HTML 页面写入 ZIM 文件，并将这个页面作为 ZIM 文档的欢迎页，然后再用 kiwix-manage 工具将 ZIM 文档加入到本地的图书库中即可。]
+
+#ZIMTools 工具集合中包含多个 ZIM 格式的处理工具，其中 zimrecreate 是一个处理现有 ZIM 文件的工具，它主要用途是修复破损的 ZIM 文件、更新元数据等等，不一定缩减文件大小，不直接参与打包（删除文件内容），而是用于读取一个已有的 .zim 文件并重新生成一份新的副本，过程中可以应用一些优化或修复。zimwriterfs 是用来创建 ZIM 文档的工具，但是 Windows 平台的预构建程序中没有前者（MSYS2 也没有相应的预构建版本），只有 Linux 等平台有。根据 #KiwixBuild 构建脚本注解，zimwriterfs 依赖 libmagic 识别文件的 MIME 类型而不兼容 Windows，“We don't build zimwriterfs on win32, and so we don't have magic”，不过这理由太牵强了，肯定是人手不足。事实上 OpenZIM 有人手的话，提供一个 ZIP to ZIM 这类的工具更实用。ZIP 作为一种通用的文件压缩包，需要考虑压缩率和读取效率的平衡，ZIM 作为高效离线浏览而生的智能文档数据库，考虑的主要是极限压缩或随机读取效率，这些设计上的考量直接决定了它们适用场景。有人曾用一份包含 125,342 个页面的简单英文维基百科做过测试，结果非常能说明问题。原始内容为 1.4GB，打包成 ZIP 后为 331MB，而 ZIM 只有 93MB。访问速度的差异更大，随机访问一篇文章，ZIM 仅需 0.012 秒，ZIP 需要 0.035 秒。当文件数量增多时，ZIP 的访问时间可能会成倍增加，而 ZIM 依然能保持极快的速度，如果将文件整体加载到内存中，ZIM 将获得空间和时间上的双重优势，代价就是可修改性极差。
+
+ZIM 目前由 #OpenZIM 项目组维护，并得到维基媒体基金会支持，#KiwixReader 是这种格式最知名的阅读器（支持 Windows, macOS, Linux, iOS, Android），阅读器可以像浏览网站一样打开本地的 ZIM 文件。另外一种使用 #KiwixReader 自带功能自托管为网站 (Kiwix Serve) 也就是在本地主机上开 Web 服务在局域网内分享。还可以使用 Python Zimpy 模块自定义 Web 服务器，通过程序解析 ZIM 文件并构建成一个自己完全控制的 Wikipedia 网站 。ZIM 格式的相关文档都可以在 #link("https://hub.kiwix.org/")[Kiwix Hub] 上找到，包括：#ZIMFormat 与 #ZIMMetadata，#KiwixLibrary -- 在线预览可以下载的百科，#FileTree -- ZIM 文档资源目录树等等。搜索 ZIM 文件库时，主要筛选条件的设置，会影响筛选结果，不相关的语言、分类是不会被搜索的。可以重置筛选条件，比如 link("https://browse.library.kiwix.org/#lang=&q=Mathematics")[不限语言的数学知识库]。
+
+有了 ZIM 技术的支持，Wikipedia，Project Gutenberg 或 TED Talks 等等信息站点都可以打包到一个 ZIM 格式的文件供离线环境使用。Wikipedia ZIM 文件会高达 100GB 的容量，初学者最直观的反应通常是：“把它解压出来，然后像处理文件夹一样处理它”。如果将 ZIM 解压，会得到数百万个微小的 HTML 和图片文件。这不仅会耗尽文件系统的 Inode 配额，导致磁盘 IO 彻底瘫痪，还会让后续的数据清洗工作变得慢如蜗牛。
+
+ZIM 本质上不是一个压缩包，而是一个高度优化的、只读的、且支持随机访问的文件系统（Virtual File System）。特别是最后一点，随机访问特性使得它可以将大量零碎文件封装在一个单一的大文件中。它设计的目的就是为了纯读取环境，不需要多考虑写入的情形，所有在读取方面优化更好效率更高。ZIM 格式的存储结构（Header, Directory, Cluster）和逻辑索引机制（Namespace, URL, Title）能够支撑高吞吐量离线索引和低延迟在线随机读取，使得它在大数据和人工智能方面可以发挥特长。ZIM 文件在格式设计上极度追求空间效率和检索速度，格式结构可高度概括为三层结构：
+
++ 管理层（Header & Indexes）指示 ZIM 文件内有什么以及在哪里。
++ 元数据层（Directory Entries）指示每一篇文章（HTML 页面）或图片文件的身份证。
++ 数据层（Clusters & Blobs）存储实际数据的内容仓库集群，采用分块压缩。
+
+ZIM 文件开头是一个固定 80 字节的头部，随后是多个指针列表和实际的数据块。文件头 (Header)	包含幻数 (0x44D495A)、版本、文章/集群数量及各个关键结构的偏移指针（如 URL 指针列表位置、MIME 列表位置）。位于头部和数据之间的指针列表相当于书籍中的目录，是一系列偏移量，提供了通过 URL 或标题快速定位目录项的能力，实现了 O(1) 级别的随机访问。
+
+存储在文件头部附近（数据部之前）的 MIME 类型列表记录了所有用到的 MIME 类型，供目录项引用，避免重复存储。MIME (Multipurpose Internet Mail Extensions) 愿意是多用途互联网邮件扩展，源自电子邮件诞生的时代。这里的“扩展”一词是对旧邮件协议的扩展，以及电子邮件技术内部预留的 “X-Extensions” 扩展机制以实现自我演进。MIME 诞生的直接目的，就是为了扩展当时只能传输纯 ASCII 文本的电子邮件标准（RFC 822），赋予其传输多媒体内容的能力。也就是 "text/html" / "image/png" 这类 MIME 信息在识别文件类型的意义。原有的电子邮件标准 RFC 822 只能处理基本的ASCII码文本信息，这无法满足包含非英语文字、图片或附件等需求。MIME 的出现填补了这一空白，它在不改变原有邮件传输机制的前提下，为邮件格式增加了新的规范和编码方式。
+
 
 == Introduction <intro>
 
-说来是巧合，认知和接触到 Typst 再到写下这本准入门级别的教材也不到一个星期时间。缘自几天前通过 Z-lib 图书馆下载了 DK 出版社的 Gem: The Definitive Visual Guide 一书，排版简直太精美了，于是搜索看它用什么软件排版。只是得到 The Definitive Visual Guide 系列，包括 Gem 这本书在内，其排版工作的核心工具是 Adobe InDesign。又搜索了“开源排版软件”，结果给出了专业出版机构使用的 Adobe InDesign 的潜在竞争者，目前开源社区已经有的非常成熟且功能强大的排版软件，可以满足从专业印刷到技术文档等多种需求。其中，Scribus 是最接近 InDesign 的开源替代品，Scribus 桌面出版 (DTP) 功能支持 CMYK、专色、ICC 色彩管理等专业印刷特性，同时还基于 XML 的文件格式，便于恢复和编辑。另一个是 LibreOffice Draw，多功能办公组件，Office 类软件也不能吸引我，是图形化操作已经不吸引我了，
+说来是巧合，认识和接触到 Typst 再到开始写这本入门教材也不到一个星期时间。缘自几天前通过 Z-lib 图书馆下载了 DK 出版社的 Gem: The Definitive Visual Guide 一书，排版简直太精美了，于是搜索看它用什么软件排版。只是得到 The Definitive Visual Guide 系列，包括 Gem 这本书在内，其排版工作的核心工具是 Adobe InDesign。又搜索了“开源排版软件”，结果给出了专业出版机构使用的 Adobe InDesign 的潜在竞争者，目前开源社区已经有的非常成熟且功能强大的排版软件，可以满足从专业印刷到技术文档等多种需求。其中，Scribus 是最接近 InDesign 的开源替代品，Scribus 桌面出版 (DTP) 功能支持 CMYK、专色、ICC 色彩管理等专业印刷特性，同时还基于 XML 的文件格式，便于恢复和编辑。另一个是 LibreOffice Draw，多功能办公组件，Office 类软件也不能吸引我，是图形化操作已经不吸引我了，
 
 而 Typst 则代表了一个更现代、更高效的排版新方向——标记文本流控制的排版系统，与古董级别的 TeX 渊源深厚，这立即引起我的兴趣。Typst 现代标记语言排版系统，语法比 LaTeX 更简洁；支持实时预览；编译速度快；开源且免费。无论学术论文、技术文档、报告的排版工作，都可胜任，只需要敲代码就可以看见效果的排版体验，尤其适合希望获得 LaTeX 排版质量但不想面对复杂语法的用户。
 
@@ -242,7 +394,7 @@ Typst 是一个开源排版工具，同时它是一个文档编程工具。Typst
   多元文化间的翻译有难度，某些翻译并不能完整传递原本意思。The Visual Encyclopedia  Nature · Culture · Science · History 一书中关于中国传统五行相生相克的思想粗暴地翻译为“五种元素理论”，THEORY OF FIVE ELEMENTS (Metal Wood Water Fire Earth)。就算翻译成“五类元素理论”也比书上的翻译好。
 ]
 
-LaTeX 是过时排版技术，Knuth 老爷子做了一个开源排版软件（TeX），后人做宏库增补形成 LaTeX，但是这是上个世纪的技术了。学习曲线陡峭，使用也比较繁琐，一般在专业或特定领域应用比较多。Typst 作者 Laurenz 也不忘发文调侃 LaTeX——#link("https://laurmaedje.github.io/posts/comemo")[What If LaTeX Had Instant Preview?]，言外之意就是有了 Comemo 增量编译的加持，Typst 就相当支持实时预览的 LaTeX。在一般文档处理工作中有更轻便的 Markdown、AsciiDoc 等等开软格式。而在这两者之间还需要一个专业排版与功能便利性兼备的工具，这个空缺很好地被 Typst 填补上了，它抛弃了 LaTeX 历史包袱，重新基于 Rust 实现 Typst 排版语言，这点非常好，AsciiDoc 在“文档编程”这一点上未来也许与 Typst 有得一拼。
+LaTeX 是过时排版技术，Knuth 老爷子做了一个开源排版软件（TeX），后人做宏库增补形成 LaTeX，但是这是上个世纪的技术了，学习曲线陡峭，使用也比较繁琐，一般在专业或特定领域应用比较多。Typst 作者 Laurenz 也不忘发文调侃 LaTeX——#link("https://laurmaedje.github.io/posts/comemo")[What If LaTeX Had Instant Preview?]，言外之意就是有了 Comemo 增量编译的加持，Typst 就相当支持实时预览的 LaTeX。在一般文档处理工作中有更轻便的 Markdown、AsciiDoc 等等开软格式。而在这两者之间还需要一个专业排版与功能便利性兼备的工具，这个空缺很好地被 Typst 填补上了，它抛弃了 LaTeX 历史包袱，重新基于 Rust 实现 Typst 排版语言，这点非常好，AsciiDoc 在“文档编程”这一点上未来也许与 Typst 有得一拼。
 
 Typst 的主要特性：
 
@@ -355,17 +507,6 @@ Markup   Surround markup with [..]     #let name = [*Typst!*]
 
 比如 `#{$a^2 text([#strong("bold")])$}`，这是一个合法的 Typst 表达，它表示在 Markup 模式中通过 `#` 符号进入代码模式，再使用 `$` 符号嵌套进入数学模式，并继续在数学模式中通过方括号回到 Markup 模式。特别地，数学模式中可直接调用 text 这样的函数——它用来在数学公式内渲染文本。而代码模式中可以使用花括号或圆括号，它们分别表示一个作用域空间和一个代码分组。总结来说，Typst 三种模式符号配对形式分别是 `[...]`、`$...$` 和 `#{...}`、`#(...)`。
 
-#WARN[以上配图曾因 Git 数据仓库管理缺陷导致的数据灾难而丢失，这是重新制作的 Typst 示意图，与原始的版本完全不一样了。
-
-2026/10/4 - 将此文档放置数个星期后（这段时间在玩缺氧 U59 版本），再因为数学函数分类内容需要修改 Teach-Myself-The-Math.typ 文档，发现它竟然从 Git 数据系统中丢失了！这是我使用 Git 以来从未有过的现象。是什么原因导致 Git stage 或工作区内容丢失的呢？是磁盘损坏吗？似乎不是，因为 Git log 还可以看到以往提交的数据。难道“被”执行过 git unstage？尝试用 git fsck --lost-found 恢复遗失文件，竟然在 lost-found 数据目录中的碎片文件中找到了丢失的部分文档，还包括其它未被我察觉的文档丢失，其中有 `The C# Programming Language`（转换自 CHM 格式）、`C#_12_in_a_Nutshell.adoc`、Design_Patterns.adoc、The_Timeless_Way_of_Building.adoc 以及正在处理中的《星际航行概论》等等重要的编程语言或其它教材。其中还包括一部分以及更新过的旧版文档（并非丢失）。总之，丢失数据均是近期 stage 内容，是否还有其它数据损失暂且未知。不过，想必，那一批 staged 的修改必然是以及损失掉了，比如配图脚本 typst_modes.typ 和 typst_architecture.typ 就是其中丢失文件。
-
-通过 git add 暂存起来的文档即使后来 unstage 或删除了，Git 的底层对象数据库里通常还留着它的副本（默认保留约两周）。Git 扫描所有这些悬空（dangling）的对象并转存到 .git/lost-found/other/ 目录，很可能就能包含丢失的那些文件 。Git 有一个后台自动运行的 git gc --auto 机制。它的设计初衷是清理仓库里的“垃圾”，但它有一个很隐蔽的风险：只被 git add 到暂存区、但从未被提交（commit）过的文件，如果长时间没有新操作，可能会被当作“悬空对象”清理掉。Git 默认会保护新对象约 2 周（14天）。如果文档是在 stage 后放置了数个星期，刚好超过了保护期，gc 就可能在一次自动运行中把它们清除了。让人不理解的是为何工作区对应的文件也丢失了！有几个命令会同时清理工作区文件，而你未必意识到它们被触发了，也有可能被恶意代码调用：
-
-- `git clean -f / -fd` 会递归删除所有未被 Git 追踪的文件（包括 stage 中没 commit 的文档，一旦被 unstage 或 gc 清理了索引，它们在工作区就变成了“未追踪”状态）。如果某个脚本或 IDE 插件后台执行了 git clean，工作区文件就会直接消失。
-- `git reset --hard` 这个命令会同时重置暂存区和工作区。如果执行时当前分支的 HEAD 没有你新 add 的文件，工作区的那些文件就会被直接删除。
-- `git stash` 的副作用：旧版本的 git stash 在某些情况下会执行 reset --hard，而且默认不会保存未追踪的文件。如果你的文件在 stash 之前就已经处于未追踪状态，stash 过程可能会把它顺带删掉。
-]
-
 既然，Typst 文档作为一种程序代码文件，那么它的内容就有典型的代码文本特点。比如，可以像 C 语言那样在行内使用 `//` 来注解此符号即其后面的内容，也可以使用 `/* ... */` 来注解多段文字。
 
 #TIP[Typst 数学计算函式库名为 Calculation (calc)，对应其它语言中的 Math 数学函数库。]
@@ -440,7 +581,15 @@ Typst 是文档默认模式是标记编程语言，_markup language_，直接用
   [Equation],        [`$x$`, `align` / `equation` env.], [`[$x$]`, `[$ x = y $]`],
 )
 
-Verbatim 即“原样显示”功能，使用反引号包裹那些带有命令（`#`）的内容，可以避免命令被解析，而是按字符原样输出，内容可以包含空格。而反引号本身需要使用三连反引号包裹（内插空格），比如 ``` `#link("url")[text]` ```。三连反引号 #raw("```") 可以使用 \#raw 命令输出，这个命令类似于 AsciiDoc 中的 pass:[] 或者三连的 +++ 直通宏符号。
+Verbatim 即“原样显示”功能，使用反引号包裹那些带有命令（`#`）的内容，可以避免命令被解析，而是按字符原样输出，内容可以包含空格。而反引号本身需要使用三连反引号包裹（内插空格），比如 ``` `#link("url")[text]` ```。三连反引号 #raw("```") 可以使用 \#raw 命令输出，这个命令类似于 AsciiDoc 中的 pass:[] 或者三连的 +++ 直通宏符号。但是 raw 本身还意味着“使用等宽字体”，对比以下文本与渲染效果，可以看到第二行是等宽字体效果：
+
+#table(
+  columns: 3, stroke: none,
+  table.header[Element][][Typst render],//[See],
+  table.hline(),
+  [`#link("https://typst.app/")[https://typst.app/]`], [➜], [#link("https://typst.app/")[https://typst.app/]],
+  [`#link("https://typst.app/", raw("https://typst.app/"))`], [➜], [#link("https://typst.app/", raw("https://typst.app/"))]
+)
 
 在 Typst 中，硬空格（Non-breaking Space）用于防止该位置发生换行。通常指的是不间断空格，与普通空格（会被视为允许换行的位置）不同，Typst 提供了几种方式来插入这种不间断的空格。
 
@@ -466,7 +615,7 @@ Verbatim 即“原样显示”功能，使用反引号包裹那些带有命令�
 
 分页函数提供多种功能，弱分页 `#pagebreak(weak: true)` 用来避免多余空白页，仅当当前不在页面开头时才插入分页符，默认 false。奇偶分页 `#pagebreak(to: "odd" | "even")` 通常用来给书籍章节设置规整的页码，不符合的页码会插入一个空白奇数或偶数页，然后再跳转到下一个符合的奇偶数页码。这在双面打印中很重要，跳到下一个奇偶数页，通常用于每章的开始。
 
-Typst 不是 LaTeX 的完全替代品，它是抛弃历史包袱开拓者，那么数学语言表达是如何实现的呢？这意味着它处理数学的方式，不是去兼容 LaTeX 的宏，而是建立了一套更现代、更简洁、且与自身脚本语言深度融合的数学表达体系。比如 \\LaTeX 宏在 TeX 环境中会被渲染成 Logo 图案，但是 Typst 中没有此功能。命令语法也不像 LaTeX 那样需要写成 \\frac{1 + (a+b)}{5} 这样带斜杠开头的格式。Typst 数学语言使用 \$ 符号包裹，\$frac(1 + (a+b), 5)\$ 这里 frac 就是一个数学函数调用，不需要斜杠前缀。如果首尾各加一个空格则表示块级公式，这是 Typst 用来区分行内公式和块级公式的唯一方式。这种方式的好处是简洁统一，不需要像 LaTeX 那样额外记忆的块公式环境命令 \\[ ... \\]，只需要在公式前后加一个空格，就能控制其显示方式。为了获得对分数更精细的控制，你也可以使用 \#math.equation 命令，通常不需要直接使用它。公式对齐方式则和 LaTeX 类似，使用 & 符号。
+Typst 不是 LaTeX 的完全替代品，它是抛弃历史包袱开拓者，那么数学语言表达是如何实现的呢？这意味着它处理数学的方式，不是去兼容 LaTeX 的宏，而是建立了一套更现代、更简洁、且与自身脚本语言深度融合的数学表达体系。比如 \\LaTeX 宏在 TeX 环境中会被渲染成 Logo 图案，但是 Typst 中没有此功能。命令语法也不像 LaTeX 那样需要写成 \\frac{1 + (a+b)}{5} 这样带斜杠开头的格式。Typst 数学语言使用 \$ 符号包裹，\$frac(1 + (a+b), 5)\$ 这里 frac 就是一个数学函数调用，不需要斜杠前缀。如果首尾各加一个空格则表示块级公式，这是 Typst 用来区分行内公式和块级公式的唯一方式（#raw("\$...\$ vs. \$ ... \$")）。这种方式的好处是简洁统一，不需要像 LaTeX 那样额外记忆的块公式环境命令 \\[ ... \\]，只需要在公式前后加一个空格，就能控制其显示方式。为了获得对分数更精细的控制，你也可以使用 \#math.equation 命令，通常不需要直接使用它。公式对齐方式则和 LaTeX 类似，使用 & 符号。
 
 以下两种写法等价，无论使用哪种方式生成公式，你都可以在公式后添加一个标签 \<label>，以便在正文中引用它，使用 \@label 语法引用标签（@eq_a），就像其它标签的交叉引用一样 (Reference & Citation)。使用 numbering: none 复位公式编号。
 
@@ -561,6 +710,18 @@ Method call         x.flatten()        Comment                   #{/* block */, 
 ````
 ]
 
+#WARN[本小节配图曾因 Git 数据仓库管理缺陷导致的数据灾难而丢失，以上是重新制作的 Typst 示意图，与原始的版本完全不一样了。
+
+2026/10/4 - 将此文档放置数个星期后（这段时间在玩缺氧 U59 版本），再因为数学函数分类内容需要修改 Teach-Myself-The-Math.typ 文档，发现它竟然从 Git 数据系统中丢失了！这是我使用 Git 以来从未有过的现象。是什么原因导致 Git stage 或工作区内容丢失的呢？是磁盘损坏吗？似乎不是，因为 Git log 还可以看到以往提交的数据。难道“被”执行过 git unstage？尝试用 git fsck --lost-found 恢复遗失文件，竟然在 lost-found 数据目录中的碎片文件中找到了丢失的部分文档，还包括其它未被我察觉的文档丢失，其中有 `The C# Programming Language`（转换自 CHM 格式）、`C#_12_in_a_Nutshell.adoc`、Design_Patterns.adoc、The_Timeless_Way_of_Building.adoc 以及正在处理中的 General-Summary-of-Interplanetary-Navigation.typ《星际航行概论》等等重要的编程语言或其它教材。其中还包括一部分以及更新过的旧版文档（并非丢失）。总之，丢失数据均是近期 stage 内容，是否还有其它数据损失暂且未知。不过，想必，那一批 staged 的修改必然是以及损失掉了，比如配图脚本 typst_modes.typ 和 typst_architecture.typ 就是其中丢失文件。
+
+通过 git add 暂存起来的文档即使后来 unstage 或删除了，Git 的底层对象数据库里通常还留着它的副本（默认保留约两周）。Git 扫描所有这些悬空（dangling）的对象并转存到 .git/lost-found/other/ 目录，很可能就能包含丢失的那些文件 。Git 有一个后台自动运行的 git gc --auto 机制。它的设计初衷是清理仓库里的“垃圾”，但它有一个很隐蔽的风险：只被 git add 到暂存区、但从未被提交（commit）过的文件，如果长时间没有新操作，可能会被当作“悬空对象”清理掉。Git 默认会保护新对象约 2 周（14天）。如果文档是在 stage 后放置了数个星期，刚好超过了保护期，gc 就可能在一次自动运行中把它们清除了。让人不理解的是为何工作区对应的文件也丢失了！有几个命令会同时清理工作区文件，而你未必意识到它们被触发了，也有可能被恶意代码调用：
+
+- `git clean -f / -fd` 会递归删除所有未被 Git 追踪的文件（包括 stage 中没 commit 的文档，一旦被 unstage 或 gc 清理了索引，它们在工作区就变成了“未追踪”状态）。如果某个脚本或 IDE 插件后台执行了 git clean，工作区文件就会直接消失。
+- `git reset --hard` 这个命令会同时重置暂存区和工作区。如果执行时当前分支的 HEAD 没有你新 add 的文件，工作区的那些文件就会被直接删除。
+- `git stash` 的副作用：旧版本的 git stash 在某些情况下会执行 reset --hard，而且默认不会保存未追踪的文件。如果你的文件在 stash 之前就已经处于未追踪状态，stash 过程可能会把它顺带删掉。
+]
+
+
 == Page Setup
 
 对于出版物的排版，首先是需要设置页面信息和基本的字体，这些基本配置包括：
@@ -630,7 +791,7 @@ Method call         x.flatten()        Comment                   #{/* block */, 
   )
   ```
 
-#TIP[注意了，em 是相对单位，也就是说，多条 `#set text(size: 0.875em)` 指令的效果可以叠加，每次叠加将导致字号按照比例调整。]
+#TIP[注意了，em 是相对单位，相对于正文字体 100% = 1em。也就是说，多条 `#set text(size: 0.875em)` 指令的效果可以叠加，每次叠加将导致字号按照比例调整。]
 
 设置页眉与页脚 (Headers And Footers) 也一样需要通过 page 函数，分别对应 header 和 footer 属性，根据需要来选择需要在页面什么位置来添加内容。以下代码片段自动在页眉上添加当前页面归属的标题和固定的文档名称（书籍标题等）。其中的逻辑是：使用 `here()` 在当前上下文中查询当前页眉的位置，这个 Location 对象包含了页码信息，通过与 `query()` 查询到的标题（二级标题）对象的页码进行比较，就可以找到当前页眉最近的一个二级标题（往前面的页面找），让后将这个标题的文本（heading body）打印在页眉上。其中的 `counter(page)` 是一个状态对象——一个对页面计数的计数器。计数通过 `get()` 方法获取一个包含目标值的数组，对于页面计数器就是一个包含页码的数组（尽管，只有一个页码）。这里有个小问题，就是编辑文档内容时，可能在文档开头添加内容，而且没有相应的二级标题。这与代码逻辑中的 `counter(page).get().first() < 2` 这个条件共通引发问题：当前页面的前面没有二级标题，所以 `filter` 方法过滤到 0 个对象，导致后续的 `last` 出错，错误提示会是：array is empty。
 
@@ -1074,113 +1235,6 @@ Typst 按照上下文对象（Context）来管理状态数据，可以用来获�
 SVG 中有多种座标系统，其中最常用的有图形边界盒 (objectBoundingBox) 和画布空间 (userSpaceOnUse)，可以通过修改以下 SVG 图形中的 `<rect>` 的 xy 座标来观察这两种的座标系统的最大差别：使用 userSpaceOnUse 座标系统的图案就会想钉在画布上一样。边界盒使用规范化 0.0 ~ 1.0 的值，适用于需要随元素大小完美等比缩放的场合。Boxy SVG 软件中则是默认使用用户空间模式 (gradientUnits="userSpaceOnUse") 计算渐变的坐标，这是使用绝对坐标（与图形所在的画布坐标系相同），只能通过 Elements 面板手动切换。在使用填充色时，比如径向渐变 `<radialGradient />`，SVG 本身默认的模式 (gradientUnits="objectBoundingBox") 按照各个图形自身边界框的规范化尺寸 (0.0 ~ 1.0) 计算渐变的坐标，这种模式下 Pettern 本身 width 和 height 属性也应该使用 0.0 ~ 1.0 规范化尺寸，大于 1.0 将等效于 clamp(1.0, N)。假设 Pattern 设置为 100% 长宽度 (width, height)，如果容纳 Pattern 的容器（图形）如果有足够空间容纳 100% 尺寸则会完整显示一个 Pattern 图案，如果空间不足，则会按差值进行裁剪。Pattern 中的座标系统默认使用 patternUnits="objectBoundingBox" 和 patternContentUnits="userSpaceOnUse" 分别控制 Pattern 自身以及其内部内容的几何属性。
 
 #Drawio 是一款基于开源交互式绘图框架 mxGraph 开发的图表设计软件，它本身也是开源软件，基于浏览器运行，桌面版本基于 Electron 技术开发。mxGraph 交互式绘图库有多种语言实现，包括 JavaScript 和 Java。早在 2002 年发布了基于 Java 实现的 JGraph，2005 年升级到 JGraph 5.x 后开始使用 JavaScript 实现，并且将项目命名名为 mxGraph，原版本更名为 JGraphX，并且版本与 mxGraph 保持一致。mxGraph 源代码中包含了大量示范案例供学习 mxGraph 框架之用。
-
-
-== PDF, HINT, ZIM More Portable Document Format
-
-#let pdf10 = link("https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.0.pdf")[PDF 1.0 Reference Manual (First Printing, June 1993)]
-#let pdf11 = link("https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.0.pdf")[PDF 1.1 Reference Manual (November 27, 1996)]
-#let pdf17 = link("https://gitcode.com/open-source-toolkit/c2390/")[PDF 1.7 Reference Manual 6th Edition (2006)]
-#let pscript = link("https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf")[PostScript® Language Reference 3rd Edition]
-
-众多电子文档中，PDF（Portable Document Format）是最成熟功能也是最丰富的开源文档格式，是电子文档的事实标准。可以从 Adobe 公司网站上获取其开源格式文档，其中 #pdf10 是最好的入门手册，最新版 #pdf17 虽然内容更完善更能体现现代 PDF 格式特性，但是内容也更庞大，从手册页面数量就可以感受到差异：PDF 1.0 230p vs PDF 1.7 1310p（1.46MB vs 30.9MB）。PDF 1.3 / 1.4 经过大量功能更新迭代，基本趋于成熟，到了 PDF 1.6 / 1.7 则是添加了更现代的一些功能补充，包括 OpenType 字体，3D 内容，AES 加密，新颜色空间，XFA 2.4，新类型的字符串，公钥体系结构的扩展等等。现在 PDF 格式已经是 ISO 32000-1:2008 规范。
-
-PDF 完全向后兼容（支持 PDF 1.7 的阅读器也支持 PDF 1.0）并且大部分功能向前兼容（支持 PDF 1.0 的阅读器也支持 PDF 1.7）。
-
-#table(
-  stroke: none, columns: 3,
-  table.header()[PDF Version][Publish][Features],
-  table.hline(),
-  [1.0    ],[1993    ],[首发版本],
-  [1.1    ],[1996    ],[设备无关的颜色空间，加密（40位），文章线程，命名目标和超链接。],
-  [1.2    ],[1996    ],[AcroForms 交互式表单，电影和声音，更多压缩方法，Unicode 支持。],
-  [1.3    ],[2000    ],[更多色彩空间，嵌入文件，数字签名，注释，蒙版图像，渐变填充，逻辑文档结构，印前支持。],
-  [1.4    ],[2001    ],[透明度，128-bit 加密，更好的表单支持，XML 元数据流，标记 PDF，JBIG2 压缩。],
-  [1.5    ],[2003    ],[对象流和交叉引用流，用于更紧凑的文件，JPEG 2000 支持，XFA 表单，公钥加密，自定义加密方法，可选内容组。],
-  [1.6    ],[2004    ],[OpenType 字体，3D 内容，AES 加密，新颜色空间。],
-  [1.7 (ISO 32000-1:2008) ],[2006   ],[XFA 2.4，新类型的字符串，公钥体系结构的扩展。],
-  [1.7 Extension Level 3        ],[2008   ],[256-bit AES 加密。],
-  [1.7 Extension Level 5        ],[2009   ],[XFA 3.0 动态智能表单技术，PDF 2.0 出于安全顾虑弃用。],
-  [1.7 Extension Level 8        ],[2011   ],[未知],
-  [2.0    ],[2017    ],[ISO 32000-2:2017: Digital signature features, 256-bit AES encryption, rich media annotations, geospatial features and PRC, a 3D format。],
-)
-
-Adobe Systems 这家全球顶尖的设计行业软件公司创业的起点在施乐 PARC，当时约翰·沃诺克(John Warnock)、查尔斯·格什克(Charles Geschke) 共同开发了 Interpress 页面描述语言，该语言源于沃诺克加入施乐之前的工作。两人重写了用于超大规模集成电路设计和字体打印研究的系统，花了两年时间试图说服施乐公司实现 Interpress 的商业化，遭到高层拒绝。两人坚信 Interpress 的商业价值，相信它会成为企业标准，于是他们在 1982 年离开施乐，创立了 Adobe，第一款产品是 PostScript，这是在 Interpress 基础上进行完善的页面描述语言，用来提高计算机处理图形的能力。Adobe 采取了与施乐公司完全不同的商业模式，它直接向美国各大计算机公司销售字库和图形软件等产品，比如与苹果公司合作，改进 PostScript 使之成为驱动激光打印机的语言，这一创新使 Adobe 声名鹊起，PostScript 最终创造出一个全新的行业——桌面出版，鼓励创新也成为 Adobe 的文化基因。Adobe 的另一个伟大创新是 PDF (Portable Document Format，便携式文档格式) ，它的出现源于一个无纸化的梦想。
-
-PDF 以 PostScript 语言图像模型为基础（#pscript），不管使用哪种打印机，都会忠实再现原稿中的字符、颜色和图象。后来，Adobe 公司又为 PDF 开发了阅读器、编辑器集于一身的 Adobe Acrobat 软件。随着电子存储的普及，PDF 的优势更加明显，在全球电子文档市场领先多年。Adobe 善收购，最成功的收购当属 Photoshop。这款产品由两个年轻人研发，Adobe 在 1989 年买断了该产品的销售权，1995 年收购了这家公司。Photoshop 堪称历史上最成功的软件，直接奠定 Adobe 设计软件的江湖地位。
-
-
-免费版的 PDF 阅读器（Acrobat Reader）的历史几乎与 PDF 格式本身一样悠久，它的演变过程也标志着 PDF 从一种新兴格式成为全球标准的过程。1993 年 PDF 格式与 Acrobat 软件套装一同诞生。其中，Acrobat Reader（当时就叫这名字）被设计为免费分发的 PDF 查看器，以推广这一新格式。最初完整版 Acrobat 售价高达 695 美元，因此免费阅读器是 PDF 生态能够起步的关键。为了与更专业、需付费的 Adobe Acrobat 产品线区分，Adobe 从 2003-2014 年将免费的阅读器更名为 Adobe Reader。2015 年后推出订阅制的 Acrobat DC（Document Cloud），又将免费版的名字改回了 Acrobat Reader，强调它依然是 Acrobat 家族的一员，并与云服务紧密相连。如果你只需要打开、阅读、批注和签署 PDF，免费的 Acrobat Reader 完全足够。若需要创建、编辑或转换 PDF，则需考虑升级至付费订阅版。
-
-PDF 伴生的软件还有 Acrobat Distiller，这是 Adobe 开发的 PostScript 文件到 PDF 文件的转换工具。可以把它理解为一个“高级 PDF 打印机驱动程序”，但它不仅仅是转换，而是提供了对生成过程的精细控制。
-
-#let Martin = link("https://hint.userweb.mwn.de/")[Prof. Dr. Martin Ruckert]
-#let HINT = link("https://github.com/ruckertm/HINT")[The HINT source]
-#let HINTViwer = link("https://hint.userweb.mwn.de/hint/hintview.html")[The HINT Viewer]
-
-The HINT Project 是 #Martin 教授的个人开源项目，名字还是 Hint Is Not TEX 这种递归方式，写作 Hint 还是 HINT 完全取决于是哪个词，如果要强调与 TeX 的差异那就是 HINT。这种格式设计目标定位就是用于屏幕阅读，它的杀手锏就是可重排（reflowable），能让文档内容像网页一样，根据显示窗口的大小自动调整布局。这听起来似乎就和 Web 浏览器一样。
-
-此文档目标是替代 DVI (device independent) 格式。因为现有的 PDF或者 DVI 文档是固定尺寸的，HiTeX 带来的新格式则是 reflowable，即可以随时调整文档流改变布局。HINT格式存在两种形态，二进制格式（.hnt）是阅读器最终解析和显示的格式，体积小、解析速度快，适合在移动设备上使用。它包含了渲染所需的所有资源（如字体、图片）。ASCII 长格式（.hint）是直接可读的文本格式，主要用于调试、编辑或手动修改文档内容。你可以使用 histretch 工具将二进制 .hnt 文件解码成文本格式，或使用 hishrink 工具将文本格式编码回二进制格式。
-
-阅读器（#HINTViwer） 使用 C 语言与 OpenGL 或者 OpenEGL 图形接口渲染，试用过程中发现运行非常流畅，并且文本或公式符号的渲染也非常清晰，就是软件功能上还比较简单，以及在缩放字体时渲染算法不够优化，符号会跳动。虽然是无级缩放，但是由于算法的不足，字符或者行内容会来回跳动。HINT View 2.2.2 发布后，流畅性提高了，但是软件功能性、交互性还十分欠缺。比如，一页内容太多时，软件整屏看不完也不能用鼠标滚动，只能缩小字体或使用键盘 Page Down 换页（方向键都不能用）。总体上，排版是优秀的，软件生态欠缺，交互性不足。
-
-HiTeX 或者 HiLaTeX 是与 TeX Live 一起发布的新引擎，TeX Live 2023 + HiTeX 2.0。HiTeX 是一个基于 TeX 的新排版引擎，它不生成 PDF 或 DVI，而是生成全新的 HINT (Hypermedia INterchange format) 文件。HiTeX 引擎、#HINT 文件格式支持以及 hintview 阅读器的核心源码仓库里面包含了 hilatex 目录（LaTeX 支持文件）、hintview 目录（阅读器源码）以及相关二进制文件。HiTeX 目前已经作为 TeX Live 的一部分被正式收录，与 hitex（对应 plain TeX）和 hilatex（对应 LaTeX）两个引擎一同发布。
-
-Martin 网站上提供了《野性的呼唤》和《钦定版圣经》电子书的 HINT 格式：Jack London: The Call of the Wild, The King James Bible。
-
-
-#let TypstDocsOffline = link("https://typst-community.github.io/extra-docs/zim/index.html")[Typst Extra Docs]
-#let OpenZIM = link("https://github.com/openzim/")[OpenZIM]
-#let KiwixReader = link("https://wiki.openzim.org/wiki/Readers")[Kiwix Reader]
-#let VIM = link("https://www.vim.org/")[VIM = VI Improved]
-#let GoldenDict = link("https://github.com/xiaoyifang/goldendict-ng")[The Next Generation GoldenDict]
-#let ZIMFormat =link("https://wiki.openzim.org/wiki/ZIM_file_format")[ZIM file format specification]
-#let ZIMMetadata =link("https://wiki.openzim.org/wiki/Metadata")[ZIM file Metadata specifications]
-#let KiwixLibrary = link("https://library.kiwix.org")[Kiwix Library]
-#let FileTree = link("https://download.kiwix.org")[File Tree]
-#let KiwixServer = link("https://get.kiwix.org/en/solutions/applications/kiwix-server/")[Easy to use]
-
-#TypstDocsOffline 这里提供了 Typst 文档的离线版，使用的是 ZIM 格式，这是一种专门为离线存储和浏览 Wiki 类网站内容而设计的开放文件格式。ZIM (Zeno IMproved) 也就是改进的 Zeno 格式，这种命名风格和 #VIM 开源编辑器的命名完全一致。ZIM 是为了克服其前身——Zeno 文件格式的局限性而设计的优化格式，Zeno 主要的局限性在于压缩效率低下和技术生态的落后。ZIM 关键改进包括引入集群数据结构，将多个小文件合并压缩，主要使用 Zstandard 和 LZMA2 进行压缩，大大提升了压缩率和访问效率，且不考虑向后兼容以最求极致性能。从这些基本信息来看，ZIM 都是 PDF 的潜在且有实力的对手，在大数据知识库离线访问这个细分领域 ZIM 完胜 PDF。一个典型的应用就是电子词典，#GoldenDict 通过 libzim 程序库实现对 ZIM 格式的支持，这种格式是非常适合作为词典格式使用。link("https://zimit.kiwix.org/")[Zimit] 是一个在线服务，可以帮你把任何网站打包成一个 .zim 文件，供离线阅读。#KiwixServer 是专用的 Web 服务程序，没有 #KiwixReader 那样自带图形界面。不过服务程序也不麻烦，执行以下命令即可从浏览器访问，根据自己的 ZIP 文件存放目录修改参数，IP 地址：
-
-```sh
-❯ kiwix-serve -p 80 D:\books\*.zim
-❯ kiwix-serve.exe --library D:\books\library.xml
-Loading the library from the following files:
-        D:\books\library.xml
-The library was successfully loaded.
-The Kiwix server is running and can be accessed in the local network at: http://192.168.3.11:80
-
-❯ kiwix-manage "D:\books\library.xml" add "D:\books\*.zim"
-❯ kiwix-manage.exe 'd:\books\library.xml' show
-id:             1d839237-3cdf-c7d7-f38d-afb3bef4325e
-path:           d:\books\typst.app_docs_v0.15.1_017ca619_2026-07-20_patched.zim
-
-# Powershell
-$ Start-Process -FilePath kiwix-serve.exe -ArgumentList --library,-d,"D:\books\library.xml" -WindowStyle Hidden
-```
-
-直接加载 ZIM 文档是最简单用法，另一种是按规范 XML (Kiwix library XML) 加载图书库，使用 --library 参数的跟着一个有有 XML 配置文件的目录路径。图书库管理程序（kiwix-manage）需要管理员账户来执行读写操作，否则可能遇到 *Cannot read the library* 或者 *Unable to add the ZIM file 'xxx.zim' to the internal library.* 问题。注意自己的操作系统，Windows 下只能使用反斜杠作为文件路径分割符号，否则会因为路径问题出错。注意检查报错信息中的路径是否正确无误。成功运行后会提示 Web 服务地址，浏览器打开即可。非常建议使用 Web 服务版，毕竟 Kiwi Reader 桌面程序基于 Electron 实现太占地方，直接用浏览器使用同样的 UI 是更好的选择。
-
-#let ZIMWriterFS = link("https://download.openzim.org/release/zimwriterfs/")[ZIM Writer FS]
-#let KiwixBuild = link("https://github.com/kiwix/kiwix-build/blob/main/kiwixbuild/dependencies/zim_tools.py")[Kiwix Build]
-#let ZIMTools = link("https://download.openzim.org/release/zim-tools/")[ZIM Tools]
-#TIP[ZIM 应用案例——本地电子图书馆。假设磁盘中有一个 books 目录存放了大量 PDF 之类的电子书，可以通过一个 HTML 页面来建立这些电子书的书库目录，再用 #ZIMTools 工具集中的 zimwriterfs 将 HTML 页面写入 ZIM 文件，并将这个页面作为 ZIM 文档的欢迎页，然后再用 kiwix-manage 工具将 ZIM 文档加入到本地的图书库中即可。]
-
-#ZIMTools 工具集合中包含多个 ZIM 格式的处理工具，其中 zimrecreate 是一个处理现有 ZIM 文件的工具，它主要用途是修复破损的 ZIM 文件、更新元数据等等，不一定缩减文件大小，不直接参与打包（删除文件内容），而是用于读取一个已有的 .zim 文件并重新生成一份新的副本，过程中可以应用一些优化或修复。zimwriterfs 是用来创建 ZIM 文档的工具，但是 Windows 平台的预构建程序中没有前者（MSYS2 也没有相应的预构建版本），只有 Linux 等平台有。根据 #KiwixBuild 构建脚本注解，zimwriterfs 依赖 libmagic 识别文件的 MIME 类型而不兼容 Windows，“We don't build zimwriterfs on win32, and so we don't have magic”，不过这理由太牵强了，肯定是人手不足。事实上 OpenZIM 有人手的话，提供一个 ZIP to ZIM 这类的工具更实用。ZIP 作为一种通用的文件压缩包，需要考虑压缩率和读取效率的平衡，ZIM 作为高效离线浏览而生的智能文档数据库，考虑的主要是极限压缩或随机读取效率，这些设计上的考量直接决定了它们适用场景。有人曾用一份包含 125,342 个页面的简单英文维基百科做过测试，结果非常能说明问题。原始内容为 1.4GB，打包成 ZIP 后为 331MB，而 ZIM 只有 93MB。访问速度的差异更大，随机访问一篇文章，ZIM 仅需 0.012 秒，ZIP 需要 0.035 秒。当文件数量增多时，ZIP 的访问时间可能会成倍增加，而 ZIM 依然能保持极快的速度，如果将文件整体加载到内存中，ZIM 将获得空间和时间上的双重优势，代价就是可修改性极差。
-
-ZIM 目前由 #OpenZIM 项目组维护，并得到维基媒体基金会支持，#KiwixReader 是这种格式最知名的阅读器（支持 Windows, macOS, Linux, iOS, Android），阅读器可以像浏览网站一样打开本地的 ZIM 文件。另外一种使用 #KiwixReader 自带功能自托管为网站 (Kiwix Serve) 也就是在本地主机上开 Web 服务在局域网内分享。还可以使用 Python Zimpy 模块自定义 Web 服务器，通过程序解析 ZIM 文件并构建成一个自己完全控制的 Wikipedia 网站 。ZIM 格式的相关文档都可以在 #link("https://hub.kiwix.org/")[Kiwix Hub] 上找到，包括：#ZIMFormat 与 #ZIMMetadata，#KiwixLibrary -- 在线预览可以下载的百科，#FileTree -- ZIM 文档资源目录树等等。搜索 ZIM 文件库时，主要筛选条件的设置，会影响筛选结果，不相关的语言、分类是不会被搜索的。可以重置筛选条件，比如 link("https://browse.library.kiwix.org/#lang=&q=Mathematics")[不限语言的数学知识库]。
-
-有了 ZIM 技术的支持，Wikipedia，Project Gutenberg 或 TED Talks 等等信息站点都可以打包到一个 ZIM 格式的文件供离线环境使用。Wikipedia ZIM 文件会高达 100GB 的容量，初学者最直观的反应通常是：“把它解压出来，然后像处理文件夹一样处理它”。如果将 ZIM 解压，会得到数百万个微小的 HTML 和图片文件。这不仅会耗尽文件系统的 Inode 配额，导致磁盘 IO 彻底瘫痪，还会让后续的数据清洗工作变得慢如蜗牛。
-
-ZIM 本质上不是一个压缩包，而是一个高度优化的、只读的、且支持随机访问的文件系统（Virtual File System）。特别是最后一点，随机访问特性使得它可以将大量零碎文件封装在一个单一的大文件中。它设计的目的就是为了纯读取环境，不需要多考虑写入的情形，所有在读取方面优化更好效率更高。ZIM 格式的存储结构（Header, Directory, Cluster）和逻辑索引机制（Namespace, URL, Title）能够支撑高吞吐量离线索引和低延迟在线随机读取，使得它在大数据和人工智能方面可以发挥特长。ZIM 文件在格式设计上极度追求空间效率和检索速度，格式结构可高度概括为三层结构：
-
-+ 管理层（Header & Indexes）指示 ZIM 文件内有什么以及在哪里。
-+ 元数据层（Directory Entries）指示每一篇文章（HTML 页面）或图片文件的身份证。
-+ 数据层（Clusters & Blobs）存储实际数据的内容仓库集群，采用分块压缩。
-
-ZIM 文件开头是一个固定 80 字节的头部，随后是多个指针列表和实际的数据块。文件头 (Header)	包含幻数 (0x44D495A)、版本、文章/集群数量及各个关键结构的偏移指针（如 URL 指针列表位置、MIME 列表位置）。位于头部和数据之间的指针列表相当于书籍中的目录，是一系列偏移量，提供了通过 URL 或标题快速定位目录项的能力，实现了 O(1) 级别的随机访问。
-
-存储在文件头部附近（数据部之前）的 MIME 类型列表记录了所有用到的 MIME 类型，供目录项引用，避免重复存储。MIME (Multipurpose Internet Mail Extensions) 愿意是多用途互联网邮件扩展，源自电子邮件诞生的时代。这里的“扩展”一词是对旧邮件协议的扩展，以及电子邮件技术内部预留的 “X-Extensions” 扩展机制以实现自我演进。MIME 诞生的直接目的，就是为了扩展当时只能传输纯 ASCII 文本的电子邮件标准（RFC 822），赋予其传输多媒体内容的能力。也就是 "text/html" / "image/png" 这类 MIME 信息在识别文件类型的意义。原有的电子邮件标准 RFC 822 只能处理基本的ASCII码文本信息，这无法满足包含非英语文字、图片或附件等需求。MIME 的出现填补了这一空白，它在不改变原有邮件传输机制的前提下，为邮件格式增加了新的规范和编码方式。
 
 
 == Table vs Grid Layout
@@ -2138,27 +2192,30 @@ Typst 脚本通过 include 直接融合到主脚本，被包含的模块运行�
 Line *of* _text_.
 ```, size:(auto, 60%), dx: 5em)
 
-使用“全能” show 规则相当“包裹”整个文档，因为它对文档所有内容生效，使得软件包函数内部的所有设置对整个文档内容生效。需要注意的是这种“全能”型 show 规则非常消耗资源，不能做太复杂的工作。比如，`#set heading(numbering: "1.")` 这类可单次完成的设置就没有必要放在“全能” show 规则中对所有元素都来一次。其次，Typst 的作用域（Scope）和求值顺序（Evaluation Order）规则双因素的影响，作用域保证了状态数据严格在作用域范围内生效，不会泄漏到外层作用域。而求值顺序规则决定了哪些规则生效，哪些被覆盖。基本原则是：对于当前作用域，set 和 show 规则先声明后使用，它们不能影响它们前面的内容；对于子层嵌套作用域，离当前作用域最近的作用域优先（深层优先，当前作用域最优先）。Typst 没有机制去过滤重复的规则，就是只是根据 set / show 规则在文档中的顺序来决定，靠在后头求值的规则胜出，覆盖掉旧规则的成果。特别需要指出的是，set / show 规则作用机制不同，set 是设置默认值，show 现场处理（遇到符合规则的元素才处理），所以，对于同样的样式设置，show 规则总是覆盖 set 规则。以下代码片段可以解释这个规则求值路径：
+使用“全能” show 规则相当“包裹”整个文档，因为它对文档所有内容生效，使得软件包函数内部的所有设置对整个文档内容生效。需要注意的是这种“全能”型 show 规则非常消耗资源，不能做太复杂的工作。比如，`#set heading(numbering: "1.")` 这类可单次完成的设置就没有必要放在“全能” show 规则中对所有元素都来一次。其次，Typst 的作用域（Scope）和求值顺序（Evaluation Order）规则双因素的影响，作用域保证了状态数据严格在作用域范围内生效，不会泄漏到外层作用域。而求值顺序规则决定了哪些规则生效，哪些被覆盖。基本原则是：对于当前作用域，set 和 show 规则先声明后使用，它们不能影响它们前面的内容；对于子层嵌套作用域，离当前作用域最近的作用域优先（深层优先，当前作用域最优先）。Typst 没有机制去过滤重复的规则，就是只是根据 set / show 规则在文档中的顺序来决定，靠在后头求值的规则胜出，覆盖掉旧规则的成果。特别需要指出的是，set / show 规则作用机制不同，set 是设置默认值，show 现场处理（遇到符合规则的元素才处理），所以，对于同样的样式设置，show 规则总是覆盖 set 规则。
 
-#example(```tsp
+以下代码片段可以解释这个规则求值路径，其中注解掉的 import 语句导入一个模包，注解掉的 `#package-name` 表示执行这个包的顶级代码块并取得其输出的内容，这里作为文档内示例代码片段注解掉。数字编号表示的是最左侧的编号的对应的规则会覆盖掉右侧的规则。
+
+#example(```typ
+/************ main.typ ************/
 //#import "package-name.typ"
 #show text: set text(fill: green)  //➋
 #set            text(fill: olive)  //➍
 //#package-name
 
-// package-name.typ
-This to be green. Rules path ➋⇒➍
+/******** package-name.typ ********/
+green rules path ➋⇒➍
 
 #show text: set text(fill: red)    //➊
 #set            text(fill: blue)   //➌
 
-This to be red. Rules path ➊⇒➋⇒➌⇒➍
+red rules path ➊⇒➋⇒➌⇒➍
 ```, size: (50%, 40%))
 
 后续的 Typst State Machine 一章节中还有更细致的 set / show 讲解，可以直接跳转查看 #ref(<set_show_rules>, form:"page")。
 
 
-这里演示使用社区提供的注音专用包来为字符加注 (Ruby Annotation, 振仮名)：
+接下来，演示社区提供的注音专用包来为字符加注 (Ruby Annotation, 振仮名)：
 
 #example(`
 #import "@preview/rubby:0.10.2": get-ruby
@@ -2241,6 +2298,214 @@ tree -L 3 "$APPDATA/../Local/typst/packages/local"
 ```
 
 注意程序包名、版本号需要与目录结构一一对应，共享发布的软件包更需要严格按照 `packages/{namespace}/{package-name}/{version}` 格式规范。
+
+编写 lib.typ 的有一条基本原则：不导出用户无关的符号。因此，通常将 lib.typ 当作一个导出符号的脚本，比如在 package.typ 脚本中编写以系列代码，包括需要公开给用户的和私有的，那么就可以在 lib.typ 中通过 import 语句导入公开的符号（比如名为 public 的函数）:
+
+```typ
+#import "package.typ": public
+```
+
+用户在使用 import 导入此软件包时，就只能访问这个公开了的 “public” 函数，而不能访问软件包中的其它无关内容。编写实例代码时，应该用完整包路径规格，包内部文件用相对导入，模板文件必须用完整包规格。比如以下这样：
+
+```typ
+#import "@preview/my-package:1.0.0": my-function
+```
+
+示例文件的目标是可复制、可独立运行。用户复制一个 example 文件到自己的项目里，如果里面写的是 `#import "../lib.typ"`，这个相对路径在用户项目里立刻失效——因为 lib.typ 不在那个位置。
+
+
+== Packages Specification
+
+#let Universe = link("https://typst.app/universe/")[Typst Universe]
+#let Packages = link("https://github.com/typst/packages")[Packages]
+
+Typst 软件包的总体规范可以从以下 7 个方面来进行，这是开发者往 #Packages 提交 PR 前必须通过的检查清单，任何不符合要求的内容将导致审核时间的延长：
+
+- *Functionality:* 功能性构思，为社区提供有使用价值 Packages，并合理暴露软件包的能力。
+- *Name:* 命名规范，通过命名规则保证软件包公平共存，通过命名规则保证唯一性。
+- *Correctness:* 正确性，脚本和 manifest 不能有语法错误，保证 import 执行不出错，尽管这不能保证没有 bus。在通过审查后，开发者还可以针对发现的 bugs 提供补丁。如果软件包有模板，那么应该开箱即用，使用 show rule 就能将模板预设的规则用起来。特别地，使用绝对路径导入，`@preview/my-package:0.1.0` 这样，而不要像模块导入那样使用相对路径的文件名。
+- *Documentation:* 文档至少需要有一个 `README.md` 提供基本功能介绍、版本信息、实例展示等等，此文档内容会在 Typst Universe 站点展示。当然对于稍大规模的软件包是有必要提供一份完整技术文档的，使用 Typst 本身编写文档就是一个很好的选择。 file, documenting
+- *Licensing:* 许可证文件，这是开源软件的必备要素，一方面是陈述自己的权利以责任（对内容来源的背书，不包含前者法律风险的内容），另一方面是约束软件使用者须要尽到的义务。需要根据具体情况来选择现有的开源许可协议，又或者自行拟订协议内容。
+- *Size:* 软件包大小控制，这类文档使用的软件包一般不放置大尺寸文件或大量文件，排除不必要的图像、PDF 等大文件，除非有特别的理由需要这样做，保持软件小巧是对用户负责的表现。可以在配置文件中使用 `exclude = [ "/gallery/*", "manual.pdf" ]` 这样的配置来排除大文件以免被打包。
+- *Security and Safety:* 软件包不能对 Typst 编译器或打包程序进行爆破，对实现的漏洞/特性进行恶意操作，特别是不能偷窃（exfiltrate）用户数据。
+
+为提交程序包到 #Universe 分发共享，开发者需要遵守 #Packages 中官方文档所陈述的规范要求。这需要开发者有一定的使用 git 版本管理工具和项目托管网站（github）的经验，基本的 PR (Pull Request)。Typst 官方接收到开发者的提交申请，就会按制定的审核清单与提交流程对开发的软件包做审查，核心目标是确保 Typst Universe 上的所有包都是有用、安全、合规且高质量的。
+
+在软件开发和开源协作中，拉取请求 PR（Pull Request）是一种核心的协作机制，字面意义就是请求贡献自己的代码，添加或修改代码后在提交给原作者审核、合并。简单来说，就是通过 Github 托管网站的 PR 操作将你准备为之贡献代码的仓库克隆一份到自己的账户中，然后对这份克隆的代码进行修改，完成后再理解为一种“我改好了，请你合并”的正式申请。对应 Typst 软件包开发就是向 packages/preview 子目录添加新的包，然后按照官方规范创作，完成后提交由官方审核验收。下面以 Typst 官方 T 和代码贡献者 B 两者之间的 PR 互动解释在 Github 上的一般操作步骤：
+
+#{set text(size: 0.88em, fill: olive);[
++ T 有一个项目叫做 #Packages，希望社区开发者 B 来贡献代码；
++ B 首先通过 Github 提供的 fork 克隆 #Packages 副本到到自己的账户中；
+  - 对副本进行开发和修改，将新包添加到 /packages/preview 子目录下；
+  - 完成完成软件包开发后通过 Pull requests -> New Pull requests 提交给 S；
+  - 进入 Compare changes 设置页面，箭头左边默认是 T 的源仓库，右边是 B 的复刻仓库；
+  - 点击 Create pull request 创建拉取，填写相应说明信息，然后等待 T 去审查；
++ T 在自己的仓库 Pull Requests $-->$ View pull request 对请求进行审查；
+  - 按照规范检查通过后，点击接收 Pull request 完成合并；
++ 更新仓库后，B 需要保持与 T 仓库的同步更新，还是用到 Pull request。
+]}
+
+在审查与讨论（Review & Discuss）环节中，一般不直接拒绝不合格的 PR，这会导致本轮 PR 关闭，通常是协商解决问题。项目维护者和其他贡献者会审查你的代码，并提出修改意见或进行讨论，直到通过审查完成 PR Merge，贡献者的工作成果就正式生效。
+
+开源或闭源软件团队协作开发中，PR 合作非常重要，同时达成质量控制、协作透明、社区参与、知识传递等目标。PR 机制确保了任何代码在进入主项目前都经过至少一人的人工审查，能够显著提高代码质量。所有的讨论、修改建议和决策都在 PR 页面上公开可见，形成了一个完整的决策记录。PR 是开源协作的基石，它允许任何人轻松地为项目做出贡献，是开源社区保持活力的关键机制。在这个过程中完成了知识传递，帮助新贡献者了解项目的标准和最佳实践。
+
+一旦决定开发软件包，需要在 RP 克隆的仓库中按此目录组织 `packages/{namespace}/{package-name}/{version}` 创建工程文件目录结构。目前，所有需要共享发布的包都归类在 preview 命名空间下，也就是 {namespace} 所指代的目录名必须为 preview。注意，更新一个包时，其作者必须与原作者为同一人（同一帐号），否则需要得到原作者许可答复后才会发布更新。进入发布的包将在 30 分钟后自动同步到 Typst Universe 网站上展示。为了保护下游用户，开发者的提交一经发布后就不能删除或撤回。
+
+在软件包前可以单独克隆目录（因为 packages 仓库超大，3GB 内容量水平），参考以下 git 命令，用它来查看 packages 仓库子目录也很好：
+
+```sh
+git clone --depth 1 --no-checkout --filter="tree:0" git@github.com:{your-username}/packages
+cd packages
+git sparse-checkout init
+git sparse-checkout set packages/preview/{your-package-name}
+git remote add upstream git@github.com:typst/packages
+git config remote.upstream.partialclonefilter tree:0
+git checkout main
+```
+
+sparse-checkout 除了默认的 cone 模式，另一个就是 non-cone 模式（非锥形模式）。官方文档明确将它标记为不推荐使用（deprecated），但在需要按文件/通配符精细控制时，它是唯一的选择。Cone 模式只接受目录名，而 non-cone 模式接受任意 .gitignore 风格的 glob 模式（如 `*.c`、`/docs/**`、`!exclude`）。
+
+Git 部分克隆（partial clone）里设置的 `tree:0` 过滤器表示目录结构（tree）都不要克隆，只拉取提交历史（commit）和当前检出所需的文件。Git 底层有三种核心对象：commit（提交历史）、tree（目录结构）、blob（文件内容）。过滤器 tree:0 的语义是：深度为 0 的 tree 和所有 blob 都不下载（过滤掉），当前 Git 官方文档只明确支持 0 级深度。结果就是：
+
+- commit 对象：全部保留，历史图完整。
+- tree 对象：几乎全部省略，只有当前 HEAD 检出路径上必需的 tree 会被补拉。
+- blob 对象：历史版本的任何文件内容都不下载。
+
+对比 blob:none “无 blob克隆”，这个过滤器保留全部 commit 和全部 tree，只省略历史文件内容。tree:0 更进一步，连历史目录结构也省了。代价就是日常操作会变得很慢，因为历史 tree 和 blob 都不在本地，任何需要回溯历史的操作都会触发按需拉取（lazy fetch）。
+
+抛开软件的具体功能实现，在开发过程中需要按规范创建项目目录结构之外，还有一条硬性条件就是 manifest 清单（元数据）配置文件（typst.toml）的填写。一般来说，Typst 软件包的开发无非是两种，一是功能性支持包，另一种是模板包。并且可以两者同时兼备，都在同一个配置文件中设置。模板包只需要在基本配置中添加一个 `[template]` 配置区，也就是三个可配置项。
+
+```toml
+[package]
+name = "charged-ieee"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Typst GmbH <https://typst.app>"]
+license = "MIT-0"
+description = "IEEE-style paper to publish at conferences and journals."
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
+```
+
+Typst 编译器需要用到 name / version / entrypoint 三个项目。分别对应包的 ID、SemVer 版本号、入口点。ID 需要保持在 Typst Universe 上唯一标识。
+
+对于模板，路径和入口都是必须配置项。其中 `path` 指向包内的一个目录——其中的内容会被拷贝到用户的文档工程目录中。入口 `entrypoint` 通常是指定一个 Typst 模板文档（除非有特别理由需要使用其它文件），此入口文档相对与 `path`。入口文件作为编译目标文件，Typst Web App 中打开后默认显示并实时渲染这个文件。
+
+编写软件包文档也是必须的工作，在根目录创建 Markdown 格式文档，必须命名为 `README.md`。文档至少包含简要介绍，提供完整的使用例子是简要的，当然还可以提供更多详尽内容。文档中可以插入预览图，可支持主题，参考以下 HTML 片段：
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="example-dark.png">
+  <img alt="Theme-responsive images" src="example-light.png">
+</picture>
+```
+
+预览图（`thumbnail`）指定的是相对包工程根目录的一个图像路径，PNG 或 WebP 格式。注意，此图会自动排除在打包文件外，只用于在 Typst Universe 页面上展示，勿要在模板中引用。此预览图要求最长边必须大于 1080 px，大小 3MiB 以内。可以使用 typst 命令对文档的图像导出能力来创建，要求 PNG 设置 250 PPI 分辨率。可以考虑使用 oxipng / ffmpeg 等工具压缩图像，参考命令如下：
+
+```sh
+typst compile -f png --pages 1 --ppi 250 main.typ thumbnail.png
+ffmpeg -hide_banner -i thumbnail.png -q:v 1 thumbnail-fine.png
+  ```
+
+特别地，Template packages 必须在 `[package]` 下 `categories` 配置至少一个分类信息。在提交审核前，务必利用 Typst 本地级软件包机制在本地做好测试，按以下操作：
+
+- 将本地包路径 `$XDG_DATA_HOME/typst/packages/preview` 软链接到 RP 克隆仓库的 `preview` 目录。
+- 按此命令格式 `typst init @{namespace}/{name}:{version}` 复刻你的模板进行测试。
+
+为目录创建软链接使用 link symlink 命令，Windows 系统使用 mklink 命令。实例化模型时需要手动指定版本号，不能使用 latest 自动获取最新版本。其中 `$XDG_DATA_HOME` 环境变量适用于 Linxu 系统，各系统对应的 Typst 本地软件包（Local packages）缓存路径如下：
+
+- `$XDG_DATA_HOME` or `~/.local/share` on Linux
+- `~/Library/Application Support` on macOS
+- `%APPDATA%` on Windows
+
+用户通过 import 导入的由 Typst 自动通过网络下载的包缓存位置：
+
+- `$XDG_CACHE_HOME` or `~/.cache` on Linux
+- `~/Library/Caches` on macOS
+- `%LOCALAPPDATA%` on Windows
+
+Manifest 清单（元数据）配置文件（typst.toml）的配置项目说明：
+
+#table(
+  columns: 2, stroke: none,
+
+  table.header(table.cell(colspan: 2)[*Manifest [package] 必须配置项*]),
+  table.hline(),
+
+  [*name*],        [软件包名称，作为命名空间的标识符号使用。],
+  [*version*],     [版本号，major-minor-patch 三元组，遵循 SemVer 格式。],
+  [*entrypoint*],  [软件包入口脚本文件名，默认 `lib.typ`，在用户导入时执行求值。],
+
+  table.header(table.cell(colspan: 2)[*Typst Universe 托管要求配置项*]),
+  table.hline(),
+
+  [*authors*],     [作者（可多位）的主页地址、电子邮箱、或者 GitHub handle（尖括号包裹且前缀\@符号）列表。URL 地址需前缀 `http://` 或者 `https://`。比如 `authors = ["Alice Smith <@alice>", "Alice Smith <alice@example.com>"]`。],
+  [*license*],     [授权协议，使用有效的 SPDX-2 表达描述。],
+  [*description*], [一个简要介绍文本，请做好文本语法拼写检查，它会出现在官方软件包页面中。],
+
+  table.header(table.cell(colspan: 2)[*可选项目*]),
+  table.hline(),
+
+  [*homepage*],    [软件包官方网站地址，用于提供详情、问题追踪等等。如果没有，那么就省略它，转而填写 `repository` 更合适。],
+  [*repository*],  [软件包代码仓库地址，Typst Universe 网站会展示此地址或主页地址。],
+  [*keywords*],    [与软件包关联的关键字列表。],
+  [*categories*],  [与软件包相适配的分类名列表。],
+  [*disciplines*], [与软件包相适配的交叉学科列表，与前两项一样是为了吸引潜在用户。],
+  [*compiler*],    [软件包兼容的最低 Typst 编译器版本。],
+  [*exclude*],     [一个支持 globs 语法的文件排除列表。参考 [gitignore file](https://git-scm.com/docs/gitignore)，递归应用与各个目录，使用前缀斜杠来避免递归处理，比如 `exclude = ["/assets*/"]`。]
+)
+
+Typst Universe 官网提供分类展示页面，用户浏览时可以根据需求查询到不同归属学科 (Disciplines)和分类 (Categories) 的软件包，这些标记信息共同构成了包的元数据体系，方便用户发现和选择特定领域的包。学科 (Disciplines) 定义目标受众，用于标识包的目标受众或应用领域，帮助用户找到特定学科的专用包和模板。如果包不针对特定领域，可以省略此键。Typst 建议的分类设置（Package Categories）以功能性和发行行业分为两类，以便用户探索与定位查找，开发者可以按照自己需要组合使用或自行拟定。此外，程序包还应该在 `disciplines` 配置键（toml 配置项）指定交叉科学的列表，比如 `disciplines = ["film", "music"]`，以便程序包的目标用户更准确地找到自己需要的软件包。
+
+#table(
+  columns: 2, stroke: none,
+
+  table.header(table.cell(colspan: 2)[*Functional Categories*]),
+  table.hline(),
+  [_components_],    [文档组件，比如布局、图标、色彩搭配等等。],
+  [_visualization_], [视觉呈现，比如数据、信息、模型图形化。],
+  [_model_],         [信息模型，比如处理术语表（glossaries）和文献数据（bibliographic）的工具。],
+  [_layout_],        [高级布局的基本工具和辅助函数，比如配置页眉、页边距等等。],
+  [_text_],          [文本和字符串处理，字体处理、转换大小写、字体大小等。],
+  [_languages_],     [语言的本地化、国际化，提供在文档中处理不同文字和语言的工具。],
+  [_scripting_],     [侧重于 Typst 编程特性的包/库，适用于自动化生成文档。],
+  [_integration_],   [集成第三方工具和格式，表明将第三方二进制文件嵌入为插件的包。],
+  [_utility_],       [辅助工具，例如提供用于创建兼容性和创作的功能。],
+  [_fun_],           [取乐，Typst 的独特用途，不一定实用，但总是很有趣。],
+
+  table.header(table.cell(colspan: 2)[*Publication Categories*]),
+  table.hline(),
+  [_book_],          [多章节的长篇（Long-form）小说或非小说书籍类。],
+  [_report_],        [专注某细分领域的多页信息或研究包括文档，报告、作业、提案等等。],
+  [_paper_],         [学术论文（Academic Paper），对某个问题的科学研究成果，通常刊载于学术期刊（Journal） 或会议论文集（Conference Proceedings）。],
+  [_thesis_],        [学位论文，为获得本科、硕士或博士学术地位完成的长篇论文。],
+  [_poster_],        [海报，为扩大影响力或吸引注意力设计的大幅视觉图像作品。],
+  [_flyer_],         [传单或折页（Flyer / Leaflet），大批量投放的广告、宣传。],
+  [_presentation_],  [幻灯片，逐页播放的投影图像。],
+  [_cv_],            [履历（résumé or curriculum vitæ），词源分别自法语的“总结”和拉丁语的“生命历程”，主要呈现令人信服的专业成就。],
+  [_office_],        [办公文书，主要指商务信函、发票、备忘录、收据等等。],
+
+  table.header(table.cell(colspan: 2)[
+    *Disciplines setting*]),
+  table.hline(),
+  table.cell(colspan: 2, [
+  #grid(columns: 5, column-gutter: 0.0em, fill: aqua, inset: (x:8pt, y:4pt),
+  [`accounting`],    [`agriculture`],      [`anthropology`],  [`archaeology`], 
+  [`architecture`],  [`biology`],          [`business`],      [`chemistry`],   
+  [`communication`], [`computer-science`], [`design`],        [`drawing`],     
+  [`economics`],     [`education`],        [`engineering`],   [`fashion`],     
+  [`film`],          [`finance`],          [`geography`],     [`geology`],     
+  [`history`],       [`journalism`],       [`law`],           [`linguistics`], 
+  [`literature`],    [`mathematics`],      [`medicine`],      [`music`],       
+  [`painting`],      [`philosophy`],       [`photography`],   [`physics`],     
+  [`politics`],      [`psychology`],       [`sociology`],     [`theater`],     
+  [`theology`],      [`transportation`],   
+  )
+  ])
+)
 
 
 == Template Example
@@ -2341,9 +2606,15 @@ exclude = ["example.*"]
   )
 
 /// Reset page counter and switch page numbering format
+/// 
+/// Usage:
+/// 
+/// ```typ
+/// #import "@local/jeango-book:0.1.0"
+/// #set page(..jeango-book.paging(title: "Book Title"),)
 /// #set page(numbering:"1",)
 /// #counter(page).update(1)
-/// 
+/// ```
 /// - title (str): Book title
 /// -> 
 #let paging(title:"Jeango book") = (
@@ -2619,7 +2890,7 @@ exclude = ["example.*"]
 
 == Typst State Machine <state_machine>
 
-Typst 是一种专为排版设计的可编程标记语言，可以理解为 Markdown 的简洁标签语法、LaTeX 的排版能力、Python 的编程特性三者结合的现代产物。它的解析器由 Rust 语言编写，核心设计目标是让排版既有专业级质量，又有极快的编译速度和友好的学习曲线。
+Typst 是一种专为排版设计的可编程标记语言，可以理解为 Markdown 的简洁标签语法、LaTeX 的排版能力、编程能力三者结合的现代产物。它的解析器由 Rust 语言编写，核心设计目标是让排版既有专业级质量，又有极快的编译速度和友好的学习曲线。
 
 #let Syntax      = link("https://typst.app/docs/reference/syntax/")[Syntax]
 #let Styling     = link("https://typst.app/docs/reference/styling/")[Styling]
