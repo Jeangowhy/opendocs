@@ -1689,7 +1689,7 @@ Pillar Column specification 定义了对齐和尺寸双层属性：l (left), c (
 ))
 #set align(left) 
 
-内容（#dt_content）是代表文档某块内容的数据类型，它包含了文档中的字符串数据，更重要的是它还包含有关文档结构的信息，特别是 location 属性，它通过位置信息来标识一个独特的文档结构对象。字符串（#dt_str）是一组 Unicode 字符集的码点（codepoints）序列，即一组连续的二进制数据。普通内容块没有与之关联的文档位置，只有文档那些可定位元素才有位置标识，那些在文档布局中占据位置的元素（如标题、图表、引用等）的 location() 方法才会返回有效值。使用 representation 方法可以自省变量对应的文档内容结构（Typst 内部结构）。
+内容（#dt_content）是代表文档某块内容的数据类型，它不仅包含了文档中的字符串数据，更重要的是它还包含有关文档结构的信息，特别是 location 属性，它通过位置信息来标识一个独特的文档结构对象。字符串（#dt_str）是一组 Unicode 字符集的码点（codepoints）序列，即一组连续的二进制数据。普通内容块没有与之关联的文档位置，只有文档那些可定位元素才有位置标识，那些在文档布局中占据位置的元素（如标题、图表、引用等）的 location() 方法才会返回有效值。使用 representation 方法可以自省变量对应的文档内容结构（Typst 内部结构）。
 
 #example(`
 #let cnt = [doc..........]
@@ -1707,7 +1707,15 @@ Pillar Column specification 定义了对齐和尺寸双层属性：l (left), c (
 
 内容类型（`content`）提供的 func 方法作用是返回创建这个内容块的底层函数名称，即告诉你这个内容是由哪个函数（如 heading、text、sequence 等）生成的，常见的用途是在 show 规则或 query 结果中，判断一个内容元素的类型。例如，通过 it.func() == heading 来检查一个元素是否是标题。这个方法除了识别内容出身（由哪个底层函数生成的）和参与比较以精确筛选出要处理的元素类型。还有另外一种能力，就是充当模板：func() 返回的构造函数，可以用来在 set 或 show 规则中匹配和定位特定类型的元素。这是 func() 在样式控制中的核心价值，它让你能精确地对特定类型的元素应用样式。
 
-以上数据类型中后面两种属于布局（#Layout）计量物理量，是具体数值加单位或比例。Types 支持相对长度（Relative length）的计算，相对长度本身这种类型只包含 length 和 ratio 属性，分别记录了长度数值和比例值。比如 `100% - 12pt` 这样的表达式有效，参与计算的可以是数值或比例（atios, integers, floats）。相对长度还可以和颜色运算，比如 `#text(stroke: 1pt * 10% + red)[Stroked]` 这个表达式中，`0.5pt * 10% + red` 就是构造 stroke 类型两个要素，这两个值分别保存在 thickness 和 paint 属性中。事实上这些“运算”并非真算术运算，而是一种设置状态数据的简化表达，这些看似被运算的数据其实是放在对应类型的 length / ratio / paint / thickness 等属性中。Types 会自动在适当时根据具体内容的尺寸进行计算，或取出颜色值应用到文档中的对象上。如下为长度单位及使用示范：
+Typst 的这两种数据类型（str 和 content）是初级用户最容易混淆的概念，从根本上说，以文本编辑者来看，`*.typ` 文件中的所有内容都是文本（这是与字符串天然贴合的概念）。当将文档交给 Typst 解析器处理时，这个通用概念的“文本”，将会经过语法解析，不同的内容会根据具体的语法规训形成不同的数据类型。这时，字符串概念才是最接近文本这一概念的内容，而 Typst 称为“内容”的部分其实是文档中一个代表 markup 标记结构内容，它相当于是一个具象语法树。这两种类型的转换不是对称的，字符串可以直接使用方括号包装为内容：`["str"]`  ➜  content，或者使用加号将字符串与内容连接：`"str" + content`  ➜  content。但是 content 要转换为字符串就没有直接的方法，只能对这个包含文档结构的对象做解析，或者使用 `repr` 函数打印其结构（字符串表示），有限地“提取文本”。
+
+#example(```typ
+#repr([hello *world*])
+```, fontsize: (10pt, 9pt), size: (100%, 50%)
+)
+// `#repr([hello *world*])` ➜ `sequence([hello], [ ], strong(body: [world]`
+
+以上表格展示的数据类型中后面两种属于布局（#Layout）计量物理量，是具体数值加单位或比例。Types 支持相对长度（Relative length）的计算，相对长度本身这种类型只包含 length 和 ratio 属性，分别记录了长度数值和比例值。比如 `100% - 12pt` 这样的表达式有效，参与计算的可以是数值或比例（atios, integers, floats）。相对长度还可以和颜色运算，比如 `#text(stroke: 1pt * 10% + red)[Stroked]` 这个表达式中，`0.5pt * 10% + red` 就是构造 stroke 类型两个要素，这两个值分别保存在 thickness 和 paint 属性中。事实上这些“运算”并非真算术运算，而是一种设置状态数据的简化表达，这些看似被运算的数据其实是放在对应类型的 length / ratio / paint / thickness 等属性中。Types 会自动在适当时根据具体内容的尺寸进行计算，或取出颜色值应用到文档中的对象上。如下为长度单位及使用示范：
 
 #columns(2, [
 + Points: `{72pt}` 
@@ -2306,7 +2314,51 @@ Arguments:
 + 内置模块（built-in）
 + 源自 import 导入的 `*.typ` 脚本文件
 + 源自 import 导入的程序包（间接自程序包 typst.toml 指定的入口文件）
-+ 来自插件函数（#Plugins）调用，这种形式是 WebAssembly 字节码。
++ 来自插件函数（#Plugins）调用，这种形式是 WebAssembly 字节码文件（`*.wasm`）。
+
+以下是 wasm_minimal_protocol 文档给出的 Rust 语言实现的精简插件代码。使用 `plugin` 函数导入得到的是一个模块对象（module），可以像其它模块那样使用 `import` 导入指定符号。处于安全考虑，WASM 插件运行于隔离环境，禁止了文件打印、读取，或其它类似的 I/O 操作。
+
+```rust
+// Rust file
+use wasm_minimal_protocol::*;
+
+initiate_protocol!();
+
+#[wasm_func]
+pub fn hello() -> Vec<u8> {
+    b"Hello from Wasm!!!".to_vec()
+}
+```
+
+```typst
+// Typst file
+#import plugin("/path/to/plugin.wasm"): hello
+#let p = plugin("/path/to/plugin.wasm")
+#assert.eq(str(p.hello()), "Hello from Wasm!!!")
+```
+
+大多数编译 (e.g. emscripten, rustc) 都默认支持 #link("https://wasi.dev/")[WASI ABI] 编译输出，但是 Typst 环境中不能直接使用 WASI ABI，需要按照官方 wasm_minimal_protocol 要求编译输出 #link("https://github.com/typst-community/wasm-minimal-protocol/tree/main/crates/wasi-stub")[stub all functions]。所谓“stubber”（桩），其实就是一个精简的引导/跳转/占位程序。插件实现代码中必须导入两个核心函数，使用 #link("https://www.webassembly-wasm.com/webassembly-core-concepts-browser-runtime/webassembly-text-format-wat-basics/")[WebAssembly Text Format (WAT)] 描述如下，分别用于向插件隔离环境中分配的缓冲区写入数据（Typst ➜ plugin ➜ Rust），以及从隔离环境中发送数据到宿主（Typst）。
+
+- `(import "typst_env" "wasm_minimal_protocol_write_args_to_buffer" (func (param i32)))`
+- `(import "typst_env" "wasm_minimal_protocol_send_result_to_host" (func (param i32 i32)))`
+
+Typst 的 Wasm 运行时不允许插件导入任何函数，除了以上两个在协议本身用到的函数。但用 WASI 目标编译的插件（尤其是 C/Haskell，Rust/Zig/Go 有时也会）会自动导入一堆 WASI 函数，比如 fd_write、random_get、clock_time_get。Typst 看到这些导入就会拒绝加载。Typst 官方提供的 CLI 工具 wasi-stub 用于将 WebAssembly System Interface (WASI) 编译出的 WebAssembly 模块里所有 WASI 相关导入函数，替换成什么都不做的桩函数（meaningless stubs），让 Typst 能加载它。这个 wasi-stub 工具的做法是扫描 wasm 的导入段，把所有 WASI 相关函数替换成空实现，这样模块不再有非法导入，Typst 就能加载了。
+
+```sh
+cargo binstall wasi-stub
+wasi-stub hello.wasm -o hello.wasm
+```
+
+Typst 提供了一个转换 API（`plugin.transition(function, ..bytes, ) → module`)，用于调用插件中的非纯函数。纯函数（pure function）无副作用（side effects），也就是同样的参数总是可以得到同样的返回值。使用 `transition` 包装后，插件函数就变成一个 module，通过 `get` 函数来调用被包装的插件函数。这个 API 设计定位是跨越插件边界、带状态/副作用处理。对于纯函数，Typst 可以通过重用缓存数据来提高程序效率（直接获取已缓存的数据而非重复使用同样的参数调用纯函数）。但如果插件函数需要函数具有副作用，比如在多次调用间保持状态（比如上下文、缓存、句柄、分配器）、有顺序依赖等等副作用，就需要 transition 包装，它把函数标成非纯函数（impure function），Typst 不会按纯函数方式折叠或缓存，而是按调用顺序触发。
+
+```typ
+#let base = plugin("hello-mut.wasm")
+#assert.eq(base.get(), "[]")
+
+#let mutated = plugin.transition(base.add, "hello")
+#assert.eq(base.get(), "[]")
+#assert.eq(mutated.get(), "[hello]")
+```
 
 导入函数（import）和包含函数（include）基本用法：
 
