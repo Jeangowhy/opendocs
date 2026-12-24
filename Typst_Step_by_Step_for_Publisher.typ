@@ -2164,7 +2164,45 @@ Typst 为了方便标记文本的处理，对乘法运算符逻辑设计也做�
 }
 ````
 
-大规模代码的组织涉及到一个基本的要求：可阅读性。单就函数调用关系中的参数关系而言，目前 Typst 也只做到了“规则命名+默认参数”的约定。Typst 社区有一套约定俗成的、便于人类阅读的文档注释格式，它目前不是被 Typst 编译器或语法提示工具官方支持的、可被机器解析的格式。但是 Typst 社区这种语法被 tinymist 等编辑器工具采纳，作为提供悬停提示、自动补全等功能的依据，进一步推动了其普及。这个格式的主要推动者是 Mc-Zen 开发的 #link("https://typst.app/universe/package/tidy/")[tidy] 文档工具包，它的目标是在 Typst 中为 Typst 模块生成文档。这是 Typst 社区为解决代码文档可读性标准化问题而自发形成的一种实践。它并非官方设计，而是由社区驱动，其中 tidy 包扮演了核心角色。直接启发 tidy 制定注解文档格式的灵感直接来源于 Java 的 Javadoc、Rust 的 rustdoc 等语言生态中成熟的文档注释系统。
+本文档就是采用这种方式处理代码与其输出内容对照展示，这种需求在编写程序文档或教材中应用特别多。当然，还有其它方式可以处理这种需求，以下代码片段就是摘录自 CeTZ 绘图库中的文档处理脚本，它直接采用 show rules 来处理代码块，然后通过 `render-example` 函数调用 Typst 内置的 `eval` 函数对文档中的代码片段进行求值，并见输出内容（包括图像）输出到文档中。CeTZ 本身是非常优秀的绘图库，基因源自 LaTeX 平台中的 TikZ 绘图库，其文档内容也很全面，CeTZ 文档本身的处理就是一个非常值得学习的 Typst 编程案例。
+
+````typ
+  /// Render an example side-by-side with its source code.
+  #let render-example(code, vertical: false) = {
+    let columns = if vertical {
+      (1fr,)
+    } else {
+      (1fr, 2fr,)
+    }
+
+    let align = if vertical {
+      (x, y) => (center + top, left + top).at(y)
+    } else {
+      (x, y) => (center + horizon, left + top).at(x)
+    }
+
+    let stroke = 1pt + gray
+    let line = if vertical { table.hline } else { table.vline }
+
+    block(radius: 2pt, stroke: stroke, breakable: false, {
+      table(columns: columns, align: align, stroke: none,
+        cetz.canvas({
+          let preamble = "import cetz.draw: *\n"
+          eval(preamble + code, mode: "code", scope: (
+            cetz: cetz,
+          ))
+        }),
+        line(stroke: (paint: gray, thickness: 1pt, dash: "dashed")),
+        raw(code, lang: "typc"),
+      )
+    })
+  }
+
+  #show raw.where(lang: "example"): it => render-example(it.text)
+  #show raw.where(lang: "example-vertical"): it => render-example(it.text, vertical: true)
+````
+
+大规模代码的组织涉及到一个基本的要求：可阅读性。单就函数调用关系中的参数关系而言，目前 Typst 也只做到了“规则命名+默认参数”的约定。Typst 社区有一套约定俗成的、便于人类阅读的文档注释格式，它目前不是被 Typst 编译器或语法提示工具官方支持的、可被机器解析的格式。但是 Typst 社区这种语法被 tinymist 等编辑器工具采纳，作为提供悬停提示、自动补全等功能的依据，进一步推动了其普及。这个格式的主要推动者是 Mc-Zen 开发的 #link("https://typst.app/universe/package/tidy/")[tidy] 文档工具包，它的目标是在 Typst 中为 Typst 模块生成文档。这是 Typst 社区为解决代码文档可读性标准化问题而自发形成的一种实践。它并非官方设计，而是由社区驱动，其中 tidy 包扮演了核心角色。直接启发 tidy 制定注解文档格式的灵感直接来源于 Java 的 Javadoc、Rust 的 rustdoc 等语言生态中成熟的文档注释系统。比如定义如下的一个 typed 函数，当用户调用这个函数时，只要编辑器支持 LSP 智能提示，就可以在光标悬停在调用处的 "typed" 字符上获取到其类型提示。
 
 
 #example2p(```
