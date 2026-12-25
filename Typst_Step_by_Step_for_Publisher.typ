@@ -298,6 +298,50 @@ PDF 完全向后兼容（支持 PDF 1.7 的阅读器也支持 PDF 1.0）并且�
   [2.0    ],[2017    ],[ISO 32000-2:2017: Digital signature features, 256-bit AES encryption, rich media annotations, geospatial features and PRC, a 3D format。],
 )
 
+除了以上这些标准通用 PDF 格式，还有一些衍生格式，包括 PDF/A（归档）与 PDF/UA（通用可访问性）。
+
+PDF/A 归档格式（archive）用于长期保存电子文档，为了实现归档这个目的，PDF/A 禁用了加密、脚本、多媒体，要求字体必须全部嵌入，颜色空间必须明确定义，抛弃了 PDF 格式的功能与灵活性，换来了文件长期存储也能打开的稳定性。PDF/A 支持全部四个部分及其符合性等级，后缀分别对应 b (Basic)、u (Unicode)、a (Accessible)。
+
+1. PDF/A-1：a-1b（基础）、a-1a（可访问）。基于 PDF 1.4，不允许透明，软阴影或半透明填充会被拒绝。
+2. PDF/A-2：a-2b（基础）、a-2u（Unicode 可映射）、a-2a（可访问）。基于 PDF 1.7。
+3. PDF/A-3：a-3b、a-3u、a-3a。与 A-2 的区别是允许嵌入附件（如电子发票的 XML）。
+4. PDF/A-4：a-4、a-4f（允许附件）、a-4e（工程用）。基于 PDF 2.0，没有符合性等级之分。
+
+PDF/UA（通用可访问性，Universal Accessibility）：
+
+1. 目前仅有 PDF/UA-1，基于 PDF 1.7。PDF/UA-2（对应 PDF 2.0）尚未支持，但已在计划中。
+
+PDF/E（电气）是专为工程、建筑和施工专业人士设计。该标准解决了共享、查看和打印动态技术文档（包括图表、绘图和 3D 图形）的需求。PDF/E 的主要特点：
+
+1. 支持复杂图形。包括图层、透明度、3D 模型和交互元素。
+2. 元数据。增强的元数据可改进文档内容的搜索和管理。
+3. 精确的几何形状。用于精确再现直线、曲线和曲面等几何对象。
+4. 嵌入文件。能够包含相关文件或源文件，例如规格或 CAD 数据。
+
+PDF/X（交换）是一种专业的图形交换标准，针对一致且可预测的打印进行了优化。与可以包含任何内容（例如交互式元素和媒体文件）的常规 PDF 不同，PDF/X 仅限于某些数据类型，这使其特别适合共享可打印的文件。PDF/X主要特点：
+
+1. 颜色模型。文档中的所有颜色都必须在已知的颜色空间中定义，通常是 CMYK 或专色。它消除了与印刷中颜色解释相关的不确定性。
+2. 内置资源。所有必需的资源（例如字体和图像）都必须嵌入到文件中。它确保文档在任何硬件上看起来都相同。
+3. 没有互动元素。没有评论、表单字段、视频和 JavaScript 等交互元素。
+4. 指定的输出格式。该文档必须包含有关打印时如何显示的信息，这意味着对页面的位置和布局有一定的要求。
+
+PDF/X-1a：
+
+1. 基于 PDF 1.3 标准。
+2. 颜色仅定义为 CMYK 或专色。
+3. 不支持 ICC 配置文件。
+
+PDF/X-3：
+
+1. 支持 CMYK、专色和 ICC 配置文件。
+2. 允许您在一份文档中使用不同的色彩空间。
+
+PDF/X-4：
+
+1. 支持 PDF 1.6 及更高版本中提供的图层、透明度和其他新功能。
+2. 支持多种色彩空间
+
+
 Adobe Systems 这家全球顶尖的设计行业软件公司创业的起点在施乐 PARC，当时约翰·沃诺克(John Warnock)、查尔斯·格什克(Charles Geschke) 共同开发了 Interpress 页面描述语言，该语言源于沃诺克加入施乐之前的工作。两人重写了用于超大规模集成电路设计和字体打印研究的系统，花了两年时间试图说服施乐公司实现 Interpress 的商业化，遭到高层拒绝。两人坚信 Interpress 的商业价值，相信它会成为企业标准，于是他们在 1982 年离开施乐，创立了 Adobe，第一款产品是 PostScript，这是在 Interpress 基础上进行完善的页面描述语言，用来提高计算机处理图形的能力。Adobe 采取了与施乐公司完全不同的商业模式，它直接向美国各大计算机公司销售字库和图形软件等产品，比如与苹果公司合作，改进 PostScript 使之成为驱动激光打印机的语言，这一创新使 Adobe 声名鹊起，PostScript 最终创造出一个全新的行业——桌面出版，鼓励创新也成为 Adobe 的文化基因。Adobe 的另一个伟大创新是 PDF (Portable Document Format，便携式文档格式) ，它的出现源于一个无纸化的梦想。
 
 PDF 以 PostScript 语言图像模型为基础（#pscript），不管使用哪种打印机，都会忠实再现原稿中的字符、颜色和图象。后来，Adobe 公司又为 PDF 开发了阅读器、编辑器集于一身的 Adobe Acrobat 软件。随着电子存储的普及，PDF 的优势更加明显，在全球电子文档市场领先多年。Adobe 善收购，最成功的收购当属 Photoshop。这款产品由两个年轻人研发，Adobe 在 1989 年买断了该产品的销售权，1995 年收购了这家公司。Photoshop 堪称历史上最成功的软件，直接奠定 Adobe 设计软件的江湖地位。
@@ -581,6 +625,8 @@ Typst 是文档默认模式是标记编程语言，_markup language_，直接用
   [Equation],        [`$x$`, `align` / `equation` env.], [`[$x$]`, `[$ x = y $]`],
 )
 
+Typst 支持三种列表，无序列表（Bullet list）和编号列表（Numbered list） 和 Markdump 兼容，分别使用符号、加号作为前缀。第三种是术语列表（Term list），使用斜杠开头，配合使用冒号作为术语与解释文本的分割符号：`/ term: description`，描述内容可以同行编写，也可以跨行。渲染效果类等价 HTML 的 `<dl><dt><dd>`。术语定义列表适合在文档里解释参数、术语、符号含义，也是 CeTZ 这类 API 文档里常用的列表格式。
+
 Verbatim 即“原样显示”功能，使用反引号包裹那些带有命令（`#`）的内容，可以避免命令被解析，而是按字符原样输出，内容可以包含空格。而反引号本身需要使用三连反引号包裹（内插空格），比如 ``` `#link("url")[text]` ```。三连反引号 #raw("```") 可以使用 \#raw 命令输出，这个命令类似于 AsciiDoc 中的 pass:[] 或者三连的 +++ 直通宏符号。但是 raw 本身还意味着“使用等宽字体”，对比以下文本与渲染效果，可以看到第二行是等宽字体效果：
 
 #table(
@@ -728,7 +774,7 @@ Method call         x.flatten()        Comment                   #{/* block */, 
 
 + 指定纸张类型和边距调整 (Customize Margins)
 + 设置页眉与页脚 (Headers And Footers)
-+ 设置页面号码 (Page Numbers)
++ 设置页码编号 (Page Numbering)
 + 整个文档或局部设置页面分栏 (Columns)，使用 \#colbreak() 手动分栏调整。
 
 #pagebreak(weak: true)
@@ -793,7 +839,7 @@ Method call         x.flatten()        Comment                   #{/* block */, 
 
 #TIP[注意了，em 是相对单位，相对于正文字体 100% = 1em。也就是说，多条 `#set text(size: 0.875em)` 指令的效果可以叠加，每次叠加将导致字号按照比例调整。]
 
-设置页眉与页脚 (Headers And Footers) 也一样需要通过 page 函数，分别对应 header 和 footer 属性，根据需要来选择需要在页面什么位置来添加内容。以下代码片段自动在页眉上添加当前页面归属的标题和固定的文档名称（书籍标题等）。其中的逻辑是：使用 `here()` 在当前上下文中查询当前页眉的位置，这个 Location 对象包含了页码信息，通过与 `query()` 查询到的标题（二级标题）对象的页码进行比较，就可以找到当前页眉最近的一个二级标题（往前面的页面找），让后将这个标题的文本（heading body）打印在页眉上。其中的 `counter(page)` 是一个状态对象——一个对页面计数的计数器。计数通过 `get()` 方法获取一个包含目标值的数组，对于页面计数器就是一个包含页码的数组（尽管，只有一个页码）。这里有个小问题，就是编辑文档内容时，可能在文档开头添加内容，而且没有相应的二级标题。这与代码逻辑中的 `counter(page).get().first() < 2` 这个条件共通引发问题：当前页面的前面没有二级标题，所以 `filter` 方法过滤到 0 个对象，导致后续的 `last` 出错，错误提示会是：array is empty。
+设置页眉与页脚 (Headers And Footers) 也一样需要通过 page 函数，分别对应 header 和 footer 属性，根据需要来选择需要在页面什么位置来添加内容。以下代码片段自动在页眉上添加当前页面归属的标题和固定的文档名称（书籍标题等）。其中的逻辑是：使用 `here()` 在当前上下文中查询当前页眉的位置，这个 Location 对象包含了页码信息，通过与 `query()` 查询到的标题（二级标题）对象的页码进行比较，就可以找到当前页眉最近的一个二级标题（往前面的页面找），让后将这个标题的文本（heading body）打印在页眉上。其中的 `counter(page)` 是一个状态对象——一个对页面计数的计数器。计数通过 `get()` 方法获取一个包含目标值的数组，对于页面计数器就是一个包含页码的数组（尽管，只有一个页码）。
 
   ```typ
   #set page(header: context {
@@ -812,7 +858,9 @@ Method call         x.flatten()        Comment                   #{/* block */, 
     })
   ```
 
-一个改进的页眉页脚处理程序，完全避免了因为当前页码到文档开头之间缺失标题而导致 headings 过滤不到有效的标题元素，进而导致后续的函数调用（last / first）失败。通过给正式内容的首个标题添加标签（`<started>`），并且依此标签作为参照系，保证其后续的任意页面都有一个对应的标题元素。还可以使用数组提供的 any / all 预先判断其中的标题对象是否有有一个或者所有都符合条件，然后再作处理。
+这里有个小问题，就是编辑文档内容时，可能在文档开头添加内容，而且没有相应的二级标题。代码逻辑中的 `counter(page).get().first()` 这个条件引发问题：当前页面的前面没有二级标题，所以 `filter` 方法过滤到 0 个对象，导致后续的 `last` 出错，错误提示会是：array is empty。
+
+以下改进的页眉页脚处理程序，避免因为当前页码到文档开头之间缺失标题而导致 headings 过滤不到有效的标题元素，进而导致后续的函数调用（last / first）失败。通过给正式内容的首个标题添加标签（`<started>`），并且依此标签作为参照系，此标签标记“前面无二级标题”。还可以使用数组提供的 any / all 预先判断其中的标题对象是否有有一个或者所有都符合条件，然后再作处理。
 
   ```typ
   #set page(header: context {
@@ -831,7 +879,35 @@ Method call         x.flatten()        Comment                   #{/* block */, 
   })
   ```
 
-设置页面号码 (Page Numbers) 本身就是将页码信息通过页媚页脚呈现出来。这里选择将页码放到页脚中显示，并且根据页码左右对称地放置。页码编号（numbering）设置格式，一般非正文内容，多数书籍都采用非阿拉伯数字的形式编号，比如使用罗马数编号，`numbering: "I."` 这样就可让目录、前言、导读、作者信息等等附加内容的页码就按罗马数字呈现。为目录和正文分别使用两套页码编号，目录部分使用罗马数字编号（如 i, ii, iii），正文部分使用阿拉伯数字编号（如 1, 2, 3）。因为 Typst 默认的页码计数器 counter(page) 不会因为页码布局或页码编号格式变换而改编，它依然会按记录到的页码序数对应编号格式来计算出相应的页码符号（数字的或者字母都可以的）。为了对正文的页码重新计算，就需要在正文开始处调用 update 方重置页码计数器。
+对于 PDF 等格式的电子文档，还可以往页眉、页脚加注更丰富的功能，包括方便读者查询内容的目录跳转功能。以下这个页脚配置就可以设置具有两级跳转功能的“面包屑”导航，点击相应。如果需要对文档局部进行细调，可以配合标签作为区间标记，比如在某个标签（假设为 `<api>` ）后，更改页脚的内容结构，那么就可以使用 `locate(<api>).page()` 这样的表达式获取目标页码信息，再来区分处理。
+
+```typ
+#set page(footer: context {
+    let headings = query(heading.where(level: 1)
+                                .or(heading.where(level: 2)))
+    // let thispage = counter(page).get().first()
+    let thispage = here().page()
+    let hls = headings.filter(h => h.location().page() <= thispage)
+    let h1s  = hls.filter(h => h.level == 1)
+    let h2s  = hls.filter(h => h.level == 2)
+    let parts = ()
+    if h1s.len() > 0 { parts.push(link(h1s.last().location())[#h1s.last().body]) }
+    if h2s.len() > 0 { parts.push(link(h2s.last().location())[#h2s.last().body]) }
+    let breadcrumb = parts.join(" ➜ ")
+
+    let footer = {if calc.odd(thispage) [
+        #(breadcrumb) #strong[第 #thispage 页] #h(1fr) 
+      ] else [
+        #h(1fr) #strong[第 #thispage 页] #(breadcrumb)
+      ]
+    }
+    if thispage > 1 [#text(fill: gray)[ #footer ]]
+    
+    if thispage == 1 [此页脚面包屑由 #link("https://space.bilibili.com/202364884")[Jeango] 烘焙炉产出]
+})
+```
+
+设置页码编号 (Page Numbering) 本身就是确定页码信息通过何种编码呈现出来，通常在页媚页脚中显示。这里选择将页码放到页脚中显示，并且根据页码左右对称地放置。页码编号（numbering）设置格式，一般非正文内容，多数书籍都采用非阿拉伯数字的形式编号，比如使用罗马数编号，`numbering: "I."` 这样就可让目录、前言、导读、作者信息等等附加内容的页码就按罗马数字呈现。为目录和正文分别使用两套页码编号，目录部分使用罗马数字编号（如 i, ii, iii），正文部分使用阿拉伯数字编号（如 1, 2, 3）。因为 Typst 默认的页码计数器 counter(page) 不会因为页码布局或页码编号格式变换而改变，它依然会按记录到的页码序数对应编号格式来计算出相应的页码符号（数字的或者字母都可以的）。为了对正文的页码重新计算，就需要在正文开始处对 page 计数器调用 update 方重置页码计数。
 
   ```typ
   #set page(
@@ -852,6 +928,35 @@ Method call         x.flatten()        Comment                   #{/* block */, 
   #set page(numbering:"1",)
   #counter(page).update(1)
   ```
+
+在页眉、页脚中设置页码时，需要通过 `numbering` 函数来格式化页码，配合 context 读取页码编号设置。编号规则具体如下，它不仅适用与页码（单个编号），还适用与标题（多级编号）。设置 numbering 规则，可以传入一个函数用于自定义编号生成，也可以使用 Typst 预定义的计数符号：
+
+1. 计数规则符号，可用：1, a, A, i, I, α, Α, 一, 壹, あ, い, ア, イ, א, 가, ㄱ, \*, ١, ۱, १, ১, ক, ①, ⓵。这些符号会在具体页码中替换为相应序号的值。
+2. 给计数符号添加额外的前缀、后缀符号，只能使用非计数符号，会按原样呈现。
+3. 其中 `*` 计数规则按固定顺序循环使用 6 个传统脚注符号（`* † ‡ § ¶ ‖`）。编号前 6 个条目依次用这 6 个符号标号，从第 7 个开始重复这些符号——通常是重复第一个符号 `*`，或按某种叠加、循环规则继续。不同排版系统实现有差异；Typst 的 numbering 对符号模式通常是循环使用这组符号，超过 6 个后重复或双写。这种符号编号通常用于脚注、列表、标记。经典排版里，同一页超过 3–4 个脚注时，用这些符号代替数字，避免和正文数字混淆。
+
+#example2p(```
+#set page(numbering: "i",)
+#set heading(numbering: "I.A",)
+#context { numbering(page.numbering, here().page()) }
+#numbering((..nums) => nums.pos()
+                      .map(str).join("."), 1, 2, 3,)
+
+= Title 
+== Subtitle 
+```
+)[
+iv    \
+1.2.3 \
+
+I Title \
+I.A Subtitle \
+]
+
+```typ
+#let unary(..head, last) = "*" * last
+#set heading(numbering: unary)
+```
 
 整个文档或局部设置页面分栏 (Columns)，使用 \#colbreak() 手动调整。
 
@@ -1360,6 +1465,43 @@ Typst 只提供三种渐变形式，线性 (linear)、径向 (radial)，圆锥 (
 ```, size: (auto, 30%))
 #out.at(0)    #out.at(1)
 
+除了 #tgriadient[gradient] 渐变和 #tstroke[stroke] 描边之外，Typst 支持铺陈 "tilling" 绘图，这种方式就像瓷砖图案，一块一块铺陈开来。定义一个 tilling 类型就是在定义一个模式图案，然后将这个图案当作颜色（其实是图案）应用于 fill 或者 stroke 属性。这个图案就会在填充区域铺陈开，就像一个地板被瓷砖图案铺满。以下例子展示了使用这些绘图功能来装饰文本中出现的各种 Typst 的数据类型，就像 Typst 官方文档中那样渲染多彩文本内容。
+
+#example(```typ
+#let colors = (
+  "any":            rgb("#eff0f3"),
+  "content":        rgb("#a6ebe6"),
+  "str":            rgb("#d1ffe2"),
+  "none":           rgb("#ffcbc4"),
+  "auto":           rgb("#c0fbc4"),
+  "boolean":        rgb("#ffedc1"),
+  "int":            rgb("#e7e9af"),
+  "float":          rgb("#e7d9af"),
+  "ratio":          rgb("#f7e9ff"),
+  "length":         rgb("#e7e9af"),
+  "angle":          rgb("#a7d9af"),
+  "relative":       rgb("#e7f9ff"),
+  "fraction":       rgb("#e7a9af"),
+  "function":       rgb("#f9dfff"),
+  "color":    gradient.linear(..color.map.rainbow.slice(80, 220)),       
+  "gradient": gradient.linear(..color.map.rainbow.slice(80, 220)),       
+  "stroke":   gradient.linear(..color.map.rainbow.slice(80, 220)),       
+  "tiling":   tiling(size: (8pt, 24pt), 
+              place(dx:0pt, dy: -2pt, rotate(45deg, 
+              box(width: 4pt, height: 12pt, fill: red.opacify(-70%))))),
+)
+
+#let show-type(name) = {
+  box(raw(name), inset: 2pt, baseline: 0pt, radius: 2pt,
+    fill: colors.at(name, default: colors.at("any")), stroke: none)
+}
+
+#show regex("type:([\w-]+)"): it => show-type(it.text.replace("type:", ""))
+
+#colors.pairs().map((it) => "type:"+it.at(0)).join("\n")
+```, fontsize: (8pt, 10pt), size: (80%, 16%))
+
+
 
 == Table vs Grid Layout
 
@@ -1707,7 +1849,7 @@ Pillar Column specification 定义了对齐和尺寸双层属性：l (left), c (
 
 内容类型（`content`）提供的 func 方法作用是返回创建这个内容块的底层函数名称，即告诉你这个内容是由哪个函数（如 heading、text、sequence 等）生成的，常见的用途是在 show 规则或 query 结果中，判断一个内容元素的类型。例如，通过 it.func() == heading 来检查一个元素是否是标题。这个方法除了识别内容出身（由哪个底层函数生成的）和参与比较以精确筛选出要处理的元素类型。还有另外一种能力，就是充当模板：func() 返回的构造函数，可以用来在 set 或 show 规则中匹配和定位特定类型的元素。这是 func() 在样式控制中的核心价值，它让你能精确地对特定类型的元素应用样式。
 
-Typst 的这两种数据类型（str 和 content）是初级用户最容易混淆的概念，从根本上说，以文本编辑者来看，`*.typ` 文件中的所有内容都是文本（这是与字符串天然贴合的概念）。当将文档交给 Typst 解析器处理时，这个通用概念的“文本”，将会经过语法解析，不同的内容会根据具体的语法规训形成不同的数据类型。这时，字符串概念才是最接近文本这一概念的内容，而 Typst 称为“内容”的部分其实是文档中一个代表 markup 标记结构内容，它相当于是一个具象语法树。这两种类型的转换不是对称的，字符串可以直接使用方括号包装为内容：`["str"]`  ➜  content，或者使用加号将字符串与内容连接：`"str" + content`  ➜  content。但是 content 要转换为字符串就没有直接的方法，只能对这个包含文档结构的对象做解析，或者使用 `repr` 函数打印其结构（字符串表示），有限地“提取文本”。
+Typst 的这两种数据类型（str 和 content）是初级用户最容易混淆的概念，从根本上说，以文本编辑者来看，`*.typ` 文件中的所有内容都是文本（这是与字符串天然贴合的概念）。当将文档交给 Typst 解析器处理时 (typst-eval)，这个通用概念的“文本”，将会经过语法解析，不同的内容会根据具体的语法规训形成不同的数据类型。这时，字符串概念才是最接近文本这一概念的内容，而 Typst 称为“内容”的部分其实是文档中一个代表 markup 标记结构内容，它相当于是一个具象语法树。Rust 代码的角度来看，这个结构对应的是一个可迭代的序列，它包含了一系列的存放 Content 对象的数据对象（SequenceElem）。这两种类型的转换不是对称的，字符串可以直接使用方括号包装为内容：`["str"]`  ➜  content，或者使用加号将字符串与内容连接：`"str" + content`  ➜  content。但是 content 要转换为字符串就没有直接的方法，只能对这个包含文档结构的对象做解析，或者使用 `repr` 函数打印其结构（字符串表示），有限地“提取文本”。
 
 #example(```typ
 #repr([hello *world*])
@@ -1748,7 +1890,20 @@ $
   "length" + "color"  &= "stroke"   &= ⟨"length", + "color"⟩  \
 $
 
-#TIP[特别地，`*` 可以看作是一个 convert 函数，任何数值和一个单位相乘，结果都是这个单位的长度，例如 `180 * 1deg = 180° angle`。除了以上提到的单位，还有度数（deg，Degrees）和弧度（	rad，Radians）都是可进行这种转换的单位。但是除了字体相对单位（相对当前字体大小） em 和布局比例（	分配剩余空间） fr 之外。]
+特别地，`*` 可以看作是一个 convert 函数，任何数值和一个单位相乘，结果都是这个单位的长度，例如 `180 * 1deg = 180° angle`。除了以上提到的单位，还有度数（deg，Degrees）和弧度（	rad，Radians）都是可进行这种转换的单位。但是除了字体相对单位（相对当前字体大小） em 和布局比例（	分配剩余空间） fr 之外。这类组合类型运算参考下表：
+
+#table(
+  table.header[*Multiply by*][*Example*][*Result*],
+  columns: 3, stroke: 0.1pt,
+  [*ratio*],    [`{27% * 10%}`],           [`{2.7%}`],
+  [*length*],   [`{27% * 100pt}`],         [`{27pt}`],
+  [*relative*], [`{27% * (10% + 100pt)}`], [`{2.7% + 27pt}`],
+  [*angle*],    [`{27% * 100deg}`],        [`{27deg}`],
+  [*int*],      [`{27% * 2}`],             [`{54%}`],
+  [*float*],    [`{27% * 0.37037}`],       [`{10%}`],
+  [*fraction*], [`{27% * 3fr}`],           [`{0.81fr}`],
+)
+
 
 #example(```
 #{
@@ -2010,6 +2165,83 @@ y is #y \ z is #z
 
 如果将数据类型比喻为造房子的砂石，那么接下来介绍的这能内容，就可以看作用于粘结砂石的水泥。或者更恰当地说，编程就像写作，数据类型是文字或词汇，而变量、运算符号、流程控制、表达式、语句、代码块，这些可用于编程的“材料”就是文学修辞手法。另外还需要一些将代码组织起来的方法，这样才能像写文章一样编写一个结构良好的程序（这里就是一个排版程序）。组织代码的形式有多种，在通用编程语言中一般会提供函数结构、类对象、继承机制、泛型、模块、代码包等等不同形式，它们既是代码组织方法，同时也是提升代码复用效率的工具。Typst 中可用来组织代码方式包括了通用的函数、模块、代码包，这使得它可以用在超级复杂的排版项目中。
 
+所有可用运算符号（Operators）参考如下表 <operators>
+
+```
+[Operator] [Arity] [Precedence] [Effect]
+-           Unary       [7]     [Negation],
++           Unary       [7]     [No effect (exists for symmetry)],
+*           Binary      [6]     [Multiplication],
+/           Binary      [6]     [Division],
++           Binary      [5]     [Addition],
+-           Binary      [5]     [Subtraction],
+==          Binary      [4]     [Check equality],
+!=          Binary      [4]     [Check inequality],
+<           Binary      [4]     [Check less-than],
+<=          Binary      [4]     [Check less-than or equal],
+>           Binary      [4]     [Check greater-than],
+>=          Binary      [4]     [Check greater-than or equal],
+in          Binary      [4]     [Check if in collection],
+not in      Binary      [4]     [Check if not in collection],
+not         Unary       [3]     [Logical "not"],
+and         Binary      [3]     [Short-circuiting logical "and"],
+or          Binary      [2]     [Short-circuiting logical "or"],
+=           Binary      [1]     [Assignment],
++=          Binary      [1]     [Add-Assignment],
+-=          Binary      [1]     [Subtraction-Assignment],
+*=          Binary      [1]     [Multiplication-Assignment],
+/=          Binary      [1]     [Division-Assignment],
+```
+
+逻辑运算符号 `and / or / not / not-in`（没有 xor）只能参与布尔值的运算，数值使用关系运算符号，其结果为 boolean 类型，其值有 `true` 和 `false` 两种。数值的 bit 位运算使用 int 类型提供的相应的方法：`bit-and / bit-or / bit-not / bit-xor / bit-lshift / bit-rshift`。Typst 支持 0b / 0o / 0x 这样的数值前缀表示数值字面量的进制（binary / octal / hexadecimal）。以下使用断言函数呈现部分逻辑真值表达式：
+
+#example(```typ
+#assert( -0 == 0)
+#assert( 1 > 0 and -1 < 0)
+#assert( true or false)
+#assert(     not false)
+#assert( 1 not in (-0, 0))
+#assert( 1.bit-and(0b10) == 0)
+#assert( 1.bit-or(0x10) == 17)
+```, fontsize: (9pt, 9pt), size:(60%, 36%))
+
+除了以上这标准的逻辑运算，Typst 还为 selector 这样的类型提供相应的逻辑方法，以便处理文档中的特定对象。
+
+```rust
+#[ty(scope, cast)]
+pub enum Selector {
+    Or(EcoVec<Self>),
+    And(EcoVec<Self>),
+    Before { selector: Arc<Self>, end: Arc<Self>, inclusive: bool },
+    After { selector: Arc<Self>, start: Arc<Self>, inclusive: bool },
+    Within { selector: Arc<Self>, ancestor: Arc<Self> },
+}
+```
+
+#example(```typ
+Strong *emphasis* that does not count.
+
+- An *important* *key* word
+- Another *key* word
+
+Strong key in lists:
+
+#context {
+  query(selector(strong).within(list))
+    .filter(it => it.body.has("text") and it.body.text in ("key", "emphasis"))
+    .map(it => it.body) // .join[, ]
+}
+
+#let count(sel, body) = context {
+  let n = query(selector(sel).within(here())).len()
+  [#body (#n matches)]
+}
+
+- #count(emph)[Has _two_ matching _elements_]
+- #count(strong)[Has *one* matching element]
+```, fontsize: (9pt, 9pt), dx: 3em, size:(56%, 50%))
+
+
 条件表达式语法如下，因为 [] 和 {} 分别表示标记块和代码块，所以各个分支可以接这两种结构。
 
 ```typ
@@ -2049,34 +2281,6 @@ For loops 作为最常用的流程控制结构，它有多种用法，但是其�
 + for pair/(key, value) in dict {..} #h(2.0em)迭代字典键值对（key-value pairs）；
 + for letter in "abc" {..}           #h(5.8em)迭代字符串（逐个字符）；
 + for byte in bytes("😀") {..}       #h(3.4em)迭代字节数据；
-
-所有可用运算符号（Operators）参考如下表 <operators>
-
-```
-[Operator] [Arity] [Precedence] [Effect]
--           Unary       [7]     [Negation],
-+           Unary       [7]     [No effect (exists for symmetry)],
-*           Binary      [6]     [Multiplication],
-/           Binary      [6]     [Division],
-+           Binary      [5]     [Addition],
--           Binary      [5]     [Subtraction],
-==          Binary      [4]     [Check equality],
-!=          Binary      [4]     [Check inequality],
-<           Binary      [4]     [Check less-than],
-<=          Binary      [4]     [Check less-than or equal],
->           Binary      [4]     [Check greater-than],
->=          Binary      [4]     [Check greater-than or equal],
-in          Binary      [4]     [Check if in collection],
-not in      Binary      [4]     [Check if not in collection],
-not         Unary       [3]     [Logical "not"],
-and         Binary      [3]     [Short-circuiting logical "and"],
-or          Binary      [2]     [Short-circuiting logical "or"],
-=           Binary      [1]     [Assignment],
-+=          Binary      [1]     [Add-Assignment],
--=          Binary      [1]     [Subtraction-Assignment],
-*=          Binary      [1]     [Multiplication-Assignment],
-/=          Binary      [1]     [Division-Assignment],
-```
 
 Typst 为了方便标记文本的处理，对乘法运算符逻辑设计也做了优化。比如  `(0.6em) * 3` 执行数值乘法，`("💤",) * 3` 执行的数组元素重复叠加（变成 3 个元素的数组）。这里的 `(0.6em)` 中的括号是分组括号，用于明确运算顺序，执行的是长度单位的乘法，结果是 6.6em。另一个 `("💤",)` 是一个单个元素数组，尾随逗号强调这是一个数组字面量，而不是分组括号。执行操作符对数组执行重复操作，生成一个包含 3 个相同元素的数组 #{("💤",) * 3}。
 
@@ -2370,6 +2574,45 @@ Typst 提供了一个转换 API（`plugin.transition(function, ..bytes, ) → mo
   - import "bar.typ": a as one, b as two #h(2.0em)使用别名导入（符号重命名）；
 
 Typst 脚本通过 include 直接融合到主脚本，被包含的模块运行在一个隔离环境，它不是文件包含 (File Inclusion)，是包含其求值结果，即使是 `#include "@local/example:0.1.0"` 这样包含程序包中的模块也一样，相当于将这个模块当作一个函数运行并取得其输出的内容。所以，include 并不会像 import 那样有可能污染命名空间。它更像一个“沙盒”，它所执行的一切（包括变量定义、`#set` 规则）都会被封闭在自己的世界里，不会对外部文档的命名空间产生影响。被包含文件中的所有代码和定义都不会直接进入当前文件的全局作用域。而使用 import 导入，就会有潜在的符号污染问题，存在同名定义冲突，可能导致脚本运行出错。模块导入 (Module Import)，将文件视为一个独立的命名空间。使得被导入的模块有自己的作用域，导入模块时 Typst 会创建一个新的命名空间（默认），确保了主脚本的符号安全，不会被导入的脚本替换。但是如果通过模块名或别名导入，使用 `import: *` 或 `import: names` 显式引入所有符号或指定符号，就可能覆盖文档自身的符号。
+
+除了通过 WASM 插件向 Typst 运行时暴露符号，Typst 还可以在 Rust 代码中使用 typst-macros 中定义的一系列宏方法标注那些需要导出的符号（标注库）。`#[func]` 会为函数生成一个同名的类型，并实现 NativeFunction，使它能作为 Typst 函数被调用。Typst 会把 Rust 的 snake_case 格式符号名默认转成 kebab-case，也就是类似 my_func → my-func 这样的符号转换，也可以用 `#[func(name = "...")]` 手动指定。类型用 `#[ty]` 导出：比如 `#[ty(scope, title = "String")]`。使用 `#[scope]` 宏可以给类型或函数挂载关联的常量、函数、类型、元素，让它们在该作用域内可见。参考 `sys.version` 的符号相关 Rust 代码：
+
+```rust
+//////////// crates\typst-library\src\foundations\module.rs ////////////
+use crate::foundations::{Content, Repr, Scope, Value, ty};
+
+#[ty(cast)]
+pub struct Module {
+    /// The module's name.
+    name: Option<EcoString>,
+    /// The reference-counted inner fields.
+    inner: Arc<ModuleInner>,
+}
+
+///////////// crates\typst-library\src\foundations\sys.rs /////////////
+use crate::foundations::{Dict, Module, Scope, Version};
+
+/// A module with system-related things.
+pub fn module(inputs: Dict) -> Module {
+    let typst_version = typst_utils::version();
+    let version = Version::from_iter([
+        typst_version.major(),
+        typst_version.minor(),
+        typst_version.patch(),
+    ]);
+
+    let mut scope = Scope::deduplicating();
+    scope.define("version", version);
+    scope.define("inputs", inputs);
+    Module::new("sys", scope)
+}
+```
+
+这些导出的符号会记录到数据表中待 Typst 解析器求值时使用。Typst 的求值器是树遍历解释器（typst-eval），名字解析靠 Scope/Module 这两张表，对符号求值时按 Module → Scope → Binding 的常规路径查找。以求值 `#sys.version` 这个表达式为例：
+
+1.  `sys` 是一个 Module：typst-library 的 sys::module() 构造 Scope，用 scope.define("version", version) 注册绑定，再包成 Module::new("sys", scope)。
+2. 全局作用域定义 sys：标准库在初始化时把 sys 这个 Value::Module 定义进全局作用域，所以脚本里能直接写 sys。
+3. 求值 `sys.version`：求值器先查 sys 得到 Module，再在模块的 Scope 里查 version，拿到那个 Version 值。
 
 使用 import 导入本地脚本时，模块名称就是文件名（无扩展名部分），这也是 Typst 生成的包装函数名，包装了模块脚本的顶级代码（Module Top-level Function），直接访问文件名就是调用模块包装函数获取其顶层代码的输出内容。模块中所有顶级的变量符号都可以通过模块名访问，模块中通过 import 导入到顶级作用域（相对模块自身）的其它符号，相当于间接导出符号，或者称为重导出（re-export）。简单的模块的编写与导入展示如下：
 
@@ -3246,6 +3489,11 @@ Rust 宏编程中生成的代码中，最关键的是为 `#[elem]` 标记过的�
 #let greet(title, name) = [#title #name]
 #let gmr = greet.with("Mr.")
 #gmr("Smith")  // Output: "Mr. Smith"
+
+#context query(
+  heading.where(level: 1)
+    .or(heading.where(level: 2))
+)
 ```
 
 为了确保状态安全，Typst 编译器采用的是绑定（binding）机制而非赋值（assignment），变量与等号组合表示一个稳定的绑定关系，而不是将数据赋值给变量。这两种不同的处理方式，差别就在于绑定的变量值是不可直接修改的，触发使用 let 重新绑定。这就使得变量不可能在某些函数内部修改，即使函数内对同名变量进行重新绑定，也不会影响到外部。参考以下代码片段，注意读取状态需要在上下文中操作。
@@ -3301,20 +3549,41 @@ Value at `<home>` is #context star.at(<home>)
 + `query(selector) → array` 最常用的查询可定位元素方法，接收除了字符串外的所有选择器，可以在文档内或命令行中执行查询；
 + `State` 创建状态对象用于管理文档中那些有状态的对象，比如分页；
 
-```typ
-// Put metadata somewhere.
-#metadata("This is a note") <note>
+Typst 为 location 类型提供了三个属性，参考以下 Rust 代码。其中 `page` 返回该位置所在页码（NonZeroUsize），一个非零数值。页面编号 `page_numbering` 对应的是编号规则，比如一些书籍中使用罗马数字表示目录的页码，使用阿拉伯数字表示正文的页码。位置属性 (position) 是一个具体位置座标（x/y），用于精确定位。
 
-// And find it from anywhere else.
-#context {
-  query(<note>).first().value
+```rust
+#[scope]
+impl Location {
+    #[func]
+    pub fn page(self, engine: &mut Engine, span: Span) -> NonZeroUsize { ... }
+    #[func]
+    pub fn position(self, engine: &mut Engine, span: Span) -> PagedPosition { ... }
+    #[func]
+    pub fn page_numbering(self, engine: &mut Engine, span: Span) -> Option<Numbering> { ... }
 }
-
-// Command line queries
-typst eval 'query(<note>)' --in example.typ
 ```
 
-后续 @state_machine 还会深入解释 Typst 的状态机系统的细节。
+#example(```
+#metadata("A note") <note>
+#context{query(<note>)} \
+#context{locate(<note>)}
+
+#context{query(heading).first().location()}
+```, fontsize: (9pt, 9pt), size:(60%, 36%))
+
+
+如果在 Typst CLI 中查询标签则直接输出对象结构：
+
+```typ
+$ typst eval 'query(<note>)' --in example.typ
+[
+  {
+    "func": "metadata",
+    "value": "This is a note",
+    "label": "<note>"
+  }
+]
+```
 
 
 == Unicode and Identifier

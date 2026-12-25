@@ -25,6 +25,12 @@
   "relative": rgb("#e7d9ff"),
   "fraction": rgb("#e7d9ff"),
   "function": rgb("#f9dfff"),
+  "color":    gradient.linear(..color.map.rainbow.slice(80, 220)),       
+  "gradient": gradient.linear(..color.map.rainbow.slice(80, 220)),       
+  "stroke":   gradient.linear(..color.map.rainbow.slice(80, 220)),       
+  "tiling":   tiling(size: (8pt, 24pt), 
+              place(dx:0pt, dy: -2pt, rotate(45deg, 
+              box(width: 4pt, height: 12pt, fill: red.opacify(-70%))))),
 )
 
 #let custom-types = ("context", "coordinate", "number", "style", "elements")
@@ -196,6 +202,7 @@
   show raw.where(lang: "example-vertical"): it => render-example(it.text, vertical: true)
   show regex("type:([\w-]+)"): it => show-type(it.text.replace("type:", ""))
   show regex("fn:([\w-]+)"): it => text(blue, it.text.replace("fn:", ""))
+  show regex("•(\.\.)?([\w-]+)"): it => text(color.navy, weight: "bold", {h(1em); it.text.replace("•", "")})
 
   body
 }
@@ -562,20 +569,38 @@
 // 这一套数组靠“数字 = 层级跳转”来表达嵌套，而不是嵌套元组/字典结构来呈现等价的文档层级。Typst 里做树形目录时常见这种拍平写法。整个 docs 字典挂成一个可查询的 metadata 元素，标签 <metadata>。后续代码（比如文档首页、侧边栏、函数列表页）可以用 context query(<metadata>) 取出来渲染。文档内容通过以上 filter -> map -> read 读取到 docs 变量中。其中，extract-doc-comments 负责调用 parse-function-signature 和 parse-docstring 解析 Typst 脚本中的函数签名与相应的注解文本。解析到的数据交由 show-docstring 和 show-annotated-signature 分别加工后作为最终 Typst 文档内容呈现。API 文档部分的处理通过 for 循环迭代 modules 列表，逐个模块提取其中的代码注解文档，用 heading-offset 跟踪当前层级，遇到 int 数据就当深度调整处理，遇到 content 就写标题，遇到 str 就渲染该文件对应的文档模块。 —— Note by Jeango
 
 #set page(footer: context {
-    let p = counter(page).get().first()
-    let footer = {if calc.odd(p) [
-        #strong[第 #p 页] #h(1fr)
+    let headings = query(heading.where(level: 1)
+                                .or(heading.where(level: 2)))
+    // let thispage = counter(page).get().first()
+    let thispage = here().page()
+    let hls = headings.filter(h => h.location().page() <= thispage)
+    let h1s  = hls.filter(h => h.level == 1)
+    let h2s  = hls.filter(h => h.level == 2)
+    let parts = ()
+    if h1s.len() > 0 { parts.push(link(h1s.last().location())[#h1s.last().body]) }
+    if h2s.len() > 0 { parts.push(link(h2s.last().location())[#h2s.last().body]) }
+
+    if thispage >= locate(<api>).page() {
+      let h3s  = query(heading.where(level: 3))
+              .filter(h => h.level == 3 and h.location().page() <= thispage)
+      if h3s.len() > 0 { parts.push(link(h3s.last().location())[#h3s.last().body]) }
+    }
+
+    let breadcrumb = parts.join(" ➜ ")
+
+    let footer = {if calc.odd(thispage) [
+        #strong[第 #thispage 页] #h(1fr) #(breadcrumb)
       ] else [
-        #h(1fr) #strong[第 #p 页]
+        #h(1fr) #strong[第 #thispage 页] #(breadcrumb)
       ]
     }
-    if p > 0 [#text(size: 10pt, fill: gray)[ #footer ]]
-    h(1fr)
-    if p == 1 [此手册已由 #link("https://space.bilibili.com/202364884")[Jeango] 整合 CeTZ 0.5.3 官网手册内容]
-  })
+    if thispage > 1 [#text(fill: gray)[ #footer ]]
+    
+    if thispage == 1 [\* 此手册已由 #link("https://space.bilibili.com/202364884")[Jeango] 整合 CeTZ 0.5.3 官网手册内容，并精简掉 API Parameters 说明内容。]
+})
 
 // Outline
-#columns(2, outline(depth: 4))
+#columns(2, outline(depth: 3))
 #pagebreak()
 
 = Overview
@@ -733,15 +758,15 @@ By default 1 coordinate unit is `1cm`, this can be changed by setting the `lengt
 
 Defines a point `x` units right, `y` units upward and `z` units away.
 
-/ x: type:number" (default: 0)
+/ x: type:number (default: 0)
   The number of units in the `x` direction.
 
 
-/ y: type:number" (default: 0)
+/ y: type:number (default: 0)
   The number of units in the `y` direction.
 
 
-/ z: type:number" (default: 0)
+/ z: type:number (default: 0)
   The number of units in the `z` direction.
 
 
@@ -777,11 +802,11 @@ Places the given coordinate relative to the previous coordinate. Or in other wor
   The coordinate to place relative to the previous coordinate.
 
 
-/ update: type:bool" (default: true)
+/ update: type:bool (default: true)
   When false, the previous position will not be updated.
 
 
-/ to: type:coordinate" (default: ())
+/ to: type:coordinate (default: ())
   The coordinate to treat as the previous coordinate.
 
 
@@ -837,9 +862,9 @@ $
 
 
 ```example
-circle((90deg, 3), radius: 0, name: "content")
-circle((210deg, 3), radius: 0, name: "structure")
-circle((-30deg, 3), radius: 0, name: "form")
+circle((90deg, 9), radius: 0, name: "content")
+circle((210deg, 2.5), radius: 0, name: "form")
+circle((-30deg, 2.5), radius: 0, name: "structure")
 
 for (c, a) in (
   ("content", "south"),
@@ -853,16 +878,16 @@ stroke(gray + 1.2pt)
 line("content", "structure", "form", close: true)
 
 for (c, s, f, cont) in (
-  (0.5, 0.1, 1, "PostScript"),
-  (1, 0, 0.4, "DVI"),
-  (0.5, 0.5, 1, "PDF"),
-  (0, 0.25, 1, "CSS"),
-  (0.5, 1, 0, "XML"),
-  (0.5, 1, 0.4, "HTML"),
-  (1, 0.2, 0.8, "LaTeX"),
-  (1, 0.6, 0.8, "TeX"),
-  (0.8, 0.8, 1, "Word"),
-  (1, 0.05, 0.05, "ASCII")
+  (0.50, 0.10, 1.00, "PostScript"),
+  (1.00, 0.00, 0.40, "DVI"),
+  (0.50, 0.50, 1.00, "PDF"),
+  (0.00, 0.25, 1.00, "CSS"),
+  (0.50, 1.00, 0.00, "XML"),
+  (0.50, 1.00, 0.40, "HTML"),
+  (1.00, 0.20, 0.80, "LaTeX"),
+  (1.00, 0.60, 0.80, "TeX"),
+  (0.80, 0.80, 1.00, "Word"),
+  (1.00, 0.05, 0.05, "ASCII")
 ) {
   content(
     (bary: (
@@ -886,7 +911,7 @@ Defines a point relative to a named element using anchors, see @Anchors.
   The name of the element that you wish to use to specify a coordinate.
 
 
-/ anchor: type:str or type:angle or type:number or type:ratio or type:none" default_value="none" >
+/ anchor: type:str or type:angle or type:number or type:ratio or type:none default_value="none" >
   The anchor of the element. Strings are named anchors, angles are border
   anchors and numbers and ratios are path anchors. If not given, the default
   anchor will be used, on most elements this is `center` but it can be different or not exist at all!
@@ -1007,7 +1032,7 @@ Use this to linearly interpolate between two coordinates `a` and `b` with a give
   distance between the two points.
 
 
-/ angle: type:angle" (default: 0deg)
+/ angle: type:angle (default: 0deg)
   Angle between $arrow(A B)$ and $arrow(A P)$, where $P$ is the resulting
   coordinate. This can be used to get the _normal_ for a tangent between two
   points.
@@ -1222,7 +1247,7 @@ Marks are arrow tips that can be added to the end of path based elements that su
 let c = ((rel: (0, -1)), (rel: (2, 0), update: false)) // Coordinates to draw the line, it is not necessary to understand this for this example.
 
 // No marks
-line((), (rel: (1, 0), update: false))
+line((), (rel: (2, 0), update: false))
 
 // Draws a triangle mark at both ends of the line.
 set-style(mark: (symbol: ">"))
@@ -1242,7 +1267,7 @@ line(..c)
 ```
 
 
-/ symbol: type:none or type:str or type:array or type:dictionary" (default: none)
+/ symbol: type:none or type:str or type:array or type:dictionary (default: none)
   This option sets the mark to draw when using the `mark` draw function, or
   applies styling to both mark ends of path based elements. The mark's name or
   shorthand can be given. Multiple marks can be drawn by passing an array of
@@ -1252,92 +1277,92 @@ line(..c)
   using the `symbol` key otherwise nothing will be drawn!
 
 
-/ start: type:none or type:str or type:array or type:dictionary" (default: none)
+/ start: type:none or type:str or type:array or type:dictionary (default: none)
   This option sets the mark to draw at the start of a path based element. It
   will override all options of the `symbol` key and will not affect marks drawn
   using the `mark` draw function.
 
 
-/ end: type:none or type:str or type:array or type:dictionary" (default: none)
+/ end: type:none or type:str or type:array or type:dictionary (default: none)
   Like `start` but for the mark at the end of a path.
 
 
-/ length: type:number" (default: 0.2cm)
+/ length: type:number (default: 0.2cm)
   The size of the mark in the direction it is pointing.
 
 
-/ width: type:number" (default: 0.15cm)
+/ width: type:number (default: 0.15cm)
   The size of the mark along the normal of its direction.
 
 
-/ inset: type:number" (default: 0.05cm)
+/ inset: type:number (default: 0.05cm)
   It specifies a distance by which something inside the arrow tip is set
   inwards; for the stealth arrow tip it is the distance by which the back angle
   is moved inwards.
 
 
-/ scale: type:float" (default: 1)
+/ scale: type:float (default: 1)
   A factor that is applied to the mark's length, width and inset.
 
 
-/ sep: type:number" (default: 0.1cm)
+/ sep: type:number (default: 0.1cm)
   The distance between multiple marks along their path.
 
 
-/ position-samples: type:int" (default: 30)
+/ position-samples: type:int (default: 30)
   Only applicable when marks are used on curves such as bezier and hobby. The
   maximum number of samples to use for calculating curve positions. A higher
   number gives better results but may slow down compilation
 
 
-/ pos: type:number or type:ratio or type:none" (default: none)
+/ pos: type:number or type:ratio or type:none (default: none)
   Overrides the mark's position along a path. A number will move it an absolute
   distance, while a ratio will be a distance relative to the length of the path.
   Note that this may be removed in the future in preference of a different
   method.
 
 
-/ offset: type:number or type:ratio or type:none" (default: none)
+/ offset: type:number or type:ratio or type:none (default: none)
   Like `pos` but it advances the position of the mark instead of overriding it.
 
 
-/ anchor: type:str" (default: tip)
+/ anchor: type:str (default: tip)
   Anchor to position the mark at. Can be one of `base`, `center` or `tip`.
 
 
-/ slant: type:ratio" (default: 0%)
+/ slant: type:ratio (default: 0%)
   How much to slant the mark relative to the axis of the arrow. 0% means no
   slant 100% slants at 45 degrees.
 
 
-/ harpoon: type:bool" (default: false)
+/ harpoon: type:bool (default: false)
   When true only the top half of the mark is drawn.
 
 
-/ flip: type:bool" (default: false)
+/ flip: type:bool (default: false)
   When true the mark is flipped along its axis.
 
 
-/ reverse: type:bool" (default: false)
+/ reverse: type:bool (default: false)
   Reverses the direction of the mark.
 
 
-/ xy-up: type:vector" (default: (0 or type: 0 or type: 1))
+/ xy-up: type:vector (default: (0 or type: 0 or type: 1))
   The direction which is "up" for use when drawing 2D marks.
 
 
-/ z-up: type:vector" (default: (0 or type: 1 or type: 0))
+/ z-up: type:vector (default: (0 or type: 1 or type: 0))
   The direction which is "up" for use when drawing 3D marks.
 
 
-/ shorten-to: type:int or type:auto or type:none" (default: auto)
+/ shorten-to: type:int or type:auto or type:none (default: auto)
   Which mark to shorten the path to when multiple marks are given. `auto` will
   shorten to the last mark, `none` will shorten to the first mark (effectively
   disabling path shortening). An integer can be given to select the mark's
   index.
 
 
-/ transform-shape: type:bool" (default: true)
+/ transform-shape: type:bool (default: true)
   When `false` marks will not be stretched/affected by the current
   transformation, marks will be placed after the path is transformed.
 
@@ -1887,32 +1912,32 @@ A function that, when called with a type:context, returns some data that effects
 
 #set page(columns: 2)
 
-= API
+= API <api>
 
 == Canvas
 
 === make-ctx<make-ctx>
 fn:make-ctx( \
-  #h(1em)length: type:length, \
-  #h(1em)x: type:number type:vector, \ 
-  #h(1em)y: type:number type:vector, \
-  #h(1em)z: type:number type:vector)
+  •length: type:length, \
+  •x: type:number type:vector, \ 
+  •y: type:number type:vector, \
+  •z: type:number type:vector)
   #sym.arrow.r type:context
 Returns an empty context object usable for calling cetz internal functions
  outsides a canvas.
 
 === canvas<canvas>
 fn:canvas( \
-  #h(1em)length: type:length, \
-  #h(1em)x: type:number type:vector, \ 
-  #h(1em)y: type:number type:vector, \
-  #h(1em)z: type:number type:vector, \ 
-  #h(1em)baseline: type:none type:number type:coordinate, \
-  #h(1em)debug: type:bool, \ 
-  #h(1em)background: type:none type:color, \
-  #h(1em)stroke: type:none type:stroke, \ 
-  #h(1em)padding: type:none type:number type:array type:dictionary, \
-  #h(1em)body type:none type:array type:element)
+  •length: type:length, \
+  •x: type:number type:vector, \ 
+  •y: type:number type:vector, \
+  •z: type:number type:vector, \ 
+  •baseline: type:none type:number type:coordinate, \
+  •debug: type:bool, \ 
+  •background: type:none type:color, \
+  •stroke: type:none type:stroke, \ 
+  •padding: type:none type:number type:array type:dictionary, \
+  •body type:none type:array type:element)
   #sym.arrow.r type:content
 Sets up a canvas for drawing on.
 
@@ -1922,9 +1947,9 @@ Sets up a canvas for drawing on.
 
 ==== circle<circle>
 fn:circle( \
-  #h(1em)..points-style type:coordinate type:style, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: type:none type:str)
+  •..points-style type:coordinate type:style, \
+  •name: type:none type:str, \
+  •anchor: type:none type:str)
 Draws a circle or ellipse.
  ```example
  // Draw a circle with center (0, 0)
@@ -1952,12 +1977,12 @@ Draws a circle or ellipse.
 
 ==== circle-through<circle-through>
 fn:circle-through( \
-  #h(1em)a type:coordinate, \
-  #h(1em)b type:coordinate, \
-  #h(1em)c type:coordinate, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: type:none type:str, \
-  #h(1em)..style type:style)
+  •a type:coordinate, \
+  •b type:coordinate, \
+  •c type:coordinate, \
+  •name: type:none type:str, \
+  •anchor: type:none type:str, \
+  •..style type:style)
 Draws a circle through three coordinates.
  ```example
  let (a, b, c) = ((0, 0), (2, -0.5), (1, 1))
@@ -1982,13 +2007,13 @@ Draws a circle through three coordinates.
 
 ==== arc<arc>
 fn:arc( \
-  #h(1em)position type:coordinate, \
-  #h(1em)start: type:auto type:angle, \ 
-  #h(1em)stop: type:auto type:angle, \
-  #h(1em)delta: type:auto type:angle, \ 
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: type:none type:str, \ 
-  #h(1em)..style type:style)
+  •position type:coordinate, \
+  •start: type:auto type:angle, \ 
+  •stop: type:auto type:angle, \
+  •delta: type:auto type:angle, \ 
+  •name: type:none type:str, \
+  •anchor: type:none type:str, \ 
+  •..style type:style)
 Draws a circular segment.
  ```example
  arc((0,0), start: 45deg, stop: 135deg)
@@ -2012,11 +2037,11 @@ Draws a circular segment.
 
 ==== arc-through<arc-through>
 fn:arc-through( \
-  #h(1em)a type:coordinate, \
-  #h(1em)b type:coordinate, \
-  #h(1em)c type:coordinate, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)..style type:style)
+  •a type:coordinate, \
+  •b type:coordinate, \
+  •c type:coordinate, \
+  •name: type:none type:str, \
+  •..style type:style)
 Draws an arc that passes through three points a, b and c.
  Note that all three points must not lie on a straight line, otherwise
  the function fails.
@@ -2038,9 +2063,9 @@ Draws an arc that passes through three points a, b and c.
 
 ==== mark<mark>
 fn:mark( \
-  #h(1em)from type:coordinate, \
-  #h(1em)to type:coordinate type:angle, \ 
-  #h(1em)..style type:str type:style)
+  •from type:coordinate, \
+  •to type:coordinate type:angle, \ 
+  •..style type:str type:style)
 Draws a single mark pointing towards a target coordinate.
  ```example
  // Show a grid
@@ -2063,9 +2088,9 @@ Draws a single mark pointing towards a target coordinate.
 
 ==== line<line>
 fn:line( \
-  #h(1em)..pts-style type:coordinate type:style, \
-  #h(1em)close: type:bool, \ 
-  #h(1em)name: type:none type:str)
+  •..pts-style type:coordinate type:style, \
+  •close: type:bool, \ 
+  •name: type:none type:str)
 Draws a line, more than two points can be given to create a line-strip.
  ```example
  // Draw a line between two points
@@ -2100,18 +2125,18 @@ Draws a line, more than two points can be given to create a line-strip.
 
 ==== polygon<polygon>
 fn:polygon( \
-  #h(1em)origin type:coordinate, \
-  #h(1em)sides type:int, \
-  #h(1em)angle: type:angle, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: , \
-  #h(1em)..style )
+  •origin type:coordinate, \
+  •sides type:int, \
+  •angle: type:angle, \
+  •name: type:none type:str, \
+  •anchor: , \
+  •..style )
 Draws a regular polygon.
  ```example
  set-style(polygon: (radius: 0.65))
- polygon((0, 0), 3, angle: 90deg)
- polygon((1.5,0), 5)
- polygon((3, 0), 7)
+ polygon((0,0), 3, angle: 90deg)
+ polygon((0,1.5), 5)
+ polygon((0,3), 7)
  ```
 
 ===== Styling
@@ -2119,20 +2144,20 @@ Draws a regular polygon.
 
 ==== n-star<n-star>
 fn:n-star( \
-  #h(1em)origin type:coordinate, \
-  #h(1em)sides type:int, \
-  #h(1em)angle: type:angle, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: , \
-  #h(1em)..style )
+  •origin type:coordinate, \
+  •sides type:int, \
+  •angle: type:angle, \
+  •name: type:none type:str, \
+  •anchor: , \
+  •..style )
 Draws a n-pointed star.
  ```example
  set-style(n-star: (radius: 0.65))
- n-star((0, 0), 5)
+ n-star((0,0), 5)
  // An 8-pointed star, rotated
- n-star((1.5, 0), 8, angle: 11.25deg)
+ n-star((0,1.5), 8, angle: 11.25deg)
  // A 6-pointed star showing its inner hexagon
- n-star((3, 0), 6, show-inner: true)
+ n-star((0,3), 6, show-inner: true)
  ```
 
 ===== Styling
@@ -2140,10 +2165,10 @@ Draws a n-pointed star.
 
 ==== grid<grid>
 fn:grid( \
-  #h(1em)from type:coordinate, \
-  #h(1em)to type:coordinate, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)..style type:style)
+  •from type:coordinate, \
+  •to type:coordinate, \
+  •name: type:none type:str, \
+  •..style type:style)
 Draws a grid between two coordinates
  ```example
  // Draw a grid
@@ -2160,10 +2185,10 @@ Draws a grid between two coordinates
 
 ==== content<content>
 fn:content( \
-  #h(1em)..args-style type:coordinate type:content type:style, \ 
-  #h(1em)angle: type:angle type:coordinate, \
-  #h(1em)anchor: type:none type:str, \ 
-  #h(1em)name: type:none type:str)
+  •..args-style type:coordinate type:content type:style, \ 
+  •angle: type:angle type:coordinate, \
+  •anchor: type:none type:str, \ 
+  •name: type:none type:str)
 Positions Typst content in the canvas. Note that the content itself is not transformed only its position is.
  ```example
  content((0,0), [Hello World!])
@@ -2209,11 +2234,11 @@ Positions Typst content in the canvas. Note that the content itself is not trans
 
 ==== rect<rect>
 fn:rect( \
-  #h(1em)a type:coordinate, \
-  #h(1em)b type:coordinate, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: type:none type:str, \
-  #h(1em)..style type:style)
+  •a type:coordinate, \
+  •b type:coordinate, \
+  •name: type:none type:str, \
+  •anchor: type:none type:str, \
+  •..style type:style)
 Draws a rectangle between two coordinates.
  ```example
  // Draw a rect from A(0, 0) to B(1, 1)
@@ -2239,10 +2264,10 @@ Draws a rectangle between two coordinates.
 
 ==== bezier<bezier>
 fn:bezier( \
-  #h(1em)start type:coordinate, \
-  #h(1em)end type:coordinate, \ 
-  #h(1em)..ctrl-style type:coordinate type:style, \
-  #h(1em)name: type:none type:str)
+  •start type:coordinate, \
+  •end type:coordinate, \ 
+  •..ctrl-style type:coordinate type:style, \
+  •name: type:none type:str)
 Draws a quadratic or cubic bezier curve
  ```example
  let (a, b, c) = ((0, 0), (2, 0), (1, 1))
@@ -2267,11 +2292,11 @@ Draws a quadratic or cubic bezier curve
 
 ==== bezier-through<bezier-through>
 fn:bezier-through( \
-  #h(1em)start type:coordinate, \
-  #h(1em)pass-through type:coordinate, \
-  #h(1em)end type:coordinate, \
-  #h(1em)name: type:none type:str, \ 
-  #h(1em)..style type:style)
+  •start type:coordinate, \
+  •pass-through type:coordinate, \
+  •end type:coordinate, \
+  •name: type:none type:str, \ 
+  •..style type:style)
 Draws a cubic bezier curve through a set of three points.
  See `bezier` for style and anchor details.
  ```example
@@ -2285,9 +2310,9 @@ Draws a cubic bezier curve through a set of three points.
 
 ==== catmull<catmull>
 fn:catmull( \
-  #h(1em)..pts-style type:coordinate type:style, \
-  #h(1em)close: type:bool, \
-  #h(1em)name: type:none type:str)
+  •..pts-style type:coordinate type:style, \
+  •close: type:bool, \
+  •name: type:none type:str)
 Draws a Catmull-Rom curve through a set of points.
  ```example
  catmull((0,0), (1,1), (2,-1), (3,0), tension: .4, stroke: blue)
@@ -2304,11 +2329,11 @@ Draws a Catmull-Rom curve through a set of points.
 
 ==== hobby<hobby>
 fn:hobby( \
-  #h(1em)..pts-style type:coordinate type:style, \
-  #h(1em)ta: type:auto type:array, \
-  #h(1em)tb: type:auto type:array, \
-  #h(1em)close: type:bool, \ 
-  #h(1em)name: type:none type:str)
+  •..pts-style type:coordinate type:style, \
+  •ta: type:auto type:array, \
+  •tb: type:auto type:array, \
+  •close: type:bool, \ 
+  •name: type:none type:str)
 Draws a Hobby curve through a set of points.
  ```example
  hobby((0, 0), (1, 1), (2, -1), (3, 0), omega: 0, stroke: blue)
@@ -2325,9 +2350,9 @@ Draws a Hobby curve through a set of points.
 
 ==== compound-path<compound-path>
 fn:compound-path( \
-  #h(1em)body type:elements, \
-  #h(1em)name: type:none type:str, \ 
-  #h(1em)..style type:style)
+  •body type:elements, \
+  •name: type:none type:str, \ 
+  •..style type:style)
 Create a new path with each element used as sub-paths.
  This can be used to create paths with holes.
  Unlike `merge-path`, this function groups the shapes as sub-paths
@@ -2345,14 +2370,13 @@ Create a new path with each element used as sub-paths.
 
 ==== merge-path<merge-path>
 fn:merge-path( \
-  #h(1em)body type:elements, \
-  #h(1em)join: type:bool, \
-  #h(1em)ignore
-marks: type:bool, \
-  #h(1em)ignore-hidden: type:bool, \
-  #h(1em)close: type:bool, \ 
-  #h(1em)name: type:none type:str, \
-  #h(1em)..style type:style)
+  •body type:elements, \
+  •join: type:bool, \
+  •ignore-marks: type:bool, \
+  •ignore-hidden: type:bool, \
+  •close: type:bool, \ 
+  •name: type:none type:str, \
+  •..style type:style)
 Merges two or more paths by concatenating their elements. Anchors and visual styling, such as 
 `stroke` and `fill`, are not preserved. When an element's path does not start at the same position the 
 previous element's path ended, a straight line is drawn between them so that the final path is 
@@ -2371,11 +2395,11 @@ continuous. You must then pay attention to the direction in which element paths 
 
 ==== rect-around<rect-around>
 fn:rect-around( \
-  #h(1em)..pts-style type:coordinates type:style, \
-  #h(1em)ignore-marks: type:bool, \
-  #h(1em)ignore-hidden: type:bool, \
-  #h(1em)ignore-floating: type:bool, \ 
-  #h(1em)ignore-shapes: type:bool)
+  •..pts-style type:coordinates type:style, \
+  •ignore-marks: type:bool, \
+  •ignore-hidden: type:bool, \
+  •ignore-floating: type:bool, \ 
+  •ignore-shapes: type:bool)
 Draws an axis aligned bounding box around all given coordinates and/or elements.
  Everything else (styling, anchors) is similar to `rect`.
  Bounds of elements are calculated by computing the bounding box of their paths,
@@ -2396,9 +2420,9 @@ Draws an axis aligned bounding box around all given coordinates and/or elements.
 
 ==== svg-path<svg-path>
 fn:svg-path( \
-  #h(1em)name: type:none type:string, \
-  #h(1em)anchor: type:none type:coordinate, \
-  #h(1em)..commands-style type:any)
+  •name: type:none type:string, \
+  •anchor: type:none type:coordinate, \
+  •..commands-style type:any)
 Create a new path from a SVG-like list of commands.
  The following commands are supported (uppercase command names use absolute coordinates, 
 lowercase use relative coordinates)
@@ -2427,18 +2451,16 @@ control points a and b
 
 ==== boolean<boolean>
 fn:boolean( \
-  #h(1em)a type:elements type:str, \
-  #h(1em)b type:elements type:str, \ 
-  #h(1em)op: type:string, \
-  #h(1em)fill-rule-a: type:auto type:string, \
-  #h(1em)fill
-rule-b: type:auto type:string, \
-  #h(1em)eps: type:auto type:float, \
-  #h(1em)ignore
-marks: type:bool, \
-  #h(1em)ignore-hidden: type:bool, \
-  #h(1em)name: type:none type:string, \
-  #h(1em)..style type:style)
+  •a type:elements type:str, \
+  •b type:elements type:str, \ 
+  •op: type:string, \
+  •fill-rule-a: type:auto type:string, \
+  •fill-rule-b: type:auto type:string, \
+  •eps: type:auto type:float, \
+  •ignore-marks: type:bool, \
+  •ignore-hidden: type:bool, \
+  •name: type:none type:string, \
+  •..style type:style)
 Performs a boolean operation on the paths produced by two CeTZ bodies.
  The supported operations are `"union"`, `"intersection"`, `"difference"`,
  and `"xor"`.
@@ -2472,15 +2494,15 @@ elements or the name of an already-defined element (a
 
 ==== clip<clip>
 fn:clip( \
-  #h(1em)clipping-region type:elements type:str, \
-  #h(1em)body type:elements type:str, \
-  #h(1em)mode: type:string, \
-  #h(1em)clip-fill-rule: type:auto type:string, \
-  #h(1em)body-fill-rule: type:auto type:string, \
-  #h(1em)eps: type:auto type:float, \ 
-  #h(1em)ignore-marks: type:bool, \
-  #h(1em)ignore-hidden: type:bool, \
-  #h(1em)name: type:none type:string)
+  •clipping-region type:elements type:str, \
+  •body type:elements type:str, \
+  •mode: type:string, \
+  •clip-fill-rule: type:auto type:string, \
+  •body-fill-rule: type:auto type:string, \
+  •eps: type:auto type:float, \ 
+  •ignore-marks: type:bool, \
+  •ignore-hidden: type:bool, \
+  •name: type:none type:string)
 Clips one or more path drawables by a closed clip region.
  `clipping-region` may contain multiple closed path drawables. `body` may
  resolve to one or more path drawables, each of which may contain both open
@@ -2515,32 +2537,32 @@ Styling
 
 ==== set-style<set-style>
 fn:set-style( \
-  #h(1em)..style type:style)
+  •..style type:style)
 Set current style
 
 ==== fill<fill>
 fn:fill( \
-  #h(1em)fill type:paint)
+  •fill type:paint)
 Set current fill style
  Shorthand for `set-style(fill: <fill>)`
 
 ==== stroke<stroke>
 fn:stroke( \
-  #h(1em)stroke type:stroke)
+  •stroke type:stroke)
 Set current stroke style
  Shorthand for `set-style(stroke: <fill>)`
 
 ==== register-mark<register-mark>
 fn:register-mark( \
-  #h(1em)symbol type:str, \
-  #h(1em)body type:function, \ 
-  #h(1em)mnemonic: type:none type:str, \
-  #h(1em)tip: type:none type:number type:coordinate, \
-  #h(1em)base: type:none type:number type:coordinate, \ 
-  #h(1em)center: type:none type:number type:coordinate, \
-  #h(1em)reverse-tip: type:none type:number type:coordinate, \
-  #h(1em)reverse-base: type:none type:number type:coordinate, \
-  #h(1em)reverse-center: type:none type:number type:coordinate)
+  •symbol type:str, \
+  •body type:function, \ 
+  •mnemonic: type:none type:str, \
+  •tip: type:none type:number type:coordinate, \
+  •base: type:none type:number type:coordinate, \ 
+  •center: type:none type:number type:coordinate, \
+  •reverse-tip: type:none type:number type:coordinate, \
+  •reverse-base: type:none type:number type:coordinate, \
+  •reverse-center: type:none type:number type:coordinate)
 Register a custom mark to the canvas
  The mark should contain both anchors called *tip* and *base* that are used to determine the marks 
 orientation. If unset both default to `(0, 0)`.
@@ -2557,15 +2579,15 @@ and *base* is used.
    anchor("tip",  ( 0.5, 0))
    anchor("base", (-0.5, 0))
  })
- line((0,0), (3,0), mark: (end: ":)"))
+ line((0,0), (2,0), mark: (end: ":)"))
  ```
 
 === Grouping
 
 ==== hide<hide>
 fn:hide( \
-  #h(1em)body type:element, \
-  #h(1em)bounds: type:bool)
+  •body type:element, \
+  •bounds: type:bool)
 Hides an element.
  Hidden elements are not drawn to the canvas, are ignored when calculating bounding boxes and 
 discarded by [`merge-path`](../shapes/merge-path). All other behaviours remain the same as a non
@@ -2583,7 +2605,7 @@ hidden element.
 
 ==== floating<floating>
 fn:floating( \
-  #h(1em)body type:element)
+  •body type:element)
 Places an element without affecting bounding boxes.
  Floating elements are drawn to the canvas but are ignored when calculating bounding boxes. All 
 other behaviours remain the same.
@@ -2599,7 +2621,7 @@ other behaviours remain the same.
 
 ==== scope<scope>
 fn:scope( \
-  #h(1em)body type:elements type:function)
+  •body type:elements type:function)
 This element acts as a scope, all state changes such as transformations and styling only affect the 
 elements in the scope.
  Elements after the scope are not affected by the changes inside the scope.
@@ -2608,22 +2630,21 @@ elements and anchors to the outside.
 
 ==== intersections<intersections>
 fn:intersections( \
-  #h(1em)name type:str, \
-  #h(1em)..elements type:elements type:str, \ 
-  #h(1em)samples: type:int, \
-  #h(1em)sort: type:none type:function, \
-  #h(1em)ignore
-marks: type:bool, \
-  #h(1em)dedup: type:bool)
+  •name type:str, \
+  •..elements type:elements type:str, \ 
+  •samples: type:int, \
+  •sort: type:none type:function, \
+  •ignore-marks: type:bool, \
+  •dedup: type:bool)
 Calculates the intersections between multiple paths and creates one anchor per intersection point.
  All resulting anchors will be named numerically, starting at `0`. i.e., a call `intersections("a", ...)` will 
 generate the anchors `"a.0"`, `"a.1"`, `"a.2"` to `"a.n"`, depending of the number of intersections.
  ```example
  intersections("i", {
    circle((0, 0))
-   bezier((0,0), (3,0), (1,-1), (2,1))
+   bezier((1,-2), (1,2), (-3,-1), (2,1))
    line((0,-1), (0,1))
-   rect((1.5,-1),(2.5,1))
+   rect((0,-2),(1.2,2))
  })
  for-each-anchor("i", (name) => {
    circle("i." + name, radius: .1, fill: blue)
@@ -2645,10 +2666,10 @@ generate the anchors `"a.0"`, `"a.1"`, `"a.2"` to `"a.n"`, depending of the numb
 
 ==== group<group>
 fn:group( \
-  #h(1em)body type:elements type:function, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)anchor: type:none type:str, \
-  #h(1em)..style type:style)
+  •body type:elements type:function, \
+  •name: type:none type:str, \
+  •anchor: type:none type:str, \
+  •..style type:style)
 Groups one or more elements together. This element acts as a scope, all state changes such as 
 transformations and styling only affect the elements in the group. Elements after the group are not 
 affected by the changes inside the group.
@@ -2684,8 +2705,8 @@ group by using the implicit anchor coordinate. e.g. `"a.b.north"`
 
 ==== anchor<anchor>
 fn:anchor( \
-  #h(1em)name type:str, \
-  #h(1em)position type:coordinate)
+  •name type:str, \
+  •position type:coordinate)
 Creates a new anchor for the current group. The new anchor will be accessible from inside the 
 group by using just the anchor's name as a coordinate.
  ```example
@@ -2706,21 +2727,21 @@ group by using just the anchor's name as a coordinate.
 
 ==== copy-anchors<copy-anchors>
 fn:copy-anchors( \
-  #h(1em)element type:str, \
-  #h(1em)filter: type:auto type:array)
+  •element type:str, \
+  •filter: type:auto type:array)
 Copies multiple anchors from one element into the current group. Panics when used outside of a 
 group. Copied anchors will be accessible in the same way anchors created by the `anchor` element 
 are.
 
 ==== set-ctx<set-ctx>
 fn:set-ctx( \
-  #h(1em)callback type:function)
+  •callback type:function)
 An advanced element that allows you to modify the current canvas 
 context.
  Note: The transformation matrix (`transform`) is rounded after calling the `callback` function and 
 therefore might be not exactly the matrix specified. This is due to rounding errors and should not 
 cause any problems.
- ```example
+ ```example-vertical
  // Setting custom shared state
  set-ctx(ctx => {
    ctx.shared-state.my-state = (
@@ -2738,10 +2759,10 @@ cause any problems.
 
 ==== get-ctx<get-ctx>
 fn:get-ctx( \
-  #h(1em)callback type:function)
+  •callback type:function)
 An advanced element that allows you to read the current `context` through a callback and return 
 `element`s based on it.
- ```example
+ ```example-vertical
  // Print the transformation matrix
  get-ctx(ctx => {
    content((), [#repr(ctx.transform)])
@@ -2750,11 +2771,11 @@ An advanced element that allows you to read the current `context` through a call
 
 ==== for-each-anchor<for-each-anchor>
 fn:for-each-anchor( \
-  #h(1em)name type:str, \
-  #h(1em)callback type:function, \ 
-  #h(1em)exclude: type:array)
+  •name type:str, \
+  •callback type:function, \ 
+  •exclude: type:array)
 Iterates through all named anchors of an element and calls a callback for each one.
- ```example
+ ```example-vertical
  // Label nodes anchors
  rect((0, 0), (2,2), name: "my-rect")
  for-each-anchor("my-rect", exclude: ("start", "mid", "end"), (name) => {
@@ -2764,8 +2785,8 @@ Iterates through all named anchors of an element and calls a callback for each o
 
 ==== on-layer<on-layer>
 fn:on-layer( \
-  #h(1em)layer type:float type:int, \
-  #h(1em)body type:elements type:function)
+  •layer type:float type:int, \
+  •body type:elements type:function)
 Places elements on a specific layer.
  A layer determines the position of an element in the draw queue. A lower layer is drawn before a 
 higher layer.
@@ -2775,7 +2796,7 @@ text's calculated bounding box for positioning the background.
  ```example
  // Draw something behind text
  set-style(stroke: none)
- content((0, 0), [This is an example.], name: "text")
+ content((0, 0), [*This is an example.*], angle: 65deg, name: "text")
  on-layer(-1, {
    circle("text.north-east", radius: .3, fill: red)
    circle("text.south", radius: .4, fill: green)
@@ -2787,20 +2808,20 @@ text's calculated bounding box for positioning the background.
 
 ==== set-transform<set-transform>
 fn:set-transform( \
-  #h(1em)mat type:none type:matrix)
+  •mat type:none type:matrix)
 Overwrites the transformation matrix.
 
 ==== transform<transform>
 fn:transform( \
-  #h(1em)mat type:none type:matrix)
+  •mat type:none type:matrix)
 Applies a $4 times 4$ transformation matrix to the current transformation.
  Given the current transformation $C$ and the new transformation $T$,
  the function sets the new canvas' transformation $C'$ to $C' = C T$.
 
 ==== rotate<rotate>
 fn:rotate( \
-  #h(1em)..angles type:angle, \
-  #h(1em)origin: type:none type:coordinate)
+  •..angles type:angle, \
+  •origin: type:none type:coordinate)
 Rotates the transformation matrix on the z-axis by a given angle or other axes when specified.
  ```example
  // Rotate on z-axis
@@ -2813,8 +2834,8 @@ Rotates the transformation matrix on the z-axis by a given angle or other axes w
 
 ==== translate<translate>
 fn:translate( \
-  #h(1em)..args type:vector type:float type:length, \
-  #h(1em)pre: type:bool)
+  •..args type:vector type:float type:length, \
+  •pre: type:bool)
 Translates the transformation matrix by the given vector or dictionary.
  ```example
  // Outer rect
@@ -2826,8 +2847,8 @@ Translates the transformation matrix by the given vector or dictionary.
 
 ==== scale<scale>
 fn:scale( \
-  #h(1em)..args type:float type:ratio, \
-  #h(1em)origin: type:none type:coordinate)
+  •..args type:float type:ratio, \
+  •origin: type:none type:coordinate)
 Scales the transformation matrix by the given factor(s).
  ```example
  // Scale the y-axis
@@ -2838,7 +2859,7 @@ Scales the transformation matrix by the given factor(s).
 
 ==== set-origin<set-origin>
 fn:set-origin( \
-  #h(1em)origin type:coordinate)
+  •origin type:coordinate)
 Sets the given position as the new origin `(0, 0, 0)`
  ```example
  // Draw some rect
@@ -2850,7 +2871,7 @@ Sets the given position as the new origin `(0, 0, 0)`
 
 ==== move-to<move-to>
 fn:move-to( \
-  #h(1em)pt type:coordinate)
+  •pt type:coordinate)
 Sets the previous coordinate.
  The previous coordinate can be used via `()` (empty coordinate).
  It is also used as base for relative coordinates if not specified
@@ -2863,9 +2884,9 @@ Sets the previous coordinate.
 
 ==== set-viewport<set-viewport>
 fn:set-viewport( \
-  #h(1em)from type:coordinate, \
-  #h(1em)to type:coordinate, \ 
-  #h(1em)bounds: type:vector)
+  •from type:coordinate, \
+  •to type:coordinate, \ 
+  •bounds: type:vector)
 Span viewport between two coordinates and set-up scaling and translation
  ```example
  rect((0,0), (2,2))
@@ -2877,15 +2898,14 @@ Span viewport between two coordinates and set-up scaling and translation
 
 ==== ortho<ortho>
 fn:ortho( \
-  #h(1em)x: type:angle, \
-  #h(1em)y: type:angle, \
-  #h(1em)z: type:angle, \ 
-  #h(1em)sorted: type:bool, \
-  #h(1em)cull-face: type:none type:str, \
-  #h(1em)reset
-transform: type:bool, \
-  #h(1em)flatten: type:bool, \
-  #h(1em)body type:element)
+  •x: type:angle, \
+  •y: type:angle, \
+  •z: type:angle, \ 
+  •sorted: type:bool, \
+  •cull-face: type:none type:str, \
+  •reset-transform: type:bool, \
+  •flatten: type:bool, \
+  •body type:element)
 Set-up an orthographic projection environment.
  This is a transformation matrix that rotates elements around the x, the y and the z axis by the 
 parameters given.
@@ -2900,8 +2920,8 @@ parameters given.
 
 ==== on-xy<on-xy>
 fn:on-xy( \
-  #h(1em)z: type:number, \
-  #h(1em)body type:element)
+  •z: type:number, \
+  •body type:element)
 Draw elements on the xy-plane with optional z offset.
  All vertices of all elements will be changed in the following way: $mat(x, y, z_"argument")$, where 
 $z_"argument"$ is the z-value given as argument.
@@ -2915,8 +2935,8 @@ $z_"argument"$ is the z-value given as argument.
 
 ==== on-xz<on-xz>
 fn:on-xz( \
-  #h(1em)y: type:number, \
-  #h(1em)body type:element)
+  •y: type:number, \
+  •body type:element)
 Draw elements on the xz-plane with optional y offset.
  All vertices of all elements will be changed in the following way: $mat(x, y_"argument", y)$, where 
 $y_"argument"$ is the y-value given as argument.
@@ -2930,8 +2950,8 @@ $y_"argument"$ is the y-value given as argument.
 
 ==== on-zy<on-zy>
 fn:on-zy( \
-  #h(1em)x: type:number, \
-  #h(1em)body type:element)
+  •x: type:number, \
+  •body type:element)
 Draw elements on the zy-plane with optional x offset.
  All vertices of all elements will be changed in the following way:
  $mat(x_"argument", y, x)$, where $x_"argument"$ is the x-value given
@@ -2946,15 +2966,14 @@ Draw elements on the zy-plane with optional x offset.
 
 ==== perspective<perspective>
 fn:perspective( \
-  #h(1em)x: type:angle, \
-  #h(1em)y: type:angle, \
-  #h(1em)z: type:angle, \
-  #h(1em)distance: type:number type:auto, \
-  #h(1em)sorted: type:bool, \
-  #h(1em)cull
-face: type:none type:str, \
-  #h(1em)reset-transform: type:bool, \
-  #h(1em)body type:element)
+  •x: type:angle, \
+  •y: type:angle, \
+  •z: type:angle, \
+  •distance: type:number type:auto, \
+  •sorted: type:bool, \
+  •cull-face: type:none type:str, \
+  •reset-transform: type:bool, \
+  •body type:element)
 Set-up a perspective projection environment.
  Coordinates are transformed by a view matrix and then projected with
  perspective division:
@@ -2974,14 +2993,14 @@ Set-up a perspective projection environment.
 
 ==== assert-version<assert-version>
 fn:assert-version( \
-  #h(1em)min type:version, \
-  #h(1em)max: type:none type:version, \ 
-  #h(1em)hint: type:string)
+  •min type:version, \
+  •max: type:none type:version, \ 
+  •hint: type:string)
 Assert that the cetz version of the canvas matches the given version (range).
 
 ==== register-coordinate-resolver<register-coordinate-resolver>
 fn:register-coordinate-resolver( \
-  #h(1em)resolver type:function)
+  •resolver type:function)
 Push a custom coordinate resolve function to the list of coordinate
  resolvers. This resolver is scoped to the current context scope!
  A coordinate resolver must be a function of the format `(context, coordinate) => coordinate`. And 
@@ -3007,13 +3026,13 @@ must _always_ return a valid coordinate or panic, in case of an error.
 
 ==== angle<angle>
 fn:angle( \
-  #h(1em)origin type:coordinate, \
-  #h(1em)a type:coordinate, \
-  #h(1em)b type:coordinate, \
-  #h(1em)direction: type:string, \
-  #h(1em)label: type:none type:content type:function, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)..style type:style)
+  •origin type:coordinate, \
+  •a type:coordinate, \
+  •b type:coordinate, \
+  •direction: type:string, \
+  •label: type:none type:content type:function, \
+  •name: type:none type:str, \
+  •..style type:style)
 Draw an angle counter-clock-wise between `a` and `b` through origin `origin`
  ```example
  line((0, 0), (60deg, 2), name: "a")
@@ -3038,12 +3057,12 @@ Draw an angle counter-clock-wise between `a` and `b` through origin `origin`
 
 ==== right-angle<right-angle>
 fn:right-angle( \
-  #h(1em)origin type:coordinate, \
-  #h(1em)a type:coordinate, \
-  #h(1em)b type:coordinate, \
-  #h(1em)label: type:none type:content, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)..style type:style)
+  •origin type:coordinate, \
+  •a type:coordinate, \
+  •b type:coordinate, \
+  •label: type:none type:content, \
+  •name: type:none type:str, \
+  •..style type:style)
 Draw a right angle between `a` and `b` through origin `origin`
  ```example
  line((0,0), (1,2), name: "a")
@@ -3067,35 +3086,34 @@ Draw a right angle between `a` and `b` through origin `origin`
 
 ==== default-draw-edge<default-draw-edge>
 fn:default-draw-edge( \
-  #h(1em)parent type:node, \
-  #h(1em)child type:node)
+  •parent type:node, \
+  •child type:node)
 Default edge draw callback
 
 ==== default-draw-node<default-draw-node>
 fn:default-draw-node( \
-  #h(1em)node type:node)
+  •node type:node)
 Default node draw callback
 
 ==== tree<tree>
 fn:tree( \
-  #h(1em)root type:array, \
-  #h(1em)draw-node: type:auto type:function, \ 
-  #h(1em)draw-edge: type:none type:auto type:function, \
-  #h(1em)direction: type:str, \ 
-  #h(1em)grow: type:float, \
-  #h(1em)spread: type:float, \
-  #h(1em)name: type:none type:str, \
-  #h(1em)node-layer: type:int, \
-  #h(1em)edge-layer: type:int, \ 
-  #h(1em)measure-content: , \
-  #h(1em)anchor: type:none type:string, \
-  #h(1em)group
-name-prefix: type:string)
+  •root type:array, \
+  •draw-node: type:auto type:function, \ 
+  •draw-edge: type:none type:auto type:function, \
+  •direction: type:str, \ 
+  •grow: type:float, \
+  •spread: type:float, \
+  •name: type:none type:str, \
+  •node-layer: type:int, \
+  •edge-layer: type:int, \ 
+  •measure-content: , \
+  •anchor: type:none type:string, \
+  •group-name-prefix: type:string)
 Lays out and renders tree nodes.
  For each node, the `tree` function creates an anchor of the format `"[<child-index>-]<child-index>"` 
 (the root is `"0"`, its first child `"0-0"`, second `"0-1"` and so on) that can be used to query a nodes 
 position on the canvas.
- ```example
+ ```example-vertical
  import cetz.tree
  set-style(content: (padding: .1))
  tree.tree(([Root], ([A], [A.A], [A.B]), ([B], [B.A])))
@@ -3107,16 +3125,30 @@ position on the canvas.
    - `n` (int): Sibling index of the node
    - `content` (any): Content of the node
 
+===== Parameters
+
+- *root* (type:array): A nested array of content that describes the structure the tree should take. Example: `([root], [child 1], ([child 2], [grandchild 1]))`
+- *draw-node* (type:auto, type:function): The function to call to draw a node. The function will be passed the node to draw (a dictionary with a `content` key) and is expected to return elements (`(node) => elements`). The node must be drawn at the `(0,0)` coordinate. If `auto` is given, just the node's value will be drawn as content.
+- *draw-edge* (type:none, type:auto, type:function): The function to call draw an edge between two nodes. The function will be passed the name of the starting node, the name of the ending node, the start node, the end node, and is expected to return elements (`(parent-node, child-node) => elements`). If `auto` is given, a straight line will be drawn between nodes.
+- *direction* (type:str): A string describing the direction the tree should grow in ("up", "down", "left", "right")
+- *grow* (type:float): Depth grow factor
+- *spread* (type:float): Sibling spread factor
+- *name* (type:none, type:str): The tree element's name
+- *node-layer* (type:int): Layer to draw nodes on
+- *edge-layer* (type:int): Layer to draw edges on
+- *anchor* (type:none, type:string): Name of the anchor to align the tree to. Use the root node anchor (`"0"`) to align the tree to the root nodes position.
+- *group-name-prefix* (type:string): Prefix of node group names
+
 === Decorations
 
 ==== Path
 
 ===== zigzag<zigzag>
 fn:zigzag( \
-  #h(1em)target type:drawable, \
-  #h(1em)name: type:none type:string, \ 
-  #h(1em)close: type:auto type:bool, \
-  #h(1em)..style type:style)
+  •target type:drawable, \
+  •name: type:none type:string, \ 
+  •close: type:auto type:bool, \
+  •..style type:style)
 Draw a zig-zag or saw-tooth wave along a path.
  The number of tooths can be controlled via the `segments` or `segment-length` style key, and the 
 width via `amplitude`.
@@ -3130,10 +3162,10 @@ width via `amplitude`.
 
 ===== coil<coil>
 fn:coil( \
-  #h(1em)target type:drawable, \
-  #h(1em)close: type:auto type:bool, \ 
-  #h(1em)name: type:none type:string, \
-  #h(1em)..style type:style)
+  •target type:drawable, \
+  •close: type:auto type:bool, \ 
+  •name: type:none type:string, \
+  •..style type:style)
 Draw a stretched coil/loop spring along a path
  The number of windings can be controlled via the `segments` or `segment-length` style key, and 
 the width via `amplitude`.
@@ -3147,10 +3179,10 @@ the width via `amplitude`.
 
 ===== wave<wave>
 fn:wave( \
-  #h(1em)target type:drawable, \
-  #h(1em)close: type:auto type:bool, \ 
-  #h(1em)name: type:none type:string, \
-  #h(1em)..style type:style)
+  •target type:drawable, \
+  •close: type:auto type:bool, \ 
+  •name: type:none type:string, \
+  •..style type:style)
 Draw a wave along a path using a catmull-rom curve
  The number of phases can be controlled via the `segments` or `segment-length` style key, and the 
 width via `amplitude`.
@@ -3166,10 +3198,10 @@ catmull)
 
 ===== square<square>
 fn:square( \
-  #h(1em)target type:drawable, \
-  #h(1em)close: type:auto type:bool, \ 
-  #h(1em)name: type:none type:string, \
-  #h(1em)..style type:style)
+  •target type:drawable, \
+  •close: type:auto type:bool, \ 
+  •name: type:none type:string, \
+  •..style type:style)
 Draw a square-wave along a path using a line-strip
  The number of phases can be controlled via the `segments` or `segment-length` style key, and the 
 width via `amplitude`.
@@ -3185,10 +3217,10 @@ Brace
 
 ===== brace<brace>
 fn:brace( \
-  #h(1em)start type:coordinate, \
-  #h(1em)end type:coordinate, \
-  #h(1em)..style type:style, \
-  #h(1em)name: type:string type:none)
+  •start type:coordinate, \
+  •end type:coordinate, \
+  •..style type:style, \
+  •name: type:string type:none)
 Draw a curly brace between two points.
  ```example
  cetz.decorations.brace((0,1),(2,1))
@@ -3209,12 +3241,12 @@ the pointing direction.
 
 ===== flat-brace<flat-brace>
 fn:flat-brace( \
-  #h(1em)start type:coordinate, \
-  #h(1em)end type:coordinate, \ 
-  #h(1em)flip: type:bool, \
-  #h(1em)debug: type:bool, \
-  #h(1em)name: type:str type:none, \
-  #h(1em)..style type:style)
+  •start type:coordinate, \
+  •end type:coordinate, \ 
+  •flip: type:bool, \
+  •debug: type:bool, \
+  •name: type:str type:none, \
+  •..style type:style)
 Draw a flat curly brace between two points.
  ```example
  cetz.decorations.flat-brace((0,1),(2,1))
@@ -3225,7 +3257,7 @@ Draw a flat curly brace between two points.
    outer-curves: 0,
    aspect: 75%)
  ```
- This mimics the braces from TikZ's [`decorations.pathreplacing` library](https://github.com/pgftikz/pgf/blob/6e5fd71581ab04351a89553a259b57988bc28140/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex#L136-L185).
+ This mimics the braces from TikZ's #link("https://github.com/pgftikz/pgf/blob/6e5fd71581ab04351a89553a259b57988bc28140/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex#L136-L185")[`decorations.pathreplacing` library].
  In contrast to the `brace` function, these braces use straight line segments, resulting in better looks 
 for long braces with a small amplitude.
 
@@ -3244,20 +3276,25 @@ for long braces with a small amplitude.
 
 ==== new<new>
 fn:new( \
-  #h(1em)base: type:style, \
-  #h(1em)colors: type:none type:array, \
-  #h(1em)dash: type:none type:array)
+  •base: type:style, \
+  •colors: type:none type:array, \
+  •dash: type:none type:array)
   #sym.arrow.r type:function
 Create a new palette based on a base style
  ```example
  let p = cetz.palette.new(colors: (red, blue, green))
  for i in range(0, p("len")) {
-   set-style(..p(i))
-   circle((0,0), radius: .5)
-   set-origin((1.1, 0))
+   set-style(..p(i, fill: false, stroke: true))
+   circle((0,0), radius: .75, stroke: 1.5pt)
+   set-origin((0,0.72))
  }
  ```
- The functions returned by this function have the following named arguments:
+The functions returned by this function have the following named arguments:
+
+- fill (bool) = true: If true, the returned fill color is one of the colors from the `colors` list, otherwise the base styles fill is used.
+
+- stroke (bool) = false: If true, the returned stroke color is one of the colors from the `colors` list, otherwise the base styles stroke color is used.
+
  You can use a palette for stroking via: `red.with(stroke: true)`.
 
 == Internals
@@ -3266,111 +3303,111 @@ Create a new palette based on a base style
 
 ==== re<re>
 fn:re( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:float
 Returns the real part of a complex number.
 
 ==== im<im>
 fn:im( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:float
 Returns the imaginary part of a complex number.
 
 ==== mul<mul>
 fn:mul( \
-  #h(1em)V type:complex, \
-  #h(1em)W type:complex)
+  •V type:complex, \
+  •W type:complex)
 Multiplies two complex numbers together and returns the result $V W$.
 
 ==== conj<conj>
 fn:conj( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:complex
 Calculates the conjugate of a complex number.
 
 ==== dot<dot>
 fn:dot( \
-  #h(1em)V type:complex, \
-  #h(1em)W type:complex)
+  •V type:complex, \
+  •W type:complex)
   #sym.arrow.r type:float
 Calculates the dot product of two complex numbers in R^2 $V \cdot W$.
 
 ==== normsq<normsq>
 fn:normsq( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:float
 Calculates the squared normal of a complex number.
 
 ==== norm<norm>
 fn:norm( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:float
 Calculates the normal of a complex number
 
 ==== scale<scale>
 fn:scale( \
-  #h(1em)V type:complex, \
-  #h(1em)t type:float)
+  •V type:complex, \
+  •t type:float)
   #sym.arrow.r type:complex
 Multiplies a complex number by a scale factor.
 
 ==== unit<unit>
 fn:unit( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:vector
 Returns a unit vector in the direction of a complex number.
 
 ==== inv<inv>
 fn:inv( \
-  #h(1em)V type:complex)
+  •V type:complex)
   #sym.arrow.r type:complex
 Inverts a complex number.
 
 ==== div<div>
 fn:div( \
-  #h(1em)V type:complex, \
-  #h(1em)W type:complex)
+  •V type:complex, \
+  •W type:complex)
   #sym.arrow.r type:complex
 Divides two complex numbers.
 
 ==== add<add>
 fn:add( \
-  #h(1em)V type:complex, \
-  #h(1em)W type:complex)
+  •V type:complex, \
+  •W type:complex)
   #sym.arrow.r type:complex
 Adds two complex numbers together.
 
 ==== sub<sub>
 fn:sub( \
-  #h(1em)V type:complex, \
-  #h(1em)W type:complex)
+  •V type:complex, \
+  •W type:complex)
   #sym.arrow.r type:complex
 Subtracts two complex numbers together.
 
 ==== arg<arg>
 fn:arg( \
-  #h(1em)V type:complex)
+  •V type:complex)
 Calculates the argument of a complex number.
 
 ==== ang<ang>
 fn:ang( \
-  #h(1em)V type:complex, \
-  #h(1em)W type:complex)
+  •V type:complex, \
+  •W type:complex)
 Get the signed angle of two complex numbers from V to W.
 
 === Vector
 
 ==== as-mat<as-mat>
 fn:as-mat( \
-  #h(1em)v type:vector, \
-  #h(1em)mode: type:str)
+  •v type:vector, \
+  •mode: type:str)
   #sym.arrow.r type:matrix
 Converts a vector to a row or column matrix.
 
 ==== as-vec<as-vec>
 fn:as-vec( \
-  #h(1em)v type:vector, \
-  #h(1em)init: type:vector)
+  •v type:vector, \
+  •init: type:vector)
   #sym.arrow.r type:vector
 Ensures a vector has an exact number of components. This is done by passing another vector `init` 
 that has the required dimension. If the original vector does not have enough dimensions, the values 
@@ -3378,246 +3415,246 @@ from `init` will be inserted. It is recommended to use a zero vector for `init`.
 
 ==== len<len>
 fn:len( \
-  #h(1em)v type:vector)
+  •v type:vector)
   #sym.arrow.r type:float
 Return length/magnitude of a vector.
 
 ==== add<add>
 fn:add( \
-  #h(1em)v1 type:vector, \
-  #h(1em)v2 type:vector)
+  •v1 type:vector, \
+  •v2 type:vector)
   #sym.arrow.r type:vector
 Adds two vectors of the same dimension
 
 ==== sub<sub>
 fn:sub( \
-  #h(1em)v1 type:vector, \
-  #h(1em)v2 type:vector)
+  •v1 type:vector, \
+  •v2 type:vector)
   #sym.arrow.r type:vector
 Subtracts two vectors of the same dimension
 
 ==== dist<dist>
 fn:dist( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector)
+  •a type:vector, \
+  •b type:vector)
   #sym.arrow.r type:float
 Calculates the distance between two vectors by subtracting the length of vector `a` from vector `b`.
 
 ==== scale<scale>
 fn:scale( \
-  #h(1em)v type:vector, \
-  #h(1em)x type:float)
+  •v type:vector, \
+  •x type:float)
   #sym.arrow.r type:vector
 Multiplys a vector with scalar `x`
 
 ==== div<div>
 fn:div( \
-  #h(1em)v type:vector, \
-  #h(1em)x type:float)
+  •v type:vector, \
+  •x type:float)
 Divides a vector by scalar `x`
 
 ==== neg<neg>
 fn:neg( \
-  #h(1em)v type:vector)
+  •v type:vector)
   #sym.arrow.r type:vector
 Negates each value in a vector
 
 ==== norm<norm>
 fn:norm( \
-  #h(1em)v type:vector)
+  •v type:vector)
   #sym.arrow.r type:vector
 Normalizes a vector (divide by its length)
 
 ==== element-product<element-product>
 fn:element-product( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector)
+  •a type:vector, \
+  •b type:vector)
 Multiply two vectors component-wise
 
 ==== dot<dot>
 fn:dot( \
-  #h(1em)v1 type:vector, \
-  #h(1em)v2 type:vector)
+  •v1 type:vector, \
+  •v2 type:vector)
   #sym.arrow.r type:float
 Calculates the dot product between two vectors.
 
 ==== cross<cross>
 fn:cross( \
-  #h(1em)v1 type:vector, \
-  #h(1em)v2 type:vector)
+  •v1 type:vector, \
+  •v2 type:vector)
   #sym.arrow.r type:vector
 Calculates the cross product of two vectors with a dimension of three.
 
 ==== angle2<angle2>
 fn:angle2( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector)
+  •a type:vector, \
+  •b type:vector)
   #sym.arrow.r type:angle
 Calculates the angle between two vectors and the x-axis in 2d space
 
 ==== angle<angle>
 fn:angle( \
-  #h(1em)v1 type:vector, \
-  #h(1em)c type:vector, \
-  #h(1em)v2 type:vector)
+  •v1 type:vector, \
+  •c type:vector, \
+  •v2 type:vector)
 Calculates the angle between three vectors
 
 ==== lerp<lerp>
 fn:lerp( \
-  #h(1em)v1 type:vector, \
-  #h(1em)v2 type:vector, \
-  #h(1em)t type:float)
+  •v1 type:vector, \
+  •v2 type:vector, \
+  •t type:float)
 Linear interpolation between two vectors.
 
 === Matrix
 
 ==== ident<ident>
 fn:ident( \
-  #h(1em)size type:int)
+  •size type:int)
   #sym.arrow.r type:matrix
 Create a (square) identity matrix with dimensions $"size" times "size"$
 
 ==== diag<diag>
 fn:diag( \
-  #h(1em)..diag type:float)
+  •..diag type:float)
   #sym.arrow.r type:matrix
 Create a square matrix with the diagonal set to the
  given values
 
 ==== dim<dim>
 fn:dim( \
-  #h(1em)m type:matrix)
+  •m type:matrix)
   #sym.arrow.r type:array
 Returns the dimension of the given matrix as `(m, n)`
 
 ==== column<column>
 fn:column( \
-  #h(1em)mat type:matrix, \
-  #h(1em)n type:int)
+  •mat type:matrix, \
+  •n type:int)
   #sym.arrow.r type:vector
 Returns the n-th column of a matrix as a {{vector}}
 
 ==== round<round>
 fn:round( \
-  #h(1em)mat type:matrix, \
-  #h(1em)precision: type:int)
+  •mat type:matrix, \
+  •precision: type:int)
   #sym.arrow.r type:matrix
 Rounds each value in the matrix to a precision.
 
 ==== mul-mat<mul-mat>
 fn:mul-mat( \
-  #h(1em)..matrices type:matrix)
+  •..matrices type:matrix)
   #sym.arrow.r type:matrix
 Multiplies matrices on top of each other.
 
 ==== mul4x4-vec3<mul4x4-vec3>
 fn:mul4x4-vec3( \
-  #h(1em)mat type:matrix, \
-  #h(1em)vec type:vector, \
-  #h(1em)w: type:float)
+  •mat type:matrix, \
+  •vec type:vector, \
+  •w: type:float)
   #sym.arrow.r type:vector
 Multiplies a $4 times 4$ matrix with a vector of size 3 or 4. The resulting is three dimensional
 
 ==== mul-vec<mul-vec>
 fn:mul-vec( \
-  #h(1em)mat type:matrix, \
-  #h(1em)vec type:vector)
+  •mat type:matrix, \
+  •vec type:vector)
   #sym.arrow.r type:vector
 Multiplies an $m times n$ matrix with an $m$th dimensional vector where $m <= 4$. Prefer the use 
 of `mul4x4-vec3` when possible as it does not use loops.
 
 ==== is-identity<is-identity>
 fn:is-identity( \
-  #h(1em)m type:matrix)
+  •m type:matrix)
   #sym.arrow.r type:bool
 Returns true if m is 1.
 
 ==== inverse<inverse>
 fn:inverse( \
-  #h(1em)matrix type:matrix)
+  •matrix type:matrix)
   #sym.arrow.r type:matrix
 Calculates the inverse matrix of any size.
 
 ==== transform-translate<transform-translate>
 fn:transform-translate( \
-  #h(1em)x type:float, \
-  #h(1em)y type:float, \
-  #h(1em)z type:float)
+  •x type:float, \
+  •y type:float, \
+  •z type:float)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ translation matrix
 
 ==== transform-shear-x<transform-shear-x>
 fn:transform-shear-x( \
-  #h(1em)factor type:float)
+  •factor type:float)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ x-shear matrix
 
 ==== transform-shear-z<transform-shear-z>
 fn:transform-shear-z( \
-  #h(1em)factor type:float)
+  •factor type:float)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ z-shear matrix
 
 ==== transform-scale<transform-scale>
 fn:transform-scale( \
-  #h(1em)f type:float type:array type:dictionary)
+  •f type:float type:array type:dictionary)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ scale matrix
 
 ==== transform-rotate-dir<transform-rotate-dir>
 fn:transform-rotate-dir( \
-  #h(1em)dir type:vector, \
-  #h(1em)up type:vector)
+  •dir type:vector, \
+  •up type:vector)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ rotation xyz matrix for a direction and up vector
 
 ==== transform-rotate-x<transform-rotate-x>
 fn:transform-rotate-x( \
-  #h(1em)angle type:angle)
+  •angle type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ $x$ rotation matrix
 
 ==== transform-rotate-y<transform-rotate-y>
 fn:transform-rotate-y( \
-  #h(1em)angle type:angle)
+  •angle type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ $y$ rotation matrix
 
 ==== transform-rotate-z<transform-rotate-z>
 fn:transform-rotate-z( \
-  #h(1em)angle type:angle)
+  •angle type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ $z$ rotation matrix
 
 ==== transform-rotate-aer<transform-rotate-aer>
 fn:transform-rotate-aer( \
-  #h(1em)azimuth type:angle, \
-  #h(1em)elevation type:angle, \ 
-  #h(1em)roll: type:angle)
+  •azimuth type:angle, \
+  •elevation type:angle, \ 
+  •roll: type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ rotation matrix from azimuth/elevation/roll.
  Assumes the viewing convention where $z$ points up and $x$ points toward the viewer.
 
 ==== transform-rotate-xz<transform-rotate-xz>
 fn:transform-rotate-xz( \
-  #h(1em)x type:angle, \
-  #h(1em)z type:angle)
+  •x type:angle, \
+  •z type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ $x z$ rotation matrix
 
 ==== transform-rotate-ypr<transform-rotate-ypr>
 fn:transform-rotate-ypr( \
-  #h(1em)a type:angle, \
-  #h(1em)b type:angle, \
-  #h(1em)c type:angle)
+  •a type:angle, \
+  •b type:angle, \
+  •c type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ rotation matrix - yaw-pitch-roll
 
 ==== transform-rotate-xyz<transform-rotate-xyz>
 fn:transform-rotate-xyz( \
-  #h(1em)x type:angle, \
-  #h(1em)y type:angle, \
-  #h(1em)z type:angle)
+  •x type:angle, \
+  •y type:angle, \
+  •z type:angle)
   #sym.arrow.r type:matrix
 Returns a $4 times 4$ rotation matrix - euler angles
  Calculates the product of the three rotation matrices
@@ -3627,9 +3664,9 @@ Returns a $4 times 4$ rotation matrix - euler angles
 
 ==== resolve<resolve>
 fn:resolve( \
-  #h(1em)ctx type:context, \
-  #h(1em)..coordinates type:coordinate, \ 
-  #h(1em)update: type:bool)
+  •ctx type:context, \
+  •..coordinates type:coordinate, \ 
+  •update: type:bool)
   #sym.arrow.r type:array
 Resolve a list of coordinates to absolute vectors. Returns an array of the new type:context 
 then the resolved coordinate vectors.
@@ -3638,8 +3675,8 @@ then the resolved coordinate vectors.
  get-ctx(ctx => {
    // Get the vector of coordinate "l.start" and "l.end"
    let (ctx, a, b) = cetz.coordinate.resolve(ctx, "l.start", "l.end")
-   content("l.start", [#a], frame: "rect", stroke: none, fill: white)
-   content("l.end",   [#b], frame: "rect", stroke: none, fill: white)
+   content("l.start", angle: -45deg, [#a], frame: "rect", stroke: none, fill: white)
+   content("l.end",   angle: -45deg, [#b], frame: "rect", stroke: none, fill: white)
  })
  ```
 
@@ -3647,10 +3684,10 @@ then the resolved coordinate vectors.
 
 ==== resolve<resolve>
 fn:resolve( \
-  #h(1em)dict type:style, \
-  #h(1em)root: type:none type:str type:array, \ 
-  #h(1em)merge: type:style, \
-  #h(1em)base: type:none type:style)
+  •dict type:style, \
+  •root: type:none type:str type:array, \ 
+  •merge: type:style, \
+  •base: type:none type:style)
   #sym.arrow.r type:style
 You can use this to combine the style in `ctx`, the style given by a user for a single element and an 
 element's default style.
@@ -3676,25 +3713,23 @@ updated. (dict + dict = merged dict, value + dict = dict, dict + value = value)
 will be merged onto that key of `dict`.
  Each level of `dict` is then processed with these steps. If `root` is given the level with that key will 
 be the first, otherwise the whole of `dict` is processed.
- + Values on the corresponding level of `merge` are inserted into the level if the key does not exist 
-on the level or if they are not both dictionaries. If they are both dictionaries their values will be 
-inserted in the same stage at a lower level.
- + If an entry is `auto` or a dictionary, the tree is travelled back up until an entry with the same key 
-is found. If the current entry is `auto` the value of the ancestor's entry is copied. Or if the current 
-entry and ancestor entry is a dictionary, they are merged with the current entry overwriting any 
-values in it's ancestors.
- + Each entry that is a dictionary is then resolved from step 1.
+
++ Values on the corresponding level of `merge` are inserted into the level if the key does not exist on the level or if they are not both dictionaries. If they are both dictionaries their values will be inserted in the same stage at a lower level.
+
++ If an entry is `auto` or a dictionary, the tree is travelled back up until an entry with the same key is found. If the current entry is `auto` the value of the ancestor's entry is copied. Or if the current entry and ancestor entry is a dictionary, they are merged with the current entry overwriting any values in it's ancestors.
+
++ Each entry that is a dictionary is then resolved from step 1.
  ```example-vertical
  get-ctx(ctx => {
    // Get the current "mark" style
-   content((0,0), [#cetz.styles.resolve(ctx.style, root: "mark")])
+   content((0,0), [#cetz.styles.resolve(ctx.style, root: "circle")])
  })
  ```
 
 ==== merge<merge>
 fn:merge( \
-  #h(1em)bottom , \
-  #h(1em)top )
+  •bottom , \
+  •top )
 Merge two style dictionaries by using cetz' style
  folding logic.
  - bottom (dictionary) Base style dictionary.
@@ -3704,9 +3739,9 @@ Merge two style dictionaries by using cetz' style
 
 ==== element<element>
 fn:element( \
-  #h(1em)ctx type:ctx, \
-  #h(1em)element-func type:function, \ 
-  #h(1em)compute-bounds: type:bool)
+  •ctx type:ctx, \
+  •element-func type:function, \ 
+  •compute-bounds: type:bool)
   #sym.arrow.r type:dictionary
 Processes an element's function to get its drawables and bounds. Returns a {{dictionary}} with the 
 key-values: `ctx` The modified context object, `bounds` The {{aabb}} of the element's drawables, 
@@ -3714,9 +3749,9 @@ key-values: `ctx` The modified context object, `bounds` The {{aabb}} of the elem
 
 ==== many<many>
 fn:many( \
-  #h(1em)ctx type:ctx, \
-  #h(1em)body type:array, \
-  #h(1em)compute-bounds: type:bool)
+  •ctx type:ctx, \
+  •body type:array, \
+  •compute-bounds: type:bool)
   #sym.arrow.r type:dictionary
 Runs the `element` function for a list of element functions and aggregates the results.
 
@@ -3724,81 +3759,81 @@ Runs the `element` function for a list of element functions and aggregates the r
 
 ==== apply-transform<apply-transform>
 fn:apply-transform( \
-  #h(1em)transform type:matrix, \
-  #h(1em)drawables type:drawable) 
+  •transform type:matrix, \
+  •drawables type:drawable) 
   #sym.arrow.r type:drawable
 Applies a transform to drawables. If a single drawable is given it will be returned in a single element 
 type:array.
 
 ==== apply-tags<apply-tags>
 fn:apply-tags( \
-  #h(1em)drawables type:drawable type:array, \
-  #h(1em)..tags type:str) 
+  •drawables type:drawable type:array, \
+  •..tags type:str) 
   #sym.arrow.r type:drawable or type:array
 Adds `tags` to one or more drawables.
 
 ==== filter-tagged<filter-tagged>
 fn:filter-tagged( \
-  #h(1em)drawables type:drawable type:array, \
-  #h(1em)..tags type:str) 
+  •drawables type:drawable type:array, \
+  •..tags type:str) 
   #sym.arrow.r type:drawable or type:array
 Filter out all drawables that have one of the given tags assigned.
 
 ==== path<path>
 fn:path( \
-  #h(1em)fill: type:color type:none, \
-  #h(1em)stroke: type:stroke, \ 
-  #h(1em)fill-rule: type:str, \
-  #h(1em)tags: , \
-  #h(1em)path )
+  •fill: type:color type:none, \
+  •stroke: type:stroke, \ 
+  •fill-rule: type:str, \
+  •tags: , \
+  •path )
   #sym.arrow.r type:drawable
 Creates a path drawable from path segements.
 
 ==== line-strip<line-strip>
 fn:line-strip( \
-  #h(1em)points type:array, \
-  #h(1em)close: type:bool, \
-  #h(1em)fill: type:none type:fill, \
-  #h(1em)stroke: type:none type:stroke, \
-  #h(1em)fill-rule: type:str, \
-  #h(1em)tags: )
+  •points type:array, \
+  •close: type:bool, \
+  •fill: type:none type:fill, \
+  •stroke: type:none type:stroke, \
+  •fill-rule: type:str, \
+  •tags: )
   #sym.arrow.r type:drawable
 Construct a line-strip from a list of points
 
 ==== content<content>
 fn:content( \
-  #h(1em)pos type:vector, \
-  #h(1em)width type:float, \
-  #h(1em)height type:float, \
-  #h(1em)border type:segment, \
-  #h(1em)body type:content)
+  •pos type:vector, \
+  •width type:float, \
+  •height type:float, \
+  •border type:segment, \
+  •body type:content)
   #sym.arrow.r type:drawable
 Creates a content drawable.
 
 ==== ellipse<ellipse>
 fn:ellipse( \
-  #h(1em)x type:float, \
-  #h(1em)y type:float, \
-  #h(1em)z type:float, \ 
-  #h(1em)rx type:float, \
-  #h(1em)ry type:float, \
-  #h(1em)fill: type:color type:none, \ 
-  #h(1em)stroke: type:stroke)
+  •x type:float, \
+  •y type:float, \
+  •z type:float, \ 
+  •rx type:float, \
+  •ry type:float, \
+  •fill: type:color type:none, \ 
+  •stroke: type:stroke)
   #sym.arrow.r type:drawable
 Creates a path drawable in the shape of an ellipse.
 
 ==== arc<arc>
 fn:arc( \
-  #h(1em)x type:float, \
-  #h(1em)y type:float, \
-  #h(1em)z type:float, \ 
-  #h(1em)start type:angle, \
-  #h(1em)stop type:angle, \
-  #h(1em)rx type:float, \ 
-  #h(1em)ry type:float, \
-  #h(1em)mode: type:str, \
-  #h(1em)fill: type:color type:none, \ 
-  #h(1em)stroke: type:stroke)
+  •x type:float, \
+  •y type:float, \
+  •z type:float, \ 
+  •start type:angle, \
+  •stop type:angle, \
+  •rx type:float, \ 
+  •ry type:float, \
+  •mode: type:str, \
+  •fill: type:color type:none, \ 
+  •stroke: type:stroke)
   #sym.arrow.r type:drawable
 Creates a path drawable in the shape of an arc.
 
@@ -3806,32 +3841,32 @@ Creates a path drawable in the shape of an arc.
 
 ==== shape-border<shape-border>
 fn:shape-border( \
-  #h(1em)center type:vector, \
-  #h(1em)x-dist type:number, \
-  #h(1em)y
+  •center type:vector, \
+  •x-dist type:number, \
+  •y
 dist type:number, \
-  #h(1em)drawables type:drawables, \
-  #h(1em)angle type:angle) 
+  •drawables type:drawables, \
+  •angle type:angle) 
   #sym.arrow.r type:none or type:vector
 Calculates a border anchor at the given angle by testing for an intersection between a line and the 
 given drawables. Returns `none` if no intersection is found for better error reporting.
 
 ==== setup<setup>
 fn:setup( \
-  #h(1em)callback type:function type:auto, \
-  #h(1em)anchor-names type:array, \ 
-  #h(1em)default: type:str type:none, \
-  #h(1em)transform: type:matrix type:none, \ 
-  #h(1em)name: type:str type:none, \
-  #h(1em)offset-anchor: type:str type:none, \ 
-  #h(1em)border-anchors: type:bool, \
-  #h(1em)path-anchors: type:bool, \
-  #h(1em)radii: type:none type:array, \
-  #h(1em)path: type:none type:drawable, \
-  #h(1em)nested anchors: , \
-  #h(1em)path-anchor-callback: type:none type:function, \
-  #h(1em)border-anchor-callback: type:none type:function, \
-  #h(1em)/* (center, anchor) -> vector */ )
+  •callback type:function type:auto, \
+  •anchor-names type:array, \ 
+  •default: type:str type:none, \
+  •transform: type:matrix type:none, \ 
+  •name: type:str type:none, \
+  •offset-anchor: type:str type:none, \ 
+  •border-anchors: type:bool, \
+  •path-anchors: type:bool, \
+  •radii: type:none type:array, \
+  •path: type:none type:drawable, \
+  •nested anchors: , \
+  •path-anchor-callback: type:none type:function, \
+  •border-anchor-callback: type:none type:function, \
+  •/* (center, anchor) -> vector */ )
   #sym.arrow.r type:array
 Setup an anchor calculation and handling function for an element. Unifies anchor error checking 
 and calculation of the offset transform.
@@ -3846,36 +3881,36 @@ empty array can be passed to get the list of valid anchors.
 
 ==== check-mark<check-mark>
 fn:check-mark( \
-  #h(1em)style type:style)
+  •style type:style)
   #sym.arrow.r type:bool
 Checks if a mark should be drawn according to the current style.
 
 ==== process-style<process-style>
 fn:process-style( \
-  #h(1em)ctx type:context, \
-  #h(1em)style type:style, \
-  #h(1em)root type:str, \
-  #h(1em)path-length type:float)
+  •ctx type:context, \
+  •style type:style, \
+  •root type:str, \
+  •path-length type:float)
 Processes the mark styling.
  TODO: remember what is actually going on here.
 
 ==== place-mark-on-path<place-mark-on-path>
 fn:place-mark-on-path( \
-  #h(1em)ctx type:context, \
-  #h(1em)styles type:style, \ 
-  #h(1em)segments type:drawable, \
-  #h(1em)is-end: type:bool)
+  •ctx type:context, \
+  •styles type:style, \ 
+  •segments type:drawable, \
+  •is-end: type:bool)
   #sym.arrow.r type:dictionary
 Places a mark on the given path. Returns a {{dictionary}} with the following keys:
  --
 
 ==== place-marks-along-path<place-marks-along-path>
 fn:place-marks-along-path( \
-  #h(1em)ctx type:context, \
-  #h(1em)style type:style, \ 
-  #h(1em)transform type:matrix, \
-  #h(1em)path type:drawable, \
-  #h(1em)add-path: type:bool)
+  •ctx type:context, \
+  •style type:style, \ 
+  •transform type:matrix, \
+  •path type:drawable, \
+  •add-path: type:bool)
   #sym.arrow.r type:array
 Places marks along a path. Returns them as an {{array}} of {{drawable}}.
 
@@ -3883,94 +3918,93 @@ Places marks along a path. Returns them as an {{array}} of {{drawable}}.
 
 ==== quadratic-point<quadratic-point>
 fn:quadratic-point( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector, \
-  #h(1em)c type:vector, \
-  #h(1em)t type:float)
+  •a type:vector, \
+  •b type:vector, \
+  •c type:vector, \
+  •t type:float)
   #sym.arrow.r type:vector
 Get the point on quadratic bezier at position `t`.
 
 ==== quadratic-derivative<quadratic-derivative>
 fn:quadratic-derivative( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector, \
-  #h(1em)c type:vector, \
-  #h(1em)t type:float)
+  •a type:vector, \
+  •b type:vector, \
+  •c type:vector, \
+  •t type:float)
   #sym.arrow.r type:vector
 Get the derivative (dx/dt) of a quadratic bezier at position `t`.
 
 ==== cubic-point<cubic-point>
 fn:cubic-point( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)t type:float)
+  •a type:vector, \
+  •b type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •t type:float)
   #sym.arrow.r type:vector
 Get the point on a cubic bezier curve at position `t`.
 
 ==== cubic-derivative<cubic-derivative>
 fn:cubic-derivative( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)t type:float)
+  •a type:vector, \
+  •b type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •t type:float)
   #sym.arrow.r type:vector
 Get the derivative (dx/dt) of a cubic bezier at position `t`.
 
 ==== to-abc<to-abc>
 fn:to-abc( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)B type:vector, \ 
-  #h(1em)t type:float, \
-  #h(1em)deg: type:int)
+  •s type:vector, \
+  •e type:vector, \
+  •B type:vector, \ 
+  •t type:float, \
+  •deg: type:int)
   #sym.arrow.r type:array
 Get a bezier curve's ABC coordinates. Returns them as a respective type:array of 
 type:vectors.
  ```
-        /A\  <-- Control point of quadratic bezier
-       / | \
+        /A\  <-- Control point of 
+       / | \     quadratic bezier
       /  |  \
      /_.-B-._\  <-- Point on curve
-    ,
-'   |   ',
-   /     |     \
-  s------C------e  <-- Point on line between s and e
+    ,'   |   ',
+   /     |     \       Point on line 
+  s------C------e  <-- between s and e
  ```
 
 ==== quadratic-through-3points<quadratic-through-3points>
 fn:quadratic-through-3points( \
-  #h(1em)s type:vector, \
-  #h(1em)B type:vector, \
-  #h(1em)e type:vector)
+  •s type:vector, \
+  •B type:vector, \
+  •e type:vector)
   #sym.arrow.r type:bezier
 Compute the control points for a quadratic bezier through 3 points.
 
 ==== quadratic-to-cubic<quadratic-to-cubic>
 fn:quadratic-to-cubic( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c type:vector)
+  •s type:vector, \
+  •e type:vector, \
+  •c type:vector)
   #sym.arrow.r type:bezier
 Convert a quadratic bezier to a cubic bezier.
 
 ==== cubic-through-3points<cubic-through-3points>
 fn:cubic-through-3points( \
-  #h(1em)s type:vector, \
-  #h(1em)B type:vector, \
-  #h(1em)e type:vector)
+  •s type:vector, \
+  •B type:vector, \
+  •e type:vector)
   #sym.arrow.r type:bezier
 Compute the control points for a cubic bezier through 3 points.
 
 ==== split<split>
 fn:split( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \ 
-  #h(1em)c2 type:vector, \
-  #h(1em)t type:float)
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \ 
+  •c2 type:vector, \
+  •t type:float)
   #sym.arrow.r type:array
 Split a cubic bezier into two cubic beziers at the point `t`. Returns an type:array of two 
 type:bezier. The first holds the original curve start `s`, and the second holds the original 
@@ -3978,45 +4012,45 @@ curve end `e`.
 
 ==== cubic-arclen<cubic-arclen>
 fn:cubic-arclen( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)samples: )
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •samples: )
   #sym.arrow.r type:float
 Get the approximate cubic curve length
 
 ==== cubic-shorten-linear<cubic-shorten-linear>
 fn:cubic-shorten-linear( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)d type:float)
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •d type:float)
   #sym.arrow.r type:bezier
 Shorten the curve by offsetting s and c1 or e and c2 by distance d. If d is positive the curve gets 
 shortened by moving s and c1 closer to e, if d is negative, e and c2 get moved closer to s.
 
 ==== cubic-t-for-distance<cubic-t-for-distance>
 fn:cubic-t-for-distance( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)d type:float, \
-  #h(1em)samples: ) 
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •d type:float, \
+  •samples: ) 
   #sym.arrow.r type:float
 Approximate bezier interval `t` for a given distance `d`. If `d` is positive, the functions starts from 
 the curve's start `s`, if `d` is negative, it starts form the curve's end `e`.
 
 ==== cubic-shorten<cubic-shorten>
 fn:cubic-shorten( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)d type:float, \
-  #h(1em)samples: type:int)
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •d type:float, \
+  •samples: type:int)
   #sym.arrow.r type:bezier
 Shorten curve by distance `d`. This keeps the curvature of the curve by finding new values along the 
 original curve. If `d` is positive the curve gets shortened by moving `s` closer to `e`, if `d` is 
@@ -4025,10 +4059,10 @@ curve's curvature the same (the control points get recalculated).
 
 ==== cubic-extrema<cubic-extrema>
 fn:cubic-extrema( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector)
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector)
   #sym.arrow.r type:array
 Find cubic curve extrema by calculating the roots of the curve's first derivative. Returns an 
 type:array of type:vector ordered by distance along the curve from the start to 
@@ -4036,31 +4070,31 @@ its end.
 
 ==== cubic-aabb<cubic-aabb>
 fn:cubic-aabb( \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector)
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector)
   #sym.arrow.r type:array
 Returns axis aligned bounding box coordinates `(bottom-left, top-right)` for a cubic bezier curve.
 
 ==== catmull-to-cubic<catmull-to-cubic>
 fn:catmull-to-cubic( \
-  #h(1em)points type:array, \
-  #h(1em)k type:float, \
-  #h(1em)close: type:bool)
+  •points type:array, \
+  •k type:float, \
+  •close: type:bool)
   #sym.arrow.r type:array
 Returns an array of cubic type:bezier for a catmull curve through an array of points.
 
 ==== line-cubic-intersections<line-cubic-intersections>
 fn:line-cubic-intersections( \
-  #h(1em)la type:vector, \
-  #h(1em)lb type:vector, \ 
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector, \
-  #h(1em)ray: type:bool, \
-  #h(1em)eps: )
+  •la type:vector, \
+  •lb type:vector, \ 
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector, \
+  •ray: type:bool, \
+  •eps: )
   #sym.arrow.r type:array
 Calculate the intersection points between a 2D cubic-bezier and a straight line. Returns an array of 
 type:vector
@@ -4069,34 +4103,34 @@ type:vector
 
 ==== aabb<aabb>
 fn:aabb( \
-  #h(1em)pts type:array, \
-  #h(1em)init: type:aabb)
+  •pts type:array, \
+  •init: type:aabb)
   #sym.arrow.r type:aabb
 Compute an axis aligned bounding box (aabb) for a list of type:vectors.
 
 ==== mid<mid>
 fn:mid( \
-  #h(1em)bounds type:aabb)
+  •bounds type:aabb)
   #sym.arrow.r type:vector
 Get the mid-point of an AABB as vector.
 
 ==== corner-points<corner-points>
 fn:corner-points( \
-  #h(1em)bounds type:aabb, \
-  #h(1em)front: )
+  •bounds type:aabb, \
+  •front: )
   #sym.arrow.r type:array
 Get four corner points of the AABB as vectors.
 
 ==== size<size>
 fn:size( \
-  #h(1em)bounds type:aabb)
+  •bounds type:aabb)
   #sym.arrow.r type:vector
 Get the size of an aabb as vector. This is a vector from the aabb's low to high.
 
 ==== padded<padded>
 fn:padded( \
-  #h(1em)bounds type:aabb, \
-  #h(1em)padding type:none type:dictionary) 
+  •bounds type:aabb, \
+  •padding type:none type:dictionary) 
   #sym.arrow.r type:aabb
 Pad AABB with padding from dictionary with keys top, left, right and bottom.
 
@@ -4104,32 +4138,32 @@ Pad AABB with padding from dictionary with keys top, left, right and bottom.
 
 ==== hobby-to-cubic-open<hobby-to-cubic-open>
 fn:hobby-to-cubic-open( \
-  #h(1em)points type:array, \
-  #h(1em)ta: type:auto type:array, \ 
-  #h(1em)tb: type:auto type:array, \
-  #h(1em)rho: type:auto type:function, \ 
-  #h(1em)omega: type:auto type:array)
+  •points type:array, \
+  •ta: type:auto type:array, \ 
+  •tb: type:auto type:array, \
+  •rho: type:auto type:function, \ 
+  •omega: type:auto type:array)
   #sym.arrow.r type:array
 Calculates a bezier spline for an open Hobby curve through a list of points. Returns an {{array}} of 
 {{bezier}}s
 
 ==== hobby-to-cubic-closed<hobby-to-cubic-closed>
 fn:hobby-to-cubic-closed( \
-  #h(1em)points type:array, \
-  #h(1em)ta: type:auto type:array, \
-  #h(1em)tb: type:auto type:array, \
-  #h(1em)rho: type:auto type:array)
+  •points type:array, \
+  •ta: type:auto type:array, \
+  •tb: type:auto type:array, \
+  •rho: type:auto type:array)
   #sym.arrow.r type:array
 Calculates a bezier spline for a closed Hobby curve through a list of points. Returns an {{array}} of {{bezier}}s.
 
 ==== hobby-to-cubic<hobby-to-cubic>
 fn:hobby-to-cubic( \
-  #h(1em)points type:array, \
-  #h(1em)ta: type:auto type:array, \ 
-  #h(1em)tb: type:auto type:array, \
-  #h(1em)rho: type:auto type:array, \
-  #h(1em)omega: type:auto type:array, \
-  #h(1em)close: type:bool)
+  •points type:array, \
+  •ta: type:auto type:array, \ 
+  •tb: type:auto type:array, \
+  •rho: type:auto type:array, \
+  •omega: type:auto type:array, \
+  •close: type:bool)
   #sym.arrow.r type:array
 Calculates a bezier spline for a Hobby curve through a list of points. Returns an {{array}} of {{bezier}}s.
 
@@ -4137,41 +4171,41 @@ Calculates a bezier spline for a Hobby curve through a list of points. Returns a
 
 ==== line-line<line-line>
 fn:line-line( \
-  #h(1em)p1 type:vector, \
-  #h(1em)p2 type:vector, \
-  #h(1em)p3 type:vector, \
-  #h(1em)p4 type:vector, \
-  #h(1em)ray: type:bool, \
-  #h(1em)eps: type:float) 
+  •p1 type:vector, \
+  •p2 type:vector, \
+  •p3 type:vector, \
+  •p4 type:vector, \
+  •ray: type:bool, \
+  •eps: type:float) 
   #sym.arrow.r type:vector or type:none
 Checks for a line-line intersection between the given points and returns
  its position, otherwise `none`.
 
 ==== line-cubic<line-cubic>
 fn:line-cubic( \
-  #h(1em)la type:vector, \
-  #h(1em)lb type:vector, \
-  #h(1em)s type:vector, \
-  #h(1em)e type:vector, \
-  #h(1em)c1 type:vector, \
-  #h(1em)c2 type:vector) 
+  •la type:vector, \
+  •lb type:vector, \
+  •s type:vector, \
+  •e type:vector, \
+  •c1 type:vector, \
+  •c2 type:vector) 
   #sym.arrow.r type:array
 Finds the intersections of a line and cubic bezier.
 
 ==== line-path<line-path>
 fn:line-path( \
-  #h(1em)la type:vector, \
-  #h(1em)lb type:vector, \
-  #h(1em)path type:drawable)
+  •la type:vector, \
+  •lb type:vector, \
+  •path type:drawable)
   #sym.arrow.r type:array
 Finds the intersections of a line and path in 2D. The path should be given as a {{drawable}} of type 
 `path`.
 
 ==== path-path<path-path>
 fn:path-path( \
-  #h(1em)a type:path, \
-  #h(1em)b type:path, \
-  #h(1em)samples: type:int) 
+  •a type:path, \
+  •b type:path, \
+  •samples: type:int) 
   #sym.arrow.r type:array
 Finds the intersections between two path {{drawable}}s in 2D.
 
@@ -4179,47 +4213,47 @@ Finds the intersections between two path {{drawable}}s in 2D.
 
 ==== make-subpath<make-subpath>
 fn:make-subpath( \
-  #h(1em)origin type:vector, \
-  #h(1em)segments type:array, \ 
-  #h(1em)closed: type:bool)
+  •origin type:vector, \
+  •segments type:array, \ 
+  •closed: type:bool)
   #sym.arrow.r type:subpath
 Create a new subpath. A path is an array of subpaths.
 
 ==== first-subpath-closed<first-subpath-closed>
 fn:first-subpath-closed( \
-  #h(1em)path )
+  •path )
   #sym.arrow.r type:boolean
 Get if the first subpath is closed
 
 ==== first-subpath-start<first-subpath-start>
 fn:first-subpath-start( \
-  #h(1em)path )
+  •path )
   #sym.arrow.r type:vector
 Get the start position of the first path
 
 ==== subpath-start<subpath-start>
 fn:subpath-start( \
-  #h(1em)subpath )
+  •subpath )
   #sym.arrow.r type:vector
 Get the start point of a subpath
 
 ==== subpath-end<subpath-end>
 fn:subpath-end( \
-  #h(1em)subpath , \
-  #h(1em)ignore-close-flag: )
+  •subpath , \
+  •ignore-close-flag: )
   #sym.arrow.r type:vector
 Get the end point of a subpath
 
 ==== last-subpath-end<last-subpath-end>
 fn:last-subpath-end( \
-  #h(1em)path )
+  •path )
   #sym.arrow.r type:vector
 Get the end position of the last path
 
 ==== same-z-plane<same-z-plane>
 fn:same-z-plane( \
-  #h(1em)path type:path, \
-  #h(1em)eps: type:float)
+  •path type:path, \
+  •eps: type:float)
   #sym.arrow.r type:array
 Tests whether every vertex in `path` lies on the same z-plane, returning
  `(z, same-z)` where `z` is the z-coordinate of the first vertex and `same-z` is
@@ -4227,49 +4261,58 @@ Tests whether every vertex in `path` lies on the same z-plane, returning
 
 ==== bounds<bounds>
 fn:bounds( \
-  #h(1em)path type:array, \
-  #h(1em)transform: type:none type:matrix) 
+  •path type:array, \
+  •transform: type:none type:matrix) 
   #sym.arrow.r type:array
 Calculates the bounding points for a list of path segments
 
 ==== segment-lengths<segment-lengths>
 fn:segment-lengths( \
-  #h(1em)path type:path, \
-  #h(1em)samples: type:auto type:int) 
+  •path type:path, \
+  •samples: type:auto type:int) 
   #sym.arrow.r type:array
 Returns an array of arrays with the lengths of all path segments.
  One sub-array for each subpath and its segments.
 
 ==== length<length>
 fn:length( \
-  #h(1em)segments type:path, \
-  #h(1em)samples: type:auto type:int) 
+  •segments type:path, \
+  •samples: type:auto type:int) 
   #sym.arrow.r type:float
 Returns the sum of all segment lengths of a path.
 
 ==== point-at<point-at>
 fn:point-at( \
-  #h(1em)path type:path, \
-  #h(1em)distance type:ratio type:number, \ 
-  #h(1em)reverse: type:bool, \
-  #h(1em)samples: , \
-  #h(1em)ignore-subpaths: type:bool) 
+  •path type:path, \
+  •distance type:ratio type:number, \ 
+  •reverse: type:bool, \
+  •samples: , \
+  •ignore-subpaths: type:bool) 
   #sym.arrow.r type:none or type:dictionary
 Get information about a point at a given distance on a path.
 
+The type:dictionary returned with the following keys:
+   - *point* (type:vector) The point on the path
+   - *previous-point* (type:vector) Point previous to point
+   - *direction* (type:vector) Normalized direction vector
+   - *subpath-index* (type:int) Index of the subpath
+   - *segment-index* (type:int) Index of the segment
+
+None is returned, if the path is empty/of length zero.
+
 ==== shorten-to<shorten-to>
 fn:shorten-to( \
-  #h(1em)path type:Path, \
-  #h(1em)distance type:number type:ratio type:array, \
-  #h(1em)reverse: type:boolean, \
-  #h(1em)mode: type:'CURVED' type:'LINEAR', \
-  #h(1em)samples: type:auto type:int, \
-  #h(1em)snap-to: type:none type:array)
+  •path type:Path, \
+  •distance type:number type:ratio type:array, \
+  •reverse: type:boolean, \
+  •mode: type:'CURVED' type:'LINEAR', \
+  •samples: type:auto type:int, \
+  •snap-to: type:none type:array)
 Shorten a path on one or both sides
 
 ==== normalize<normalize>
 fn:normalize( \
-  #h(1em)path type:path)
+  •path type:path)
   #sym.arrow.r type:path
 Normalize a path:
    - Add missing closing segments
@@ -4283,16 +4326,16 @@ Constant to be used as float rounding error
 
 ==== float-eq<float-eq>
 fn:float-eq( \
-  #h(1em)a type:float, \
-  #h(1em)b type:float, \
-  #h(1em)epsilon: type:float) 
+  •a type:float, \
+  •b type:float, \
+  •epsilon: type:float) 
   #sym.arrow.r type:bool
 Compare two floating point numbers
 
 ==== apply-transform<apply-transform>
 fn:apply-transform( \
-  #h(1em)transform type:matrix type:function, \
-  #h(1em)..vecs type:vector)
+  •transform type:matrix type:function, \
+  •..vecs type:vector)
   #sym.arrow.r type:vector or type:array
 Multiplies vectors by a transformation matrix. If multiple vectors are given they are returned as an 
 array, if only one vector is given only one will be returned, if a dictionary is given they will be 
@@ -4300,37 +4343,37 @@ returned in the dictionary with the same keys.
 
 ==== revert-transform<revert-transform>
 fn:revert-transform( \
-  #h(1em)transform type:matrix, \
-  #h(1em)..vecs )
+  •transform type:matrix, \
+  •..vecs )
   #sym.arrow.r type:vector
 Reverts the transform of the given vector
 
 ==== line-normal<line-normal>
 fn:line-normal( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector)
+  •a type:vector, \
+  •b type:vector)
   #sym.arrow.r type:vector
 Get orthogonal vector to line
 
 ==== calculate-circle-center-3pt<calculate-circle-center-3pt>
 fn:calculate-circle-center-3pt( \
-  #h(1em)a type:vector, \
-  #h(1em)b type:vector, \ 
-  #h(1em)c type:vector)
+  •a type:vector, \
+  •b type:vector, \ 
+  •c type:vector)
   #sym.arrow.r type:vector
 Calculates the center of a circle from 3 points. The z coordinate is taken from point a.
 
 ==== resolve-number<resolve-number>
 fn:resolve-number( \
-  #h(1em)ctx type:context, \
-  #h(1em)num type:number)
+  •ctx type:context, \
+  •num type:number)
   #sym.arrow.r type:float
 Converts a length to "canvas units"
 
 ==== map-dict<map-dict>
 fn:map-dict( \
-  #h(1em)d , \
-  #h(1em)fn )
+  •d , \
+  •fn )
   #sym.arrow.r type:dictionary
 Call function `fn` for each key-value pair of `d`
  and return the transformed dictionary.
@@ -4339,27 +4382,27 @@ Call function `fn` for each key-value pair of `d`
 
 ==== resolve-radius<resolve-radius>
 fn:resolve-radius( \
-  #h(1em)radius type:number type:array)
+  •radius type:number type:array)
   #sym.arrow.r type:array
 Ensures that a radius has an `x` and `y` component.
 
 ==== min<min>
 fn:min( \
-  #h(1em)..a )
+  •..a )
   #sym.arrow.r type:float
 Finds the minimum of a set of values while ignoring `none` values.
 
 ==== max<max>
 fn:max( \
-  #h(1em)..a type:float type:none)
+  •..a type:float type:none)
   #sym.arrow.r type:float
 Finds the maximum of a set of values while ignoring `none` values.
 
 ==== merge-dictionary<merge-dictionary>
 fn:merge-dictionary( \
-  #h(1em)a type:dictionary, \
-  #h(1em)b type:dictionary, \ 
-  #h(1em)overwrite: type:bool)
+  •a type:dictionary, \
+  •b type:dictionary, \ 
+  •overwrite: type:bool)
   #sym.arrow.r type:dictionary
 Merges dictionary `b` onto dictionary `a`. If a key does not exist in `a` but does in `b`, it is inserted 
 into `a` with `b`'s value. If a key does exist in `a` and `b`, the value in `b` is only inserted into `a` if 
@@ -4368,46 +4411,46 @@ the `overwrite` argument is `true`. If a key does exist both in `a` and `b` and 
 
 ==== measure<measure>
 fn:measure( \
-  #h(1em)ctx type:context, \
-  #h(1em)cnt type:content)
+  •ctx type:context, \
+  •cnt type:content)
   #sym.arrow.r type:vector
 Measures the size of some {{content}} in canvas coordinates.
 
 ==== as-padding-dict<as-padding-dict>
 fn:as-padding-dict( \
-  #h(1em)padding type:none type:number type:array type:dictionary) 
+  •padding type:none type:number type:array type:dictionary) 
   #sym.arrow.r type:dictionary
 Get a padding/margin dictionary with keys `(top, left, bottom, right)` from a padding value.
  Type of `padding`:
  / `none`: All sides padded by 0
  / `number`: All sides are padded by the same value
  / `array`: CSS like padding: `(y, x)`, `(top, x, bottom)` or `(top, right, bottom, left)`
- / `dictionary`: Converts a Typst padding dictionary (top, left, bottom, right, x, y, rest) to a dictionary 
-containing top, left, bottom and right.
+ / `dictionary`: Converts a Typst padding dictionary (top, left, bottom, right, x, y, rest) to a dictionary containing top, left, bottom and right.
 
 ==== as-corner-radius-dict<as-corner-radius-dict>
 fn:as-corner-radius-dict( \
-  #h(1em)ctx type:context, \
-  #h(1em)radii type:none type:number type:dictionary, \
-  #h(1em)size type:none type:array)
+  •ctx type:context, \
+  •radii type:none type:number type:dictionary, \
+  •size type:none type:array)
   #sym.arrow.r type:dictionary
-Creates a corner-radius dictionary with keys `north-east`, `north-west`, `south-east` and `south
-west` with values of a two element {{array}} of the radius in the `x` and `y` direction. Returns none 
-if all radii are zero or none.
+Creates a corner-radius dictionary with keys `north-east`, `north-west`, `south-east` and `south-west` with values of a two element {{array}} of the radius in the `x` and `y` direction. Returns none if all radii are zero or none.
+
+The radius specification (radii). A {{number}} will cause all corners to have the same radius. An {{array}} with two items will cause all corners to have the same rx and ry radius. A {{dictionary}} can be given where the key specifies the corner and the value specifies the radius. The value can be either {{number}} for a circle radius or {{array}} for an x and y radius. The keys `north`, `south`, `east` and `west` targets both corners in that cardinal direction e.g. `south` sets the south west and south east corners. The keys `north-east`, `north-west`, `south-east` and `south-west` targets the corresponding corner. The key `rest` targets all other corners that have not been target by other keys.
 
 ==== sort-points-by-distance<sort-points-by-distance>
 fn:sort-points-by-distance( \
-  #h(1em)base type:vector, \
-  #h(1em)pts type:array) 
+  •base type:vector, \
+  •pts type:array) 
   #sym.arrow.r type:array
 Sorts an array of vectors by distance to a common position.
+
 ==== resolve-stroke<resolve-stroke>
 fn:resolve-stroke( \
-  #h(1em)stroke Type:none Type:stroke)
+  •stroke Type:none Type:stroke)
   #sym.arrow.r Type:dictionary
-Resolves a stroke into a usable dictionary with all fields that are missing or auto set to their Typst 
-defaults.
+Resolves a stroke into a usable dictionary with all fields that are missing or auto set to their Typst defaults.
+
 ==== assert-body<assert-body>
 fn:assert-body( \
-  #h(1em)body )
+  •body )
 Asserts whether a "body" has the correct type.
