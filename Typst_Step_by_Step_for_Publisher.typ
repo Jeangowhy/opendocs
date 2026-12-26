@@ -6,7 +6,8 @@
 #import jeango-book: state-miss, state-pass, state-fail
 #let t = jeango-book // then use #t.tolive[some text]
 // #jeango-book // Top-level settings
-#let config = (title: [Typst Step by Step for Publisher], author: "Jeango")
+#let jeango = link("https://space.bilibili.com/202364884")[Jeango]
+#let config = (title: [Typst Step by Step for Publisher (#jeango)], author: "Jeango")
 #set page(..jeango-book.paging(title: config.title),)
 
 #show heading: jeango-book.heading-block
@@ -51,8 +52,9 @@
 == Getting Started <started>
 
 #let Tinymist = link("https://github.com/Myriad-Dreamin/tinymist")[Tinymist Typst]
+#let VSCode   = link("https://code.visualstudio.com/")[Visual Studio Code]
 
-现在打开电脑联网就可以免安装使用 Typst 在线版应用，支持多文件的文档工程，登录 web app 即可使用高级功能，或者通过 VSCode + #Tinymist 扩展开始排版你的出版物。
+现在打开电脑联网就可以免安装使用 Typst 在线版应用，支持多文件的文档工程，登录 web app 即可使用高级功能，建议使用 #VSCode + #Tinymist 扩展开始编写你的出版物。
 
 #import "@preview/tiaoma:0.3.0"
 #let let-go(url, body) = {
@@ -672,7 +674,7 @@ Typst 不是 LaTeX 的完全替代品，它是抛弃历史包袱开拓者，那�
 $ a^2 + b^2 = c^2 $           <eq_a>
 `, fontsize: (9pt, 9pt), size: (79%, 25%))
 
-Typst 中使用的同一个名词，它可以因为在文档中不同上下文的而指代不同的东西。就以“标签”一词为例，一个是关于标签位置信息（打标签和引用标签），另一个是关于标签内容或样式。以上公式这里打的标签是目的是用于来关联其所在位置，可以用 \@ 引用那些在尖括号中定义的标签，`@label` ➜ `<label>`，这样就会在引用位置插入一个超链接，用户点击链接就可以直接跳转到标签所在位置。“标签”的另一层意思是类似 HTML 中的标签元素概念，是文档中的一个结构，是元素统称之中的一种。可以使用 \#show 规则配合 label 函数来给打标签的内容设置样式。这种形式成为 show rule，也就是样式规则，这里的规则就 label，它也是选择器的一个种形式。在表达式上来看，这是两个等价的标签：`<a>` 和  `#label("a")`，前者是 Mark Mode 的形式，后者是 Code Mode 的形式。以下代码片段中通过 \#show label 设置文本样式，就是给打了标签的内容设置样式。
+Typst 中使用的同一个名词，它可以因为在文档中不同上下文的而指代不同的东西。就以“标签”一词为例，一个是关于标签位置信息（打标签和引用标签），另一个是关于标签内容或样式。以上公式这里打的标签是目的是用于来关联其所在位置，可以用 \@ 引用那些在尖括号中定义的标签，`@label` ➜ `<label>`，这样就会在引用位置插入一个超链接，用户点击链接就可以直接跳转到标签所在位置。“标签”的另一层意思是类似 HTML 中的标签元素概念，是文档中的一个结构，是元素统称之中的一种。可以使用 \#show 规则配合 label 函数来给打标签的内容设置样式。这种形式成为 show rule，也就是样式规则，这里的规则就 label，它也是选择器的一个种形式。在表达式上来看，这是两个等价的标签：`<a>` 和  `#label("a")`，前者是 Markup Mode 的形式，后者是 Code Mode 的形式。以下代码片段中通过 \#show label 设置文本样式，就是给打了标签的内容设置样式。
 
 #example(```
 #show        <a>: set text(blue)
@@ -777,9 +779,9 @@ Method call         x.flatten()        Comment                   #{/* block */, 
 + 设置页码编号 (Page Numbering)
 + 整个文档或局部设置页面分栏 (Columns)，使用 \#colbreak() 手动分栏调整。
 
-#pagebreak(weak: true)
+// #pagebreak(weak: true)
 
-#[#columns(2)[ ]]
+// #[#columns(2)[ ]]
 
 #{
   figure(
@@ -1335,7 +1337,7 @@ Typst 按照上下文对象（Context）来管理状态数据，可以用来获�
 })
 ```, fontsize: (10pt, 8pt), size: (60%, 30%))
 
-#BoxySVG 也是一款简约的 SVG 矢量图形制作工具，提供了基本 SVG 动画支持，它提供图形化操作的同时还提供直接修改 SVG 节点源文本数据来制图，随你喜欢用文本制图还是用图形界面操作。#BoxySVG 本身没有开源，作者提供两种选择："Free" plan 是免费使用的基础功能；"Plus" plan 提供更多高级特性。这可以是老派开源的 Inkscape 的替代方案，这也是一个非常强大且功能丰富的开源矢量图形编辑器，被广泛视为 Adobe Illustrator 的替代品，但是由于 Windows 系统优化始终不能够流畅运行，导致部分 Windows 用户无法喜欢它。BoxySVG 作者是波兰人 link("https://github.com/jarek-foksa")[Jarosław Foksa]，最初于 2013 年 3 月 15 日发布。Jarosław 运营着 Boxy SVG 博客，在其中宣布他向应用添加的新功能。这位开发者是 Chromium 的 Project Fugu 的坚定支持者，甚至在该应用的想法跟踪器上设置了 Fugu 标记。Project Fugu 旨在弥补 Web 功能的不足，让新类的应用可以在 Web 上运行。Boxy SVG 特色功能：Bolb 支持路径合并，可以将多个笔触绘制的路径合并到一个 path 对象中，自带橡皮擦模式 (Erase Tool)，可以精确计算笔记几何与笔迹相交的矢量座标并擦除重叠区域。基于现代浏览器，还提供了基本的压感笔支持。文本不能直接与质量图形进行集合运算，不过支持 Text 到路径的转换，需要在 Shape Panel -> Shape to Path 菜单操作。支持 SVG 动画（基于属性值的动画）：选择一个 SVG 节点，并通过 Animation 面板添加需要动画效果的属性。比如 Move along path 可以让 SVG 节点沿者动画路径运动 (`<animateMotion path="..." />`)，可以直接拖动路径、或者双击路径添加控制点来改变动画路径。或者设置颜色插值模型 (`<animate attributeName="color-interpolation" />`)，可以观察 linearRGB 与 sRGB 两种色彩模型的差别。
+#BoxySVG 也是一款简约的 SVG 矢量图形制作工具，提供了基本 SVG 动画支持，它提供图形化操作的同时还提供直接修改 SVG 节点源文本数据来制图，随你喜欢用文本制图还是用图形界面操作。#BoxySVG 本身没有开源，作者提供两种选择："Free" plan 是免费使用的基础功能；"Plus" plan 提供更多高级特性。这可以是老派开源的 Inkscape 的替代方案，这也是一个非常强大且功能丰富的开源矢量图形编辑器，被广泛视为 Adobe Illustrator 的替代品，但是由于 Windows 系统优化始终不能够流畅运行，导致部分 Windows 用户无法喜欢它。BoxySVG 作者是波兰人 #link("https://github.com/jarek-foksa")[Jarosław Foksa]，最初于 2013 年 3 月 15 日发布。Jarosław 运营着 Boxy SVG 博客，在其中宣布他向应用添加的新功能。这位开发者是 Chromium 的 Project Fugu 的坚定支持者，甚至在该应用的想法跟踪器上设置了 Fugu 标记。Project Fugu 旨在弥补 Web 功能的不足，让新类的应用可以在 Web 上运行。Boxy SVG 特色功能：Bolb 支持路径合并，可以将多个笔触绘制的路径合并到一个 path 对象中，自带橡皮擦模式 (Erase Tool)，可以精确计算笔记几何与笔迹相交的矢量座标并擦除重叠区域。基于现代浏览器，还提供了基本的压感笔支持。文本不能直接与质量图形进行集合运算，不过支持 Text 到路径的转换，需要在 Shape Panel -> Shape to Path 菜单操作。支持 SVG 动画（基于属性值的动画）：选择一个 SVG 节点，并通过 Animation 面板添加需要动画效果的属性。比如 Move along path 可以让 SVG 节点沿者动画路径运动 (`<animateMotion path="..." />`)，可以直接拖动路径、或者双击路径添加控制点来改变动画路径。或者设置颜色插值模型 (`<animate attributeName="color-interpolation" />`)，可以观察 linearRGB 与 sRGB 两种色彩模型的差别。
 
 SVG 中有多种座标系统，其中最常用的有图形边界盒 (objectBoundingBox) 和画布空间 (userSpaceOnUse)，可以通过修改以下 SVG 图形中的 `<rect>` 的 xy 座标来观察这两种的座标系统的最大差别：使用 userSpaceOnUse 座标系统的图案就会想钉在画布上一样。边界盒使用规范化 0.0 ~ 1.0 的值，适用于需要随元素大小完美等比缩放的场合。Boxy SVG 软件中则是默认使用用户空间模式 (gradientUnits="userSpaceOnUse") 计算渐变的坐标，这是使用绝对坐标（与图形所在的画布坐标系相同），只能通过 Elements 面板手动切换。在使用填充色时，比如径向渐变 `<radialGradient />`，SVG 本身默认的模式 (gradientUnits="objectBoundingBox") 按照各个图形自身边界框的规范化尺寸 (0.0 ~ 1.0) 计算渐变的坐标，这种模式下 Pettern 本身 width 和 height 属性也应该使用 0.0 ~ 1.0 规范化尺寸，大于 1.0 将等效于 clamp(1.0, N)。假设 Pattern 设置为 100% 长宽度 (width, height)，如果容纳 Pattern 的容器（图形）如果有足够空间容纳 100% 尺寸则会完整显示一个 Pattern 图案，如果空间不足，则会按差值进行裁剪。Pattern 中的座标系统默认使用 patternUnits="objectBoundingBox" 和 patternContentUnits="userSpaceOnUse" 分别控制 Pattern 自身以及其内部内容的几何属性。
 
@@ -1710,9 +1712,17 @@ Pillar Column specification 定义了对齐和尺寸双层属性：l (left), c (
 #let Outline  = link("https://typst.app/docs/reference/model/outline/")[Outline]
 #let Label = link("https://typst.app/docs/reference/foundations/label/")[Label]
 #let Cite = link("https://typst.app/docs/reference/model/cite/")[Cite]
+#let Bibliography = link("https://typst.app/docs/reference/model/bibliography/")[Bibliography]
 #let Reference = link("https://typst.app/docs/reference/model/ref/")[Reference]
 
-本章标题为“大纲旅人”，意为出版物的内容大纲、索引、参考文献、引用、脚注等等辅助的跳转技术，是排版中的一个重要的工作，如果组织的好，那么读者就可以像一个时间旅人一样，在有生机的内容连通中随意穿梭往返，在文字海洋中节省大量淘沙时间，直抵读者最核心的需要。
+本章标题为“大纲旅人”，意为出版物的内容大纲、索引、参考文献、引用、脚注等等辅助的内容跳转，是排版中的重要的工作，如果组织的好，那么读者就可以像一个时间旅人一样，在有生机的内容连通中随意穿梭往返，在文字海洋中节省大量淘沙时间，直抵读者最核心的需要。
+
+脚注（footnote）是指位于文档页面底部的注释，用于对正文中的特定内容进行补充说明或提供出处。编撰文档时，在需要添加注解的文字处使用 `footnote` 函数，并将注解内容传入：
+
+#example(`
+#footnote[Note on footer.]
+#quote()[I know that I know footnote.]
+`, fontsize: (9pt, 9pt), size: (50%, 35%),)
 
 #Label / #Cite / #Reference 三件套是排版中的基本需求，标签（Label）和引用（Reference）目的是辅助读者高效地获取参考信息。标记模式下语法格式分别是：标签定义 `<label_name>`，标签引用 `@label_name[Text]`。代码模式下的语法格式分别是：`#label("label_name")` `#ref(label, supplement: "Text")`，引用标签 `@label` 默认的生成的是文本引用，form:"normal"，生成 “Session 1” 这样的文本，可以修改为 form:"page" 模式，引用的就是标签所在位置的页码。
 
@@ -1749,47 +1759,142 @@ Pillar Column specification 定义了对齐和尺寸双层属性：l (left), c (
 }
 `, fontsize: (9pt, 9pt), size: (55%, 40%))
 
+总结一下，`link` 函数创建跳转链接的方式有以下这些，它可以接收 label / location / dictionary 这些可以定位文档内容的对象类型，包括手动构造一个与 location 类型等价的字典对象。Typst 这种链接能力还体现在 bundle 导出的文档中。
+
+```typ
+https://example.com 
+
+#link("https://example.com")
+#link("https://example.com")[ See example.com ]
+#link("mailto:hello@typst.app")[ mail to typst.app ]
+
+= Introduction <intro>
+#link(<intro>)[Go to intro]
+#link((page: 1, x: 0pt, y: 0pt))[  Go to top]
+```
+
+Typst 支持 PDF / HTML / PNG / SVG 等格式导出，还有一种打包（Bundle）导出方式，这是实验性功能（experimental），后续可能随 Typst 版本升级而更改。实验性功能 [html, bundle, a11y-extras] 必须在命令行中使用 `--features` 选项指定以激活，或者通过系统环境变量设置（TYPST_FEATURES=bundle,html）。
+
+```sh
+$ typst compile --format bundle --features bundle,html  some_bundled.typ
+warning: bundle export is experimental
+ = hint: its behaviour may change at any time
+ = hint: do not rely on this feature for production use cases
+```
+
+所谓 bundled 就是 Typst 提供的一种多页面、多文档、多资源文件的导出方式，包括 PDF / HTML / PNG / SVG 等格式以及任意的资源打包，这是一种创建产品文档系统的工具。使用 `document` 函数声明一个文档或使用 `asset` 定义一个资源文件。在这个文档结构中，Typst 的内省函数（Introspections）依然对整个文档作用，而不是对某个 `document` 定义的文档，这也使得 `link` 可以很方便地在各个打包文档间跳转。打包导出方式下，Typst 文档中不能使用顶级作用域（top-level）输出文本。使用 `asset` 定义资源时，可以配合 read 函数从磁盘中读取数据文件。注意，Typst 只允许在工程沙箱（project sandbox）内执行 I/O 操作，也就是工程目录下的文件才可以合法获取。使用 `--root` 选项可以手动指定这个沙箱的根目录，默认就是 `*.typ` 文件所在目录。
+
+```typ
+#document("index.html")[
+  // Link to document.
+  #link(<appendix>)[To appendix]
+
+  // Link into document.
+  See the #link(<glossary>)[Glossary]
+  for more information.
+]
+
+#document("appendix.html")[
+  = Glossary <glossary>
+  / PDF: Portable Document Format
+  #link(<bundled-pdf>)[single PDF].
+] <appendix>
 
 
-// https://github.com/FrancescoAmbrosino/Typst-step-by-step/blob/main/07-bibliography/README.md
+#document("bundled.pdf", title: [Blog])[
+  This text will be foundled in the bundled.pdf.
+] <bundled-pdf>
 
-// What you'll learn
-// The bibliography(...) function
-// Citing with @key (and #cite(<key>))
-// BibTeX (.bib) vs Hayagriva (.yml) source formats
-// Choosing citation styles (CSL)
-// Concepts
-// Setup in two steps
-// A bibliography file (refs.bib or refs.yml) lists every source.
-// A single #bibliography("refs.bib") line in your document tells Typst to include it.
-// #bibliography("refs.bib")
-// That call generates the reference list and registers every entry as cite-able. By default Typst sorts and formats it using IEEE style.
+#asset(
+  "favicon.ico", // Raw bytes will be bundled to a "favicon.ico" file.
+  read("images/favicon.ico", encoding: none),
+)
+```
 
-// Citing
-// Inside prose, use @key (where key is the BibTeX entry key):
+#let Hayagriva = link("https://github.com/typst/hayagriva/blob/main/docs/file-format.md")[Hayagriva]
+#let Typs_Step_by_Step = link("https://github.com/FrancescoAmbrosino/Typst-step-by-step/blob/main/07-bibliography/README.md")[Bibliography]
 
-// The Rust language was first released in 2010 @rust2010.
-// Several systems share this design @rust2010 @knuth1984.
-// @key produces a parenthetical citation like [1]. For non-default forms use #cite(<key>, form: "prose") (renders "Smith (2020)") or form: "author", etc.
+#Cite 是引用参考，搭配 #Bibliography 创建的参考列表使用，后者提供参考书籍、文献、论文的列表，前者在正文中引用这些参考。LaTeX 写作平台中，通常使用 BibTeX (.bib) 格式来保存参考文献目录，当然还有其它数据格式，比如 #Hayagriva (.yml)。
 
-// BibTeX format (refs.bib)
-// @article{knuth1984literate,
-//   author  = {Donald E. Knuth},
-//   title   = {Literate Programming},
-//   journal = {The Computer Journal},
-//   volume  = {27},
-//   number  = {2},
-//   pages   = {97--111},
-//   year    = {1984},
-// }
+BibTeX format 使用 `@article` / `@book` / `@inproceedings` / `@misc` / `@techreport` / `@phdthesis` 等等定义实体，使用 `#bibliography("refs.bib")` 就可以包含引用数据列表，然后再通过 `@cite()` 引用具体条目。可以使用 `@key` 引用语法也可以显式地 `#cite(<key>)` 调用引用函数，其中的 key 就是参考文献中定义的实体名称，比如 `@rust2010` 或 `#cite(<rust2010>)`。调用 `bibliography("refs.bib")` 函数，会在文档中相应位置生成一个默认标题为 “Bibliography” 的列表，通过 title 参数修改。默认只渲染被正文引用到的条目，通过 `full` 参数来控制是否全量渲染。而正文中的引用处则会生成相应的链接标记，读者可以通过它跳转到 Typst 生成的文献列表中。
 
-// @inproceedings{rust2010,
-//   author    = {Graydon Hoare},
-//   title     = {Project Servo: Technology from the past come to save the future},
-//   booktitle = {Mozilla Summit},
-//   year      = {2010},
-// }
-// Common entry types: @article, @book, @inproceedings, @misc, @techreport, @phdthesis.
+```latex
+@article{knuth1984literate,
+  author  = {Donald E. Knuth},
+  title   = {Literate Programming},
+  journal = {The Computer Journal},
+  volume  = {27},
+  number  = {2},
+  pages   = {97--111},
+  year    = {1984},
+}
+
+@inproceedings{rust2010,
+  author    = {Graydon Hoare},
+  title     = {Project Servo: Technology from the past come to save the future},
+  booktitle = {Mozilla Summit},
+  year      = {2010},
+}
+```
+
+Typst 渲染 Bibliography 列表时支持多种样式，调用 `bibliography` 函数时通过 style 属性指定样式风格，并且支持自定义 #link("https://citationstyles.org/")[CSL] (Citation Style Language)。内置样式选用参考下表：
+
+#table(
+  columns: 2, stroke: 0.1pt,
+  table.header[*Fields*][*Typical Styles*],
+  [Engineering, IT],           [`{"ieee"}`],
+  [Psychology, Life Sciences], [`{"apa"}`],
+  [Social sciences],           [`{"chicago-author-date"}`],
+  [Humanities],                [`{"mla"}`, `{"chicago-notes"}`, `{"harvard-cite-them-right"}`],
+  [Economics],                 [`{"harvard-cite-them-right"}`],
+  [Physics],                   [`{"american-physics-society"}`],
+)
+
+Typst 支持文档中使用多次 bibliography，渲染的列表会自动分组依次编号，通过 `group` 来控制不自动分组，这样，每次调用 `bibliography` 函数时渲染的文献列表就会单独编号，而不是与其它 Bibliography 使用同一套编号。另外，使用 `target` 指定选择器（指定文档中的某个可选对象）来决定参考文献条目是否要可以引用。此属性的设计初衷是解决多个参考文献列表有重复条目时的歧义或精细引用控制。Typst 默认行为是自动就近分配，只在需要精细控制时才要求显式指定。Typst 的分配引用优先级是：
+
+1. 显式指定 target 的 bibliography 认领一条引用（target selector 匹配到它）。
+2. 默认 `target: auto`，查找当前文档位置后面最近的 bibliography 数据，且包含该 key 匹配。
+3. 默认 `target: auto`，最后找当前文档位置前面最近的 bibliography 数据，且包含该 key 匹配。
+
+这个默认策略覆适用于最常见的按章分参考文献，每章末尾放一份 `#bibliography("refs.bib")`，章内的引用自然归到该章末尾那一份数据，不需要手动写 `target` 规则。以下代码片段演示了如何通过 `target` 指定选择器来限制 `@typst_manual` 这个引用只能适配到代码片段内嵌的数据（Hayagriva YAML File Format）。其它通过调用 `bibliography` 函数解析到的文献列表数据不会被引用：
+
+
+#example(```typ
+#let info(body) = block(
+  stroke: (left: 1.5pt + blue),
+  fill: aqua.lighten(50%),
+  inset: (x: 1em, y: 6em),
+  context {
+    show divider: set block(spacing: 1.2em)
+    body
+    divider()
+    bibliography(
+      bytes("
+typst_manual:
+    type: Web
+    title: Typst's Manual
+    serial-number: v1.5.1
+    author: Typst GmbH
+    url: https://typst.app/docs/reference/model/bibliography/
+  "),
+      title: none,
+      target: <abib>,
+      // target: selector(cite).within(here()),
+      style: "american-physics-society",
+    )
+  }
+)
+
+#info[
+// `@typst_manual <abib>` UNWORKING！
+Bibliography 文档参考 #cite(<typst_manual>) <abib>
+#context{locate(<abib>).position()}
+]
+```, fontsize: (8pt, 9pt), size: (55%, 40%))
+
+使用 `target: <label>` 标签方式是按身份认领，表示“匹配引用到 `<label>` 所附元素的引用”。更常见的模式是：把 `<label>` 贴在一个用来“分组”的 cite 或 content 对象上。注意，使用 `@key <label>` 这种方式打标签不行，根据 Typst 的 `@key` 语法展开成 citation 元素后，后面跟的 `<abib>` 是附在前一个元素上的标签，而 citation 的标签匹配因为引用包装层/位置问题不生效。需要使用 `#cite(<key>) <label>` 表达式才能与 bibliography 指定的标签目标匹配。
+
+对比使用选择器方式，比如 `target: selector(cite).within(here())`，这是 Typst 里给 bibliography 指定“只收录当前作用域内的引用”的标准写法。整个表达式表示只收录当前 `here()` 之后（在当前容器/作用域内）出现的引用，把这份 bibliography 的作用域框定在局部。它把这份参考文献列表的管辖范围绑定到 `here()` 函数返回的这个位置，而不是靠默认的“就近分配”。表达式中的 `selector(cite)` 构造一个匹配所有 cite 元素的选择器，然后通过 `within(here())` 过滤出符合条件的 cite 元素：只匹配位于 `here()` 位置之内/之后的元素。其中的 `here()` 函数返回当前上下文中的当前文档位置信息，即一个 Location 对象。
 
 
 == Data Types <data_types>
@@ -1977,7 +2082,7 @@ Typst 使用 Rust 语言实现的类型系统则更接近于函数式语言的�
 + Object（对象）是状态、行为双层属性，有身份（identity），Typst 的值没有独立类型身份，只有内容；
 + Value（值）就是数据本身，隐含类型，可比较，不可变，这也是 Typst 采用的类型概念。
 
-在经典的面向对象理论中，对象（Object）由状态、行为（Beheavior）和身份（Identity）三要素构成。这一定义最早由《设计模式：可复用面向对象软件的基础》（Design Patterns: Elements of Reusable Object-Oriented Software）一书明确阐述。面向对象编程这一模式思维直接受到建筑领域的启发——模式语言（A Pattern Language by Christopher Alexander）。这些关键信息都是 Typst 类型系统中都不存在。Typst 类型系统的可计算性有三层核心含义：可计算性（Computable）、可求值性（Evaluable）、可组合性（Composable）。可组合性直接在 `Rel<Length>` 源代码上体现，Rel 是组合主体，Length 是客体（被组合）。Value 意味着值语义（Value Semantics）、不可变性（Immutability） 、无身份负担（No Identity Burden）。也就是说内容相等就是相等、变量没有可变状态（只是变量符号可以重新绑定）、可以自由复制和传递（无类型身份负担）。Typst 虽然没有多线程，但这个 Value 设计让未来的并行渲染成为可能——不可变值天然线程安全。这一切意味着你在编写 Typst 完全可以也应该拥抱这种更安全的编程范式——数据驱动（Data-Driven）。
+在经典的面向对象理论中，对象（Object）由状态、行为（Beheavior）和身份（Identity）三要素构成。这一定义最早由《设计模式：可复用面向对象软件的基础》（Design Patterns: Elements of Reusable Object-Oriented Software）一书明确阐述。面向对象编程这一模式思维直接受到建筑领域的启发——模式语言（A Pattern Language by Christopher Alexander）。这些关键信息于 Typst 类型系统中都不存在。Typst 类型系统的可计算性有三层核心含义：可计算性（Computable）、可求值性（Evaluable）、可组合性（Composable）。可组合性直接在 `Rel<Length>` 源代码上体现，Rel 是组合主体，Length 是客体（被组合）。Value 意味着值语义（Value Semantics）、不可变性（Immutability） 、无身份负担（No Identity Burden）。也就是说内容相等就是相等、变量没有可变状态（只是变量符号可以重新绑定）、可以自由复制和传递（无类型身份负担）。Typst 虽然没有多线程，但这个 Value 设计让未来的并行渲染成为可能——不可变值天然线程安全。这一切意味着你在编写 Typst 完全可以也应该拥抱这种更安全的编程范式——数据驱动（Data-Driven）。
 
 ```rs
 /// A computational value.
@@ -3877,7 +3982,7 @@ Usage: typst.exe help [COMMAND]...
 ))
 
 
-== Typst CLI 选项适用表
+== Typst CLI Options
 
 #text(size:8pt, cli-table(columns: (auto, auto, auto), ([Options],[Commands], [Notes]),(
 [-f, --format `<FORMAT>`  ],[compile, watch, info              ],[输出格式 [pdf, png, svg, html, bundle]],
@@ -4706,9 +4811,9 @@ Functions calls preceded by a hash are normal code function calls and not affect
 When equations include multiple _alignment points_ (`&`), this creates blocks of alternatingly right- and left-aligned columns. In the example below, the expression `(3x + y) / 7` is right-aligned and `= 9` is left-aligned. The word "given" is also left-aligned because `&&` creates two alignment points in a row, alternating the alignment twice. `& &` and `&&` behave exactly the same way. Meanwhile, "multiply by 7" is right-aligned because just one `&` precedes it. Each alignment point simply alternates between right-aligned/left-aligned.
 
 #example(```typ
-$ (3x + y) / 7 &= 9 && "given" \
+$ (3x + y) / 7 &= 9 & "given" \
   3x + y &= 63 & "multiply by 7" \
-  3x &= 63 - y && "subtract y" \
+  3x &= 63 - y & "subtract y" \
   x  &= 21 - y/3 & "divide by 3" $
 ```, fontsize: (10pt, 9pt), size: (60%, 30%))
 
